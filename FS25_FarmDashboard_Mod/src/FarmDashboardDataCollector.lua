@@ -4540,12 +4540,6 @@ function FarmDashboardDataCollector:_updateBody(dt)
     self:_pollShopPendingLoads()
     pcall(function() self:_exportFillTypeHudIcons() end)
 
-    -- Always tick export-mirror first so shop-freeze / early returns cannot stall an in-flight stream.
-    local mirrorEarly = rawget(_G, "FarmDashboardExportMirror")
-    if mirrorEarly and mirrorEarly.update and mirrorEarly._job then
-        pcall(function() mirrorEarly:update(dt) end)
-    end
-
     if not self:_isServerExportHost() then
         self:_updateVehicleSpawnGrace()
     end

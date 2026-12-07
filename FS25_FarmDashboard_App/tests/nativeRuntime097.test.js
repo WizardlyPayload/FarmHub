@@ -214,6 +214,27 @@ const FLEET = `
 `;
 
 describe("native mod environment: inherited engine runtime", () => {
+    test("single player keeps the latest export without starting an empty mirror stream, then replays on a real client join", () => {
+        const result = run("inherited", `
+            E("g_time", 1000)
+            E("g_currentMission", { missionDynamicInfo = { isMultiplayer = false } })
+            local sent, broadcasts = 0, 0
+            local server = { clientConnections = {}, broadcastEvent = function() broadcasts = broadcasts + 1 end }
+            E("g_server", server)
+            local record = { schema = "2", encoding = "base64", payload = "abc", exportGeneration = 1, publicationSequence = 1 }
+            local outcome = M:onCommittedEnvelope(record)
+            M:update(16)
+            local quiet = outcome .. "," .. tostring(M._job == nil) .. "," .. tostring(M._latestCommitted ~= nil) .. "," .. broadcasts
+            E("g_currentMission", { missionDynamicInfo = { isMultiplayer = true } })
+            local conn = { isConnected = true, isReadyForEvents = true, sendEvent = function() sent = sent + 1 end }
+            server.clientConnections[1] = conn
+            M:onClientJoined(conn)
+            M:update(16)
+            return quiet .. "|" .. tostring(sent) .. "," .. tostring(M:hasRemoteClients())
+        `);
+        expect(result).toBe("no-clients,true,true,0|1,true");
+    });
+
     test("R00 engine state is inherited, not own keys, exactly like mods.lua", () => {
         const result = run("inherited", `
             E("g_time", 5)

@@ -235,6 +235,51 @@ describe("native mod environment: inherited engine runtime", () => {
         expect(result).toBe("no-clients,true,true,0|1,true");
     });
 
+    test("single-player loopback connection never starts a replica stream", () => {
+        const result = run("inherited", `
+            E("g_currentMission", { missionDynamicInfo = { isMultiplayer = false } })
+            E("g_server", { clientConnections = { [9] = { isConnected = true } }, broadcastEvent = function() end })
+            E("NetworkNode", {}) -- LOCAL_STREAM_ID is absent in this engine shape
+            M._clients = { [{ isConnected = true }] = true }
+            local record = { schema = "2", encoding = "base64", payload = "abc", exportGeneration = 1, publicationSequence = 1 }
+            local outcome = M:onCommittedEnvelope(record)
+            M:update(16)
+            return outcome .. "," .. tostring(M:hasRemoteClients()) .. "," .. tostring(M._job == nil)
+        `);
+        expect(result).toBe("no-clients,false,true");
+    });
+
+    test("companion-mod discovery is paced by the inherited g_time, not run every frame", () => {
+        // Regression: rawget(_G, "g_time") is nil in a real mod environment, which
+        // made getEnabledCollectorOrder rescan every mod each frame (~29 ms on 275 mods).
+        const result = run("inherited", `
+            local scans = 0
+            dc.config = { enableWeather = true }
+            dc.ensureModLinkedCollectorsEnabled = function() scans = scans + 1 end
+            E("g_time", 5000)
+            for _ = 1, 120 do dc:getEnabledCollectorOrder() end
+            local sameSecond = scans
+            E("g_time", 5999)
+            dc:getEnabledCollectorOrder()
+            local before = scans
+            E("g_time", 6000)
+            dc:getEnabledCollectorOrder()
+            return tostring(rawget(_G, "g_time")) .. "," .. sameSecond .. "," .. before .. "," .. scans .. "," .. tostring(dc._lastModLinkedCheckClockKind)
+        `);
+        expect(result).toBe("nil,1,1,2,game");
+    });
+
+    test("companion-mod discovery stays throttled before the engine clock exists", () => {
+        const result = run("inherited", `
+            local scans = 0
+            dc.config = { enableWeather = true }
+            dc.ensureModLinkedCollectorsEnabled = function() scans = scans + 1 end
+            for _ = 1, 120 do dc:getEnabledCollectorOrder() end
+            return scans .. "," .. tostring(dc._lastModLinkedCheckClockKind)
+        `);
+        expect(result).toBe("1,cpu");
+    });
+
     test("R00 engine state is inherited, not own keys, exactly like mods.lua", () => {
         const result = run("inherited", `
             E("g_time", 5)

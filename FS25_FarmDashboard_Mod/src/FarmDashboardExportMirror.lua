@@ -199,6 +199,15 @@ function FarmDashboardExportMirror:publishClientOptInIfNeeded()
 end
 
 function FarmDashboardExportMirror:hasRemoteClients()
+    local mission = _G.g_currentMission
+    local dynamic = mission and mission.missionDynamicInfo
+    -- A local single-player server can expose its own loopback connection in
+    -- clientConnections.  It is not a remote replica recipient, regardless of
+    -- how that connection is keyed or whether LOCAL_STREAM_ID is available.
+    if dynamic and dynamic.isMultiplayer == false and _G.g_dedicatedServer == nil then
+        return false
+    end
+
     for connection in pairs(self._clients or {}) do
         if connection ~= nil and connection.isConnected ~= false then
             return true
@@ -218,12 +227,6 @@ function FarmDashboardExportMirror:hasRemoteClients()
                 return true
             end
         end
-        return false
-    end
-
-    local mission = _G.g_currentMission
-    local dynamic = mission and mission.missionDynamicInfo
-    if dynamic and dynamic.isMultiplayer == false and _G.g_dedicatedServer == nil then
         return false
     end
 

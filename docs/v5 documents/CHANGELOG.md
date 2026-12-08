@@ -12,6 +12,7 @@ This is a Windows-app-only update. The game mod stays at 5.3.0.0 and does not ne
 
 - **Security fix in the live-update connection.** The app's WebSocket library (`ws`) is updated from 8.21.0 to 8.23.1 to fix GitHub advisory GHSA-37g9-w4hg-h9qr, published 1 December 2026, which let a connected client exhaust the app's memory and crash it by flooding it with ping messages. The app only accepts these connections from the same PC by default; a tablet on your home network can connect only after you turn on network viewing and it has the access token. No data could be read or changed through this flaw.
 - **Fixed the Pastures page crashing on saves with Realistic Farming Dairy Core.** When a dairy barn had no milking animals, the game mod sent its empty breed list in a form the page did not expect, and the whole Pastures page showed "Something went wrong". Found by the full pre-release page check on the Montana RF demo save; the page now treats it as an empty list.
+- **Vehicle pictures now follow FSG Mod Assistant's mods folder.** The app was meant to read the mods folder that Mod Assistant sets in FS25's `gameSettings.xml`, but it looked for the setting in a layout FS25 does not write, so it always fell back to the default `mods` folder. It now reads the real `<modsDirectoryOverride active="true" directory="..."/>` entry and ignores it when switched off. Found by the full pre-release check against a real `gameSettings.xml`.
 - No other screens, readings or game-mod behaviour change in this update.
 
 ---

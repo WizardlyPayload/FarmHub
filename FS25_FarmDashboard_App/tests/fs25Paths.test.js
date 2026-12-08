@@ -34,6 +34,31 @@ describe('fs25Paths mods directory resolution', () => {
         expect(readModsDirectoryOverride(root)).toBe(path.normalize(collection));
     });
 
+    // The layout FS25 itself writes, and FSG Mod Assistant edits, in gameSettings.xml.
+    test('readModsDirectoryOverride reads the real FS25 <modsDirectoryOverride active directory/> element', () => {
+        const root = mkTempDir('fd-gs-real-');
+        const collection = mkTempDir('fd-coll-real-');
+        fs.writeFileSync(
+            path.join(root, 'gameSettings.xml'),
+            `<?xml version="1.0" encoding="utf-8" standalone="no"?>\n<gameSettings revision="1">\n    <modsDirectoryOverride active="true" directory="${collection}"/>\n</gameSettings>\n`,
+            'utf8'
+        );
+        expect(readModsDirectoryOverride(root)).toBe(path.normalize(collection));
+        expect(resolveModsDirectoryCandidatesForRoot(root)[0]).toBe(path.normalize(collection));
+    });
+
+    test('readModsDirectoryOverride ignores an override that is switched off', () => {
+        const root = mkTempDir('fd-gs-off-');
+        const collection = mkTempDir('fd-coll-off-');
+        fs.writeFileSync(
+            path.join(root, 'gameSettings.xml'),
+            `<gameSettings>\n    <modsDirectoryOverride active="false" directory="${collection}"/>\n</gameSettings>\n`,
+            'utf8'
+        );
+        expect(readModsDirectoryOverride(root)).toBeNull();
+        expect(resolveModsDirectoryCandidatesForRoot(root)).toEqual([path.join(root, 'mods')]);
+    });
+
     test('looksLikeModsDirectory detects zips and unpacked mods', () => {
         const empty = mkTempDir('fd-empty-');
         expect(looksLikeModsDirectory(empty)).toBe(false);

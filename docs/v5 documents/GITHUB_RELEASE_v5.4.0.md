@@ -2,12 +2,13 @@
 
 **Windows app 5.4.0 · in-game mod 5.3.0.0 · Farming Simulator 25**
 
-A security update for the Windows app. The game mod is unchanged: if you already have mod 5.3.0.0, you do not need to replace it.
+A security and bug-fix update for the Windows app. The game mod is unchanged: if you already have mod 5.3.0.0, you do not need to replace it.
 
 ## What's changed
 
 - **Security fix in the live-update connection.** The app's WebSocket library (`ws`) is updated from 8.21.0 to 8.23.1 to fix [GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr), which let a connected client crash the app by flooding it with ping messages. By default the app only accepts these connections from the same PC; a tablet on your home network can connect only after you turn on network viewing and it has the access token. No farm data, saves or passwords could be read or changed through this flaw.
-- No screens, readings or game-mod behaviour change.
+- **Pastures no longer crashes with Realistic Farming Dairy Core.** A dairy barn with no milking animals made the whole Pastures page show "Something went wrong". It now shows the barn with an empty breed list.
+- No other screens, readings or game-mod behaviour change.
 
 ## Install or upgrade
 

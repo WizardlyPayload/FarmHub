@@ -51,5 +51,9 @@ try {
   });
   process.exitCode = result.status == null ? 1 : result.status;
 } finally {
-  for (const file of bundles) fs.rmSync(file, { force: true });
+  for (const file of bundles) {
+    fs.rmSync(file, { force: true });
+    // esbuild also writes a sibling .css when a component imports a stylesheet.
+    fs.rmSync(file.replace(/\.mjs$/, '.css'), { force: true });
+  }
 }

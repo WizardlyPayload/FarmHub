@@ -3065,12 +3065,30 @@ function FarmDashboardDataCollector:getEnabledCollectorOrder()
     -- companions once per mission second instead of scanning every mod on
     -- every frame. Direct config flag changes still affect the order below
     -- immediately. Missing/restarted game clocks retain the safe scan path.
-    local nowMs = rawget(_G, "g_time")
+    -- g_time is an engine global inherited through the mod environment's
+    -- __index (see mods.lua), never an own key, so it must not be read with
+    -- rawget: that returned nil in game and forced a full scan every frame.
+    local nowMs = _G.g_time
+    local clockKind = "game"
+    if type(nowMs) ~= "number" then
+        -- No engine clock yet: still throttle on the CPU clock rather than
+        -- turning that into a full companion-mod scan on every rendered frame.
+        if type(os) == "table" and type(os.clock) == "function" then
+            nowMs = os.clock() * 1000
+            clockKind = "cpu"
+        else
+            -- No clock at all: scan once now; the game clock appearing later
+            -- changes clockKind and forces the next scan.
+            nowMs = 0
+            clockKind = "none"
+        end
+    end
     local lastMs = self._lastModLinkedCheckGTime
-    if type(nowMs) ~= "number" or type(lastMs) ~= "number"
+    if self._lastModLinkedCheckClockKind ~= clockKind or type(lastMs) ~= "number"
         or nowMs < lastMs or nowMs - lastMs >= 1000 then
         self:ensureModLinkedCollectorsEnabled(false)
-        self._lastModLinkedCheckGTime = type(nowMs) == "number" and nowMs or nil
+        self._lastModLinkedCheckGTime = nowMs
+        self._lastModLinkedCheckClockKind = clockKind
     end
     local order = {}
     if _collectorOrderSpec == nil then _collectorOrderSpec = {
@@ -4539,12 +4557,6 @@ function FarmDashboardDataCollector:_updateBody(dt)
     self._frameExportBytes = 0
     self:_pollShopPendingLoads()
     pcall(function() self:_exportFillTypeHudIcons() end)
-
-    -- Always tick export-mirror first so shop-freeze / early returns cannot stall an in-flight stream.
-    local mirrorEarly = rawget(_G, "FarmDashboardExportMirror")
-    if mirrorEarly and mirrorEarly.update and mirrorEarly._job then
-        pcall(function() mirrorEarly:update(dt) end)
-    end
 
     if not self:_isServerExportHost() then
         self:_updateVehicleSpawnGrace()

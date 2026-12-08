@@ -199,7 +199,40 @@ function FarmDashboardExportMirror:publishClientOptInIfNeeded()
 end
 
 function FarmDashboardExportMirror:hasRemoteClients()
-    return self:_trackedClientCount() > 0 or _hasServerObject()
+    local mission = _G.g_currentMission
+    local dynamic = mission and mission.missionDynamicInfo
+    -- A local single-player server can expose its own loopback connection in
+    -- clientConnections.  It is not a remote replica recipient, regardless of
+    -- how that connection is keyed or whether LOCAL_STREAM_ID is available.
+    if dynamic and dynamic.isMultiplayer == false and _G.g_dedicatedServer == nil then
+        return false
+    end
+
+    for connection in pairs(self._clients or {}) do
+        if connection ~= nil and connection.isConnected ~= false then
+            return true
+        end
+    end
+
+    -- Server:broadcastEvent iterates clientConnections, excluding LOCAL_STREAM_ID
+    -- when sendLocal is false. An empty server object is not a remote client.
+    local server = _G.g_server
+    local connections = type(server) == "table" and server.clientConnections or nil
+    if type(connections) == "table" then
+        local networkNode = _G.NetworkNode
+        local localId = networkNode and networkNode.LOCAL_STREAM_ID
+        for streamId, connection in pairs(connections) do
+            if connection ~= nil and connection.isConnected ~= false
+                and (localId == nil or streamId ~= localId) then
+                return true
+            end
+        end
+        return false
+    end
+
+    -- Older hosts may not expose the connection table. Preserve their
+    -- existing broadcast path rather than breaking a joined client's replay.
+    return _hasServerObject()
 end
 
 function FarmDashboardExportMirror:hasOptedInClients()
@@ -556,6 +589,13 @@ function FarmDashboardExportMirror:onCommittedEnvelope(record)
     end
     local owned = copyOwned(record)
     self._latestCommitted = copyOwned(record)
+    if _G.g_currentMission ~= nil and not self:hasRemoteClients() then
+        self._job = nil
+        self._pendingJob = nil
+        self._joinReplay = nil
+        self._lastReplicaOutcome = "no-clients"
+        return "no-clients"
+    end
     if self._job ~= nil then
         self._pendingJob = { owned = owned }
         return "held"
@@ -604,6 +644,12 @@ function FarmDashboardExportMirror:update(_dt)
     self:_sweepReceives()
     self:_runFinalizer()
     if not _isAuthorityProcess() then
+        return
+    end
+    if _G.g_currentMission ~= nil and not self:hasRemoteClients() then
+        self._job = nil
+        self._pendingJob = nil
+        self._joinReplay = nil
         return
     end
     self:_replayWhenReady()

@@ -2,7 +2,19 @@
 
 Player-facing history for the **V5 / new screens** line. Classic 4.x notes stay in [`../CHANGELOG.md`](../CHANGELOG.md).
 
-**Current V5 release pair:** app **5.3.0**, mod **5.2.0.0**. Use the two files from the same release. V5 uses **`latest-rf.yml` only**; the V4 feed remains separate.
+**Current V5 release pair:** app **5.3.0**, mod **5.3.0.0**. Use the two files from the same release. V5 uses **`latest-rf.yml` only**; the V4 feed remains separate.
+
+---
+
+## 5.3.0 / 5.3.0.0 — mod performance update (2026-12-08)
+
+This is a game-mod-only update. The Windows app stays at 5.3.0 and does not need reinstalling. Replace `FS25_FarmDashboard.zip` in your `mods` folder with the 5.3.0.0 file; on a dedicated server, update the server and joining clients together.
+
+- **Fixed a large frame-rate drop on saves with many mods.** Farm Dashboard is meant to re-check which optional companion mods are active about once a second. It read the game clock in a way that always comes back empty inside a mod, so instead it re-checked every active mod on every rendered frame. The cost grows with the size of the mod list: on a single-player Moss Valley save with 275 mods it took about 31 ms per frame and held the game at about 22 FPS. With 5.3.0.0 the same save copy ran at about 58 FPS, which matches the frame rate with the dashboard's update loop switched off. Saves with few mods will see little difference.
+- **Stopped an unnecessary background transfer in single player.** The multiplayer export mirror could start sending each export to "clients" in a single-player game, where there are none to receive it. It now only does this when real remote players are connected (multiplayer host or dedicated server).
+- Exports keep committing as before, and the dashboard's readings and companion-mod support are unchanged. A companion mod switched on later in a session is still picked up within about a second.
+- The fix was measured in game on the Windows PC with a disposable copy of the Moss Valley save, using private build 5.2.0.6, which carries the same fix. The released 5.3.0.0 is the public 5.2.0.0 mod plus only this fix, a guard for a sandbox with no clock at all, and the version stamp; its exact bytes passed the full automated suite but were not loaded in game again. The Ally test could not run because that machine ran out of memory while loading FS25 on every recent attempt, including with Farm Dashboard alone. Multiplayer hosting was covered by automated tests and code review, not a live session.
+- Release files: `FS25_FarmDashboard.zip` 5.3.0.0, 716,749 bytes, SHA-256 `3C5D47E0C66421AC5785D3B02D46D8EBCCBC95C600665FFADEE7496D1D50E62B`. The 5.3.0 app files in the same release are byte-identical to v5.3.0: installer SHA-256 `2AD9B99588DC49407CF489394F96E6BA88B59AE8E8E8733ACAF64FDF9B6AED54`, blockmap `23A88FE2CA5572892691387B381C8C6DEBB2F836E935CEA9EFCDBB4E6EA67D26`, `latest-rf.yml` `87BBA0255DC4D16DA482E1BEC14668E220FFD7B32B0AFE58271BFBB7F2003966`.
 
 ---
 

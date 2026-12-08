@@ -25,10 +25,13 @@ test('collector order still responds to late mod activation and user flag change
         RfSoilFertilizerDataCollector = { isModLoaded = function() return soilLoaded end }
         CompanionPagesDataCollector = { isModLoaded = function() return companionLoaded end }
         local function order() return table.concat(C:getEnabledCollectorOrder(), ',') end
+        g_time = 0
         local first = order()
         soilLoaded = true
+        g_time = 1000
         local second = order()
         companionLoaded = true
+        g_time = 2000
         C.config.enableWeather = false
         local third = order()
         return first .. '|' .. second .. '|' .. third .. '|' .. tostring(saves)`,

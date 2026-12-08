@@ -9,7 +9,7 @@ Never use Graham's live save or live mods folder. Game runs use a disposable Ste
 ## 1. Automated
 
 - [ ] `npm run test:all --prefix FS25_FarmDashboard_App` (Jest + MJS): all suites pass.
-- [ ] `NEW APP/tests` (companion catalog, readings, fill units, finance, soil plan, link-server retry, server label): all pass.
+- [ ] `npm test --prefix "NEW APP"` (all `NEW APP/tests` screen tests) and `npm run typecheck --prefix "NEW APP"`: all pass. CI runs both.
 - [ ] `npm run verify` (electron-pack contents + i18n) and `npm run verify:public-version` pass.
 - [ ] `npm audit --omit=dev` in the app: zero vulnerabilities. Check the **packaged** `node_modules` inside the built installer too, not just the lock file.
 - [ ] Lua syntax check (`tools/check-lua-syntax.mjs`) on the mod.

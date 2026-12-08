@@ -1,0 +1,3 @@
+
+# esbuild bundles written by scripts/run-tests.mjs
+tests/.*.bundle.mjs

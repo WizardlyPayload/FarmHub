@@ -1,0 +1,30 @@
+# Farm Dashboard V5 5.4.0
+
+**Windows app 5.4.0 · in-game mod 5.3.0.0 · Farming Simulator 25**
+
+A security update for the Windows app. The game mod is unchanged: if you already have mod 5.3.0.0, you do not need to replace it.
+
+## What's changed
+
+- **Security fix in the live-update connection.** The app's WebSocket library (`ws`) is updated from 8.21.0 to 8.23.1 to fix [GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr), which let a connected client crash the app by flooding it with ping messages. By default the app only accepts these connections from the same PC; a tablet on your home network can connect only after you turn on network viewing and it has the access token. No farm data, saves or passwords could be read or changed through this flaw.
+- No screens, readings or game-mod behaviour change.
+
+## Install or upgrade
+
+- **Already on V5:** the app updates itself, or run `FS25-Farm-Dashboard-V5-Setup-5.4.0.exe` over the top. Settings, saves and linked servers are kept.
+- **New install:** put `FS25_FarmDashboard.zip` (mod 5.3.0.0) in your FS25 `mods` folder, enable it for your save, then run the installer and open **Farm Dashboard V5**.
+
+Read the [installation guide](https://github.com/WizardlyPayload/FarmHub/blob/v5.4.0/docs/v5%20documents/INSTALL.md) and [user manual](https://github.com/WizardlyPayload/FarmHub/blob/v5.4.0/docs/v5%20documents/USER_MANUAL.md).
+
+## Testing
+
+<!-- Fill from RELEASE_DAY_v5.4.0.md after every checklist item has run against the exact files. Do not pre-fill. -->
+
+## Release files
+
+<!-- Fill with exact sizes and SHA-256 after the build. -->
+
+- `FS25-Farm-Dashboard-V5-Setup-5.4.0.exe`
+- `FS25-Farm-Dashboard-V5-Setup-5.4.0.exe.blockmap`
+- `FS25_FarmDashboard.zip` — game mod 5.3.0.0, unchanged: 716,749 bytes, SHA-256 `3C5D47E0C66421AC5785D3B02D46D8EBCCBC95C600665FFADEE7496D1D50E62B` (same file as the mod-v5.3.0.0 release).
+- `latest-rf.yml` — V5 updater metadata. Classic V4 uses a separate `latest.yml` feed.

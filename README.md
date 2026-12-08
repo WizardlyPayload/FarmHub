@@ -4,7 +4,7 @@ Farm Dashboard is a free Windows companion app and in-game mod for Farming Simul
 
 ## Get started
 
-The current V5 release is **Windows app 5.3.0** with **game mod 5.3.0.0**. Mod 5.3.0.0 is a performance fix for the 5.3.0 app; the app is unchanged. V5 is the repository's default development and build line. Download the matching files from [GitHub mod-v5.3.0.0](https://github.com/WizardlyPayload/FarmHub/releases/tag/mod-v5.3.0.0) or the [itch.io V5 page](https://wizardlypayload.itch.io/farm-dashobaord-fs25). Keep the app and mod from the same release together.
+The current V5 release is **Windows app 5.4.0** with **game mod 5.3.0.0**. App 5.4.0 is a security update; mod 5.3.0.0 is a performance fix. V5 is the repository's default development and build line. Download the matching files from [GitHub mod-v5.3.0.0](https://github.com/WizardlyPayload/FarmHub/releases/tag/mod-v5.3.0.0) or the [itch.io V5 page](https://wizardlypayload.itch.io/farm-dashobaord-fs25). Keep the app and mod from the same release together.
 
 1. Download the V5 Windows installer and **`FS25_FarmDashboard.zip`** from the same release.
 2. Put the ZIP, under that exact filename, in `Documents\My Games\FarmingSimulator2025\mods\`. Enable it for the save. Dedicated multiplayer needs the matching mod on the server and clients.

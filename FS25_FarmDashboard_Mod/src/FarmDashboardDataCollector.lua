@@ -3073,8 +3073,15 @@ function FarmDashboardDataCollector:getEnabledCollectorOrder()
     if type(nowMs) ~= "number" then
         -- No engine clock yet: still throttle on the CPU clock rather than
         -- turning that into a full companion-mod scan on every rendered frame.
-        nowMs = os.clock() * 1000
-        clockKind = "cpu"
+        if type(os) == "table" and type(os.clock) == "function" then
+            nowMs = os.clock() * 1000
+            clockKind = "cpu"
+        else
+            -- No clock at all: scan once now; the game clock appearing later
+            -- changes clockKind and forces the next scan.
+            nowMs = 0
+            clockKind = "none"
+        end
     end
     local lastMs = self._lastModLinkedCheckGTime
     if self._lastModLinkedCheckClockKind ~= clockKind or type(lastMs) ~= "number"

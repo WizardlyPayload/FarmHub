@@ -3,7 +3,15 @@
 Project: https://wizardlypayload.itch.io/farm-dashobaord-fs25  
 Game id: `4754779` · Edit: https://itch.io/game/edit/4754779
 
-Butler lives at `%USERPROFILE%\tools\butler\butler.exe` (login saved locally). The corrected public pair is app **5.3.0** with the canonical mod **5.2.0.0**. It supersedes the briefly published 5.2.155/5.1.0.140 numbering. Before the correction is declared complete, push both corrected channels and download their bytes back. The feature scope remains the bounded scope documented in [the GitHub release notes](GITHUB_RELEASE_v5.3.0.md).
+Butler lives at `%USERPROFILE%\tools\butler\butler.exe` (login saved locally).
+
+## Mod 5.3.0.0 performance update (2026-12-08)
+
+The current public pair is app **5.3.0** with mod **5.3.0.0**. Only the `mod-v5` channel changes; `windows-v5` stays on the 5.3.0 installer below and is not pushed again. The channel input is `%LOCALAPPDATA%\Temp\FarmDashItchRelease-mod-5.3.0.0\mod-v5` (`FS25_FarmDashboard.zip` 5.3.0.0 and an updated `INSTALL.txt`), pushed with `--userversion 5.3.0.0`. Exact hashes are in the [V5 changelog](CHANGELOG.md) and the [GitHub release notes](GITHUB_RELEASE_mod-v5.3.0.0.md). Download the public channel build back through Butler and verify the inner file name, size and SHA-256.
+
+## 5.3.0 / 5.2.0.0 correction (history)
+
+The 5.3.0 app was first paired with the canonical mod **5.2.0.0**. It supersedes the briefly published 5.2.155/5.1.0.140 numbering. Before the correction is declared complete, push both corrected channels and download their bytes back. The feature scope remains the bounded scope documented in [the GitHub release notes](GITHUB_RELEASE_v5.3.0.md).
 
 ## Prepared private channel inputs
 

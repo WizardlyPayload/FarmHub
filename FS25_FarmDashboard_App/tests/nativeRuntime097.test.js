@@ -280,6 +280,21 @@ describe("native mod environment: inherited engine runtime", () => {
         expect(result).toBe("1,cpu");
     });
 
+    test("companion-mod discovery survives a sandbox with no clock at all", () => {
+        const result = run("inherited", `
+            local scans = 0
+            dc.config = { enableWeather = true }
+            dc.ensureModLinkedCollectorsEnabled = function() scans = scans + 1 end
+            os = {}
+            for _ = 1, 120 do dc:getEnabledCollectorOrder() end
+            local before = scans .. "," .. tostring(dc._lastModLinkedCheckClockKind)
+            E("g_time", 1000)
+            dc:getEnabledCollectorOrder()
+            return before .. "|" .. scans .. "," .. tostring(dc._lastModLinkedCheckClockKind)
+        `);
+        expect(result).toBe("1,none|2,game");
+    });
+
     test("R00 engine state is inherited, not own keys, exactly like mods.lua", () => {
         const result = run("inherited", `
             E("g_time", 5)

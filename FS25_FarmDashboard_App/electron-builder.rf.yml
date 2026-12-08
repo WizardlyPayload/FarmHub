@@ -121,8 +121,12 @@ win:
   artifactName: FS25-Farm-Dashboard-V5-Setup-${version}.${ext}
   signExts:
     - ".dll"
+  # No publisherName while V5 installers are unsigned. electron-builder copies it into
+  # resources/app-update.yml, and electron-updater then discards any downloaded update
+  # that is not Authenticode-signed by that publisher, so auto-update never installs.
+  # Add it back only together with a real signing certificate (tools/app/WINDOWS_CODE_SIGNING.md);
+  # tools/app/assert-rf-update-channel.mjs fails the build if the two ever disagree.
   signtoolOptions:
-    publisherName: JoshWalki / WizardlyPayload
     rfc3161TimeStampServer: http://timestamp.digicert.com
 nsis:
   oneClick: false

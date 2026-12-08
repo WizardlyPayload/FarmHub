@@ -34,7 +34,7 @@ Two earlier 5.4.0 builds are kept beside it as `superseded-*.r1` / `.r2` and mus
 
 ## Open — must be done before release
 
-- **Install lifecycle (section 2):** fresh install, upgrade from 5.3.0, auto-update via `latest-rf.yml`, Keep-data uninstall/reinstall, full uninstall, V4 side by side. Not run: the only V5 on this PC is Graham's live install, and Windows Sandbox is not enabled.
+- **Install lifecycle (section 2):** fresh install, upgrade from 5.3.0, auto-update via `latest-rf.yml`, Keep-data uninstall/reinstall, full uninstall. (V4 side by side dropped: Graham, 8 Dec 2026 — V4 is legacy only.) Not run: the only V5 on this PC is Graham's live install, and Windows Sandbox is not enabled.
 - **In game (section 4) and multiplayer/LAN (section 5):** not run on 5.4.0. The mod is the unchanged 5.3.0.0 file.
 - **"Include unowned fields":** every test export contains owned fields only, so the switch could not be exercised. Needs a fresh in-game export.
 - **On-screen app version:** not seen in the app window (the request to view it timed out). The program file is stamped 5.4.0 and the window reads it from the app.

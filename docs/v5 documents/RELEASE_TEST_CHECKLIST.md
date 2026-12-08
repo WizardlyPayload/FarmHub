@@ -21,8 +21,7 @@ Never use Graham's live save or live mods folder. Game runs use a disposable Ste
 - [ ] **Upgrade** from the previous public version with a real profile: settings, saves list and linked servers kept; one Windows row.
 - [ ] **Auto-update**: an installed previous version finds the new release through `latest-rf.yml` and installs it.
 - [ ] **Keep-data uninstall** then reinstall: app removed, profile kept, sources come back.
-- [ ] **Full uninstall**: app and V5 profile removed; game saves, mods and the V4 app untouched.
-- [ ] Classic V4 installed alongside: still launches on 8766 and still uses `latest.yml`.
+- [ ] **Full uninstall**: app and V5 profile removed; game saves and mods untouched.
 
 ## 3. Every screen, on every demo save
 

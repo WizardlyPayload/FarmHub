@@ -56,6 +56,7 @@ Three earlier 5.4.0 builds are kept beside it as `superseded-*.r1` / `.r2` / `.r
 
 ## Known display issues, not fixed in 5.4.0
 
+- The isolated Riverbend log reported `map overview exported` with `metadata: serialize-failed`, while the destination `overview.dds` was zero bytes. Source review found `_writeMapOverviewMeta` calls an unbound `toJSON(meta)` function. The app's other map-source paths may still supply the Fleet map, as in the seven-export page walk, but this in-game map-overview export path is not proven. Track a separate mod correction and retest; do not count this run as map-export acceptance.
 - Opened in a browser or on a tablet, Settings shows "Desktop app: —" and the classic-install "Use new dashboard UI" switch, because those values come from the desktop window. The desktop window shows the version and hides the switch.
 - Fleet map, soil overlays: the legend says "Overlay colours will appear when field data is available" even when colours are shown.
 - Montana 4x's overview image is the map author's poster with a border; "Hide map border" is the existing workaround.

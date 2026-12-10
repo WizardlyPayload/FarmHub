@@ -1,6 +1,6 @@
 # Private draft: Farm Dashboard V5 5.4 Discord update
 
-Do not post until 5.4.0 has passed its release decision, the public installer and mod assets have been downloaded back and hashed, and the public install page shows the final versions and working links. Graham wants a **new post** in each relevant server where rules allow one. Where rules prohibit a new post, reply in his original thread if replies are allowed and that thread is accessible. Do not merely edit old messages or add replies before release. Check each destination's rules and read back each actual post; avoid duplicates.
+Do not post until 5.4.0 has passed its release decision, the public installer and mod assets have been downloaded back and hashed, and the public install page shows the final versions and working links. Graham wants a **new post** in each relevant server where rules allow one. Where rules prohibit a new post, reply in his original thread if replies are allowed and that thread is accessible. If neither action is allowed, skip that server and record the rule or access blocker. Do not merely edit old messages or add replies before release. Check each destination's rules immediately before posting and read back each actual post; avoid duplicates.
 
 ## New post draft
 

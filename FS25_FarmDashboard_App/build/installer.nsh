@@ -175,6 +175,103 @@ Var FarmDashCurrentLocalRoot
 ; 0 = keep config.json + serverLiveCache only; 1 = remove all user-level data (set in customUnInit).
 Var FarmDashWipeUserData
 
+; The 5.3.0 uninstaller removes the V5 updater cache even during an upgrade.
+; electron-updater starts this setup from that cache, so the old uninstaller
+; cannot delete the running setup executable and returns 1. Relay a verified
+; copy outside the cache before any old-version uninstall is attempted.
+!macro preInit
+  !ifndef BUILD_UNINSTALLER
+    !if "${APP_ID}" == "com.farmdashboard.rf"
+      !insertmacro FarmDashV5RelayCachedUpdate
+    !endif
+  !endif
+!macroend
+
+!macro FarmDashV5RelayCachedUpdate
+  ClearErrors
+  ${GetParameters} $R9
+  ${GetOptions} $R9 "--farmdash-updater-handoff=" $R8
+  ${IfNot} ${Errors}
+    InitPluginsDir
+    ClearErrors
+    File /oname=$PLUGINSDIR\farmdash-updater-handoff.ps1 "${BUILD_RESOURCES_DIR}\updater-handoff.ps1"
+    ${If} ${Errors}
+      Goto FarmDashRelayFailed
+    ${EndIf}
+    nsExec::ExecToStack `powershell.exe -NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File "$PLUGINSDIR\farmdash-updater-handoff.ps1" -Action ValidateRelay -SourceExe "$EXEPATH" -TempRoot "$TEMP"`
+    Pop $R0
+    Pop $R7
+    ${If} $R0 != "0"
+      Goto FarmDashRelayFailed
+    ${EndIf}
+    ; Only the parent we launched may supply a canonical positive decimal PID.
+    ; A malformed marker must not turn OpenProcess error 87 into success.
+    IntFmt $R0 "%u" $R8
+    ${If} $R0 != $R8
+      Goto FarmDashRelayFailed
+    ${EndIf}
+    ${If} $R8 == "0"
+      Goto FarmDashRelayFailed
+    ${EndIf}
+    ; Open a synchronisation handle before waiting. A held handle prevents PID
+    ; reuse, and the wait occurs before electron-builder takes its mutex. If
+    ; the parent already quit, ERROR_INVALID_PARAMETER (87) is safe to pass;
+    ; access denied and every other error remain failures.
+    System::Call 'kernel32::OpenProcess(i 0x00100000, i 0, i r8) p .r6 ?e'
+    Pop $R0
+    ${If} $R6 == 0
+      ${If} $R0 == 87
+        Goto FarmDashRelayDone
+      ${EndIf}
+      Goto FarmDashRelayFailed
+    ${EndIf}
+    System::Call 'kernel32::WaitForSingleObject(p r6, i 60000) i .r0'
+    System::Call 'kernel32::CloseHandle(p r6)'
+    ${If} $R0 != 0
+      Goto FarmDashRelayFailed
+    ${EndIf}
+    Goto FarmDashRelayDone
+  ${EndIf}
+  ${GetOptions} $R9 "--updated" $R8
+  ${If} ${Errors}
+    Goto FarmDashRelayDone
+  ${EndIf}
+  ; A web installer can carry its package separately in the cache. Copying
+  ; only its EXE would leave that package exposed to old-uninstaller cleanup.
+  ${GetOptions} $R9 "--package-file=" $R8
+  ${IfNot} ${Errors}
+    Goto FarmDashRelayFailed
+  ${EndIf}
+  InitPluginsDir
+  File /oname=$PLUGINSDIR\farmdash-updater-handoff.ps1 "${BUILD_RESOURCES_DIR}\updater-handoff.ps1"
+  nsExec::ExecToStack `powershell.exe -NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File "$PLUGINSDIR\farmdash-updater-handoff.ps1" -SourceExe "$EXEPATH" -LocalRoot "$LOCALAPPDATA" -TempRoot "$TEMP"`
+  Pop $R0
+  Pop $R7
+  ${If} $R0 == "10"
+    Goto FarmDashRelayDone
+  ${EndIf}
+  ${If} $R0 != "0"
+    Goto FarmDashRelayFailed
+  ${EndIf}
+  DetailPrint "Relaying V5 update setup outside the updater cache."
+  System::Call 'kernel32::GetCurrentProcessId() i .r8'
+  ClearErrors
+  ; The marker precedes the original argument tail so NSIS /D= stays last.
+  Exec `"$R7" --farmdash-updater-handoff=$R8 $R9`
+  ${If} ${Errors}
+    Goto FarmDashRelayFailed
+  ${EndIf}
+  Quit
+  FarmDashRelayDone:
+    Goto FarmDashRelayEnd
+  FarmDashRelayFailed:
+    DetailPrint "V5 updater handoff failed before the old installation was removed."
+    MessageBox MB_OK|MB_ICONEXCLAMATION "Setup could not safely prepare the update. Your existing app has not been removed. Download the installer from the official install page and run it manually." /SD IDOK
+    SetErrorLevel 1
+    Quit
+  FarmDashRelayEnd:
+!macroend
+
 !macro FarmDashV5IdentityStop
   DetailPrint "V5 installer user identity could not be matched before selected-source preservation."
   MessageBox MB_ICONSTOP|MB_OK "Setup cannot confirm that this installer is running as the dashboard's Windows user. Nothing has been uninstalled. Run the update under the dashboard user's administrator account." /SD IDOK
@@ -446,6 +543,26 @@ FunctionEnd
 
 !macro customInstall
   !if "${APP_ID}" == "com.farmdashboard.rf"
+    ${GetParameters} $R9
+    ${GetOptions} $R9 "--farmdash-updater-handoff=" $R8
+    ${IfNot} ${Errors}
+      InitPluginsDir
+      ClearErrors
+      File /oname=$PLUGINSDIR\farmdash-updater-handoff.ps1 "${BUILD_RESOURCES_DIR}\updater-handoff.ps1"
+      ${If} ${Errors}
+        Goto FarmDashRelayCleanupDone
+      ${EndIf}
+      nsExec::ExecToStack `powershell.exe -NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File "$PLUGINSDIR\farmdash-updater-handoff.ps1" -Action ValidateRelay -SourceExe "$EXEPATH" -TempRoot "$TEMP"`
+      Pop $R0
+      Pop $R7
+      ${If} $R0 == "0"
+        ; The running relay cannot delete itself. Windows removes it and its
+        ; otherwise empty temporary directory at the next reboot.
+        Delete /REBOOTOK "$EXEPATH"
+        RMDir /REBOOTOK "$EXEDIR"
+      ${EndIf}
+    ${EndIf}
+    FarmDashRelayCleanupDone:
     ${If} $FarmDashUpgradeSelectionSaved == "1"
       SetShellVarContext current
       nsExec::ExecToLog `powershell.exe -NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File "$PLUGINSDIR\farmdash-upgrade-selection.ps1" -Action Restore -RoamingRoot "$FarmDashInitiatingRoamingRoot" -LocalRoot "$FarmDashInitiatingLocalRoot" -ExpectedSid "$FarmDashInitiatingSid" -ExpectedRoamingRoot "$FarmDashInitiatingRoamingRoot" -ExpectedLocalRoot "$FarmDashInitiatingLocalRoot"`

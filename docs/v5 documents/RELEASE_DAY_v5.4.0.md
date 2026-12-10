@@ -26,7 +26,7 @@ Three earlier 5.4.0 builds are kept beside it as `superseded-*.r1` / `.r2` / `.r
 
 **1. Automated — pass.** App Jest 2,923 tests (three suites timed out under full-suite load and passed when rerun alone), MJS 160, NEW APP screen tests 45, NEW APP type check, Lua syntax 233/233, `npm audit --omit=dev` 0 vulnerabilities. CI now also runs the screen tests and type check; runs on `dba59666`, `e4d2716d` and `3dd45704` passed.
 
-**3. Every screen — pass on the exact installer bytes.** The installed-equivalent app (unpacked from the 5.4.0 installer) ran on port 8790 with its own profile, against copies of seven exports: the four demo saves, copies of savegame13 (Moss Valley) and savegame7 (Saddle Creek), and the dedicated Witcombe mirror. Every sidebar page on every save was opened: **111 page loads, 0 errors, 0 crash screens, 0 NaN/undefined text** (Montana PF 23, Montana RF 24, Riverbend PF 8, Riverbend Base 8, Moss Valley 9, Saddle Creek 22, Witcombe 17).
+**3. Screen paths on seven held exports — pass for those paths.** The installed-equivalent app (unpacked from the 5.4.0 installer) ran on port 8790 with its own profile, against copies of seven exports: the four demo saves, copies of savegame13 (Moss Valley) and savegame7 (Saddle Creek), and the dedicated Witcombe mirror. Every sidebar page present in those exports was opened: **111 page loads, 0 errors, 0 crash screens, 0 NaN/undefined text** (Montana PF 23, Montana RF 24, Riverbend PF 8, Riverbend Base 8, Moss Valley 9, Saddle Creek 22, Witcombe 17). This did not exercise every catalogued optional-mod page or the Catuaí/Kinlaig demo exports named in the checklist.
 
 - Pastures low health: Saddle Creek, 288 animals, Avg Health click opened the list of all 164 low-health animals at once and the page stayed responsive. Witcombe correctly showed none.
 - Fields: every filter (counts add up: 6 = 4 harvest-ready + 2 needs work on Montana PF) and every sort, including Soil urgency on the Soil Fertilizer save, no errors.
@@ -53,6 +53,7 @@ Three earlier 5.4.0 builds are kept beside it as `superseded-*.r1` / `.r2` / `.r
 - (V4 side by side dropped: Graham, 8 Dec 2026 — V4 is legacy only.)
 - **In game (section 4), Dairy Core, Mod Assistant pictures, FPS (Tina B–F) and multiplayer/FTP/LAN tablet (G):** a single-mod PC world-load check passed, but committed export/app comparisons and these broader items remain open. The Ally game checks were blocked by RAM. The mod is the unchanged 5.3.0.0 file.
 - **"Include unowned fields":** every test export contains owned fields only, so the switch could not be exercised. Needs a fresh in-game export.
+- **Full demo-screen matrix:** Catuaí and Kinlaig held exports, absent optional-mod pages, and remaining interactions in checklist section 3 still need exact-package checks. The 111 successful page loads above cover only the pages present in the seven named exports.
 
 ## Known display issues, not fixed in 5.4.0
 

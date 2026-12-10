@@ -2,7 +2,7 @@
 
 Farm Dashboard has **two parts**: `FS25_FarmDashboard.zip` runs inside Farming Simulator 25 and exports farm data; the V5 Windows app displays it. Install both. Keep the ZIP's exact name so FS25 sees **one** Farm Dashboard mod, not two entries.
 
-> This guide describes the **5.4.0 app / 5.3.0.0 mod release**. Download both files from the latest V5 release. If you already run mod 5.3.0.0, only the app changes: it updates itself, or run the 5.4.0 installer over the top. From an older mod, close the game and replace `FS25_FarmDashboard.zip` in your `mods` folder (and on a dedicated server and its clients).
+> This guide describes the **5.4.0 app / 5.3.0.0 mod candidate**. When 5.4.0 is released, install the 5.4.0 Windows app manually, even if you already use V5: older V5 apps cannot automatically update to 5.4.0. If you already run mod 5.3.0.0, you do not need to replace the mod. From an older mod, close the game and replace `FS25_FarmDashboard.zip` in your `mods` folder (and on a dedicated server and its clients).
 
 ![The canonical Farm Dashboard ZIP in the FS25 mods folder](doc-screenshots/fd-install-010-mod-folder.png)
 
@@ -19,7 +19,7 @@ The game normally writes under `Documents\My Games\FarmingSimulator2025\modSetti
 
 ## 2. Install the Windows app
 
-Run `FS25-Farm-Dashboard-V5-Setup-5.4.0.exe` from the latest V5 release, then launch **Farm Dashboard V5** from the Start menu. Installed V5 normally uses `http://127.0.0.1:8768` on this PC.
+Once 5.4.0 is released, run `FS25-Farm-Dashboard-V5-Setup-5.4.0.exe` from that release, then launch **Farm Dashboard V5** from the Start menu. Installed V5 normally uses `http://127.0.0.1:8768` on this PC.
 
 Mod-image import is optional. If an optional ImageMagick step fails, the dashboard can still show farm data; use its built-in conversion path or return to images later. Do not install ImageMagick just to make first launch work.
 

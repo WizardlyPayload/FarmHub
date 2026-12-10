@@ -1,6 +1,6 @@
 # Farm Dashboard V5 5.4.0 — release test record
 
-**Status (9 December 2026): candidate, not published.** App 5.4.0 with the unchanged mod 5.3.0.0, rebuilt with the auto-update fix. Tested against the checklist in [RELEASE_TEST_CHECKLIST.md](RELEASE_TEST_CHECKLIST.md). In-game, multiplayer and auto-update install-on-restart items are still open (see the end).
+**Status (10 December 2026): candidate, not published.** App 5.4.0 with the unchanged mod 5.3.0.0, rebuilt with the auto-update fix. Tested against the checklist in [RELEASE_TEST_CHECKLIST.md](RELEASE_TEST_CHECKLIST.md). In-game export, multiplayer and auto-update install-on-restart items are still open (see the end).
 
 ## Exact candidate
 
@@ -44,12 +44,14 @@ Three earlier 5.4.0 builds are kept beside it as `superseded-*.r1` / `.r2` / `.r
 - B–F game items BLOCKED (Ally RAM; FS25 auto-updated to 1.26.0.0 and a bare base-map load hit the memory gate). G1/G2 BLOCKED (no dedicated server, FTP or second client). G3 LAN PARTIAL: LAN off by default; same-machine requests are not proof for a real tablet.
 - Ally restored to its as-found 5.1.18 file-for-file, 0 mismatches; ALLY RELEASED.
 
+**4. PC game startup — bounded partial, 10 December.** With FS25 1.26.0.0 in an isolated temporary profile, the exact mod 5.3.0.0 ZIP was the only optional mod selected alongside base-game DLC. A disposable Riverbend Springs New Farmer career reached the playable farm; the log recorded FarmDash mod load, export-authority initialization and `CURRENT_MISSION_START`, with no Lua or FarmDash stack error observed. The desktop app was not connected, so the mod remained at `waiting for dashboard identity`; there was no committed JSON export or app/game data comparison. The game was exited without saving and its process closed. Private log: `Z:\Graham\agent-comms\farmhub-app-540-release-20261208\evidence\pc-20261210\riverbend-minimal-world-log.txt`, SHA-256 `153285E82172EFBEED2A60AA3C31FDC142AF33255A9B3AF249088675050813A8`. This is a single-mod world-load result, not a normal-mod-set or full in-game acceptance. A separate disposable Moss Valley attempt with 275 selected mods stalled at 40% load and was stopped; it provides no heavy-save pass and no established cause.
+
 ## Open — must be done before release
 
 - **Auto-update install-on-restart:** not yet seen end to end on the fixed build (needs a disposable install of the new 5.4.0 and a local feed; clicking Restart must install and relaunch).
 - **Settings → About in the app window** showing 5.4.0.
 - (V4 side by side dropped: Graham, 8 Dec 2026 — V4 is legacy only.)
-- **In game (section 4), Dairy Core, Mod Assistant pictures, FPS (Tina B–F) and multiplayer/FTP/LAN tablet (G):** not run on 5.4.0; blocked on the Ally. The mod is the unchanged 5.3.0.0 file.
+- **In game (section 4), Dairy Core, Mod Assistant pictures, FPS (Tina B–F) and multiplayer/FTP/LAN tablet (G):** a single-mod PC world-load check passed, but committed export/app comparisons and these broader items remain open. The Ally game checks were blocked by RAM. The mod is the unchanged 5.3.0.0 file.
 - **"Include unowned fields":** every test export contains owned fields only, so the switch could not be exercised. Needs a fresh in-game export.
 
 ## Known display issues, not fixed in 5.4.0

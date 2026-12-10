@@ -4,7 +4,7 @@
 
 ## Exact candidate
 
-Source commit `ae951eb3` on `claude/app-ws-security-release` ([PR #20](https://github.com/WizardlyPayload/FarmHub/pull/20)). Built with `npm run build:app:v5` and the private-output guard; the build's own checks passed (fresh UI proof, private-package guard, V5 update-channel guard). **Private R5 drop:** `Z:\Graham\agent-comms\farmhub-app-540-release-20261208\candidate-r5\`. The older flat drop in `C:\Users\Graham\Documents\FarmDash Release\` is superseded and must not be published.
+Source commit `ae951eb3` on `claude/app-ws-security-release` ([PR #20](https://github.com/WizardlyPayload/FarmHub/pull/20)). Built with `npm run build:app:v5` and the private-output guard; the build's own checks passed (fresh UI proof, private-package guard, V5 update-channel guard). **Private R5 drop:** `Z:\Graham\agent-comms\farmhub-app-540-release-20261208\candidate-r5\`. Its exact installer, blockmap and versioned feed were also staged flat in `C:\Users\Graham\Documents\FarmDash Release\` after moving the old R4 files to `superseded-*r4`; independent hashes matched. The unversioned local `latest-rf.yml` still identifies 5.2.7 and must not be used for 5.4.0 publication.
 
 | File | Size | SHA-256 |
 | --- | ---: | --- |

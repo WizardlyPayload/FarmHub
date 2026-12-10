@@ -2,18 +2,18 @@
 
 Player-facing history for the **V5 / new screens** line. Classic 4.x notes stay in [`../CHANGELOG.md`](../CHANGELOG.md).
 
-**Current V5 release pair:** app **5.4.0**, mod **5.3.0.0**. Use the two files from the same release. V5 uses **`latest-rf.yml` only**; the V4 feed remains separate.
+**Current public V5 release pair:** app **5.3.0**, mod **5.3.0.0**. App 5.4.0 is a private release candidate. Use the two files from the same public release. V5 uses **`latest-rf.yml` only**; the V4 feed remains separate.
 
 ---
 
-## 5.4.0 / 5.3.0.0 — app security update
+## 5.4.0 / 5.3.0.0 — app security update candidate
 
-This is a Windows-app-only update. The game mod stays at 5.3.0.0 and does not need replacing. **Install this one by hand:** download the 5.4.0 installer and run it over the top; your settings and saves are kept. Earlier V5 apps cannot update themselves to it (see below). From 5.4.0 on, automatic updates work.
+This is a Windows-app-only update. The game mod stays at 5.3.0.0 and does not need replacing. **When released, install this one by hand:** download the 5.4.0 installer and run it over the top. A bounded direct upgrade from 5.3.0 retained the app configuration, but connected saves and servers still need release testing. Earlier V5 apps cannot update themselves to it (see below). Future automatic installation has not passed its end-to-end test.
 
 - **Security fix in the live-update connection.** The app's WebSocket library (`ws`) is updated from 8.21.0 to 8.23.1 to fix GitHub advisory GHSA-37g9-w4hg-h9qr, published 1 December 2026, which let a connected client exhaust the app's memory and crash it by flooding it with ping messages. The app only accepts these connections from the same PC by default; a tablet on your home network can connect only after you turn on network viewing and it has the access token. No data could be read or changed through this flaw.
 - **Fixed the Pastures page crashing on saves with Realistic Farming Dairy Core.** When a dairy barn had no milking animals, the game mod sent its empty breed list in a form the page did not expect, and the whole Pastures page showed "Something went wrong". Found by the full pre-release page check on the Montana RF demo save; the page now treats it as an empty list.
 - **Vehicle pictures now follow FSG Mod Assistant's mods folder.** The app was meant to read the mods folder that Mod Assistant sets in FS25's `gameSettings.xml`, but it looked for the setting in a layout FS25 does not write, so it always fell back to the default `mods` folder. It now reads the real `<modsDirectoryOverride active="true" directory="..."/>` entry and ignores it when switched off. Found by the full pre-release check against a real `gameSettings.xml`.
-- **Fixed automatic updates.** Every V5 app up to 5.3.x downloaded new versions and then threw them away, so it never updated itself. The installers are not code-signed, but the app was set to accept only updates signed by a named publisher. 5.4.0 no longer asks for a signature, and the build now fails if that setting and the installer ever disagree again. Because the check runs inside the app you already have, 5.3.x and older still reject 5.4.0: install it by hand once. Found by the full pre-release install test.
+- **Automatic-update signature check corrected; installation still under test.** Every V5 app up to 5.3.x downloaded new versions and then threw them away, because it accepted only code-signed installers and ours are not signed. The 5.4.0 candidate removes that requirement and the build checks the setting against the installer. A separate end-to-end test downloaded 5.4.0 but failed during the installer restart path, so automatic installation is **not** claimed as fixed. Because the old check runs inside the app already installed, 5.3.x and older cannot automatically update to 5.4.0; a manual install is required.
 - No other screens, readings or game-mod behaviour change in this update.
 
 ---

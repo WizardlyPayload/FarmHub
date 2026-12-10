@@ -38,7 +38,7 @@ Run the installed app against each demo save's held export (Riverbend Base, Rive
 - [ ] **Fleet map:** map image matches the save; vehicle pins; every layer (crops, growth, ownership, fertiliser, weeds, stones, soil); orchard rows.
 - [ ] **Orchards:** grapes, olives, coffee, bananas; partly-owned rows.
 - [ ] **DLC cards:** Highlands Fishing, Pumps N' Hoses, Emergency Pack show when loaded and hide when not.
-- [ ] **Every companion page** in `NEW APP/src/sections/mods` (169 entries): each page whose mod is in a demo save renders with data; every other page is absent from the sidebar (no dead tabs). List any catalogued mod in no demo save and get Graham's decision before release.
+- [ ] **Every companion page** in `NEW APP/src/sections/mods` (165 entries in the 10 December 5.4 candidate): each page whose mod is in a demo save renders with data; every other page is absent from the sidebar (no dead tabs). List any catalogued mod in no demo save and get Graham's decision before release.
 - [ ] **Settings:** every tab (Dashboard, Servers & saves, FS25 mod, Appearance, Health, About); Auto-Detect Local Saves then Save adds a new save without restart; language switch; theme switch.
 - [ ] **Mod Assistant:** in a throwaway profile, set FSG Mod Assistant's `modsDirectoryOverride` to a collection folder; vehicle pictures load from it.
 - [ ] **Health:** live, held, stale and waiting states each shown correctly.

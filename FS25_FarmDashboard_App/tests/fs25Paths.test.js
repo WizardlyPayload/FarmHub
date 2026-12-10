@@ -47,6 +47,17 @@ describe('fs25Paths mods directory resolution', () => {
         expect(resolveModsDirectoryCandidatesForRoot(root)[0]).toBe(path.normalize(collection));
     });
 
+    test('readModsDirectoryOverride decodes XML entities in a collection path', () => {
+        const root = mkTempDir('fd-gs-entity-');
+        const collection = path.join(root, 'Farm & Field mods');
+        fs.mkdirSync(collection);
+        fs.writeFileSync(path.join(root, 'gameSettings.xml'),
+            `<gameSettings><modsDirectoryOverride active="true" directory="${collection.replace(/&/g, '&amp;')}"/></gameSettings>`,
+            'utf8');
+        expect(readModsDirectoryOverride(root)).toBe(path.normalize(collection));
+        expect(resolveModsDirectoryCandidatesForRoot(root)[0]).toBe(path.normalize(collection));
+    });
+
     test('readModsDirectoryOverride ignores an override that is switched off', () => {
         const root = mkTempDir('fd-gs-off-');
         const collection = mkTempDir('fd-coll-off-');

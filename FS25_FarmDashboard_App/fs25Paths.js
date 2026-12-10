@@ -93,6 +93,20 @@ function collectFs25DocumentRoots(getDocumentsPath) {
  * @param {string} raw
  * @returns {string|null}
  */
+function decodeXmlPath(value) {
+    return String(value).replace(/&(?:amp|lt|gt|quot|apos|#(?:\d+|x[\da-fA-F]+));/g, (entity) => {
+        const named = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&apos;': "'" };
+        if (Object.prototype.hasOwnProperty.call(named, entity)) return named[entity];
+        const numeric = entity.slice(2, -1);
+        const codePoint = numeric[0] === 'x'
+            ? Number.parseInt(numeric.slice(1), 16)
+            : Number.parseInt(numeric, 10);
+        return codePoint > 0 && codePoint <= 0x10ffff && !(codePoint >= 0xd800 && codePoint <= 0xdfff)
+            ? String.fromCodePoint(codePoint)
+            : entity;
+    });
+}
+
 function parseModsDirectoryOverride(raw) {
     const text = String(raw || '');
     const el = text.match(/<modsDirectoryOverride\b([^>]*?)\/?>(?:([^<]*)<\/modsDirectoryOverride>)?/i);
@@ -102,10 +116,10 @@ function parseModsDirectoryOverride(raw) {
         if (active && String(active[1]).trim().toLowerCase() === 'false') return null;
         const dir = attrs.match(/\bdirectory\s*=\s*"([^"]*)"/i);
         const val = (dir && dir[1]) || el[2];
-        if (val && String(val).trim()) return String(val).trim();
+        if (val && String(val).trim()) return decodeXmlPath(val).trim();
     }
     const attr = text.match(/\bmodsDirectoryOverride\s*=\s*"([^"]*)"/i);
-    if (attr && String(attr[1]).trim()) return String(attr[1]).trim();
+    if (attr && String(attr[1]).trim()) return decodeXmlPath(attr[1]).trim();
     return null;
 }
 

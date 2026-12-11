@@ -11,6 +11,8 @@ A security and bug-fix update for the Windows app. The game mod is unchanged: if
 - **Fleet map no longer crashes on farms without orchards.** On some saves with no orchards the whole Fleet map page showed "Something went wrong". It now opens normally.
 - **Vehicle pictures with FSG Mod Assistant.** The app now reads the mods folder Mod Assistant sets in FS25's `gameSettings.xml`. Before, it looked for that setting in the wrong format and always used the default `mods` folder, so pictures of mod vehicles kept in a Mod Assistant collection could be missing.
 - **Automatic updates fixed for future versions (final install test pending).** Earlier V5 apps could not update themselves: they discarded unsigned downloads, and their uninstaller deleted the folder the update was installing from. 5.4.0 fixes both and installs updates quietly before reopening.
+- **Lime on standard farms.** Fields no longer shows "Lime OK" on a grown crop when the game says the soil needs lime.
+- **"Include unowned fields" removed for now.** It never showed any unowned fields in V5; it will come back once that works.
 - No other screens, readings or game-mod behaviour change.
 
 ## Install or upgrade

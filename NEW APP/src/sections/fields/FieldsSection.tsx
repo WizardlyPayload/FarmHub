@@ -18,8 +18,6 @@ import {
   computeFieldStats,
   filterDisplayRows,
   filterFieldsForFarmView,
-  readIncludeUnownedPref,
-  writeIncludeUnownedPref,
 } from "./field-helpers";
 import {
   parseFieldCardSortMode,
@@ -173,7 +171,9 @@ export function FieldsSection() {
     asFieldFilter(sectionParams.filter)
   );
   const [searchTerm, setSearchTerm] = useState("");
-  const [includeUnowned, setIncludeUnowned] = useState(readIncludeUnownedPref);
+  // "Include unowned fields" is withdrawn for 5.4.0: the app server keeps only player-farm
+  // fields (farmScope prune), so the option never had rows to show. Restore with that fix.
+  const includeUnowned = false;
   const [sortMode, setSortMode] = useState<FieldCardSortMode>(readFieldCardSortPref);
   const [organicTick, setOrganicTick] = useState(0);
   const [rulesTick, setRulesTick] = useState(0);
@@ -309,12 +309,6 @@ export function FieldsSection() {
     setSectionParams({ ...sectionParams, filter: id === "all" ? undefined : id });
   };
 
-  const toggleIncludeUnowned = () => {
-    const next = !includeUnowned;
-    setIncludeUnowned(next);
-    writeIncludeUnownedPref(next);
-  };
-
   const onSortMode = (next: string) => {
     const mode = parseFieldCardSortMode(next);
     setSortMode(mode);
@@ -446,14 +440,6 @@ export function FieldsSection() {
               </button>
             ))}
           </div>
-          <label class="fd-fields__toggle" title={t("fields.includeUnownedTitle")}>
-            <input
-              type="checkbox"
-              checked={includeUnowned}
-              onChange={toggleIncludeUnowned}
-            />
-            <span>{t("fields.includeUnowned")}</span>
-          </label>
           <label class="fd-fields__sort" title={t("fields.sortTitle")}>
             <span>{t("fields.sortLabel")}</span>
             <select

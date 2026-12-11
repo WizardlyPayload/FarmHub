@@ -615,7 +615,24 @@ export function overviewSoilLine(field: FieldRecord): string | null {
   return null;
 }
 
-export function buildSoilBars(field: FieldRecord): { nitrogen: SoilBarModel; ph: SoilBarModel } {
+/**
+ * Vanilla soil lime state for display. The mod's `needsLime` is a *suggestion* flag: it is
+ * cleared once an arable crop is past stage 3 (too late to lime), so a grown crop on
+ * acidic soil would read "Lime OK" while FS25 says "Needs lime". Show the soil's own
+ * lime level when the export has it (mod threshold 0.95), unless lime is switched off.
+ */
+export function vanillaSoilNeedsLime(field: FieldRecord, gameSettings?: GameSettings): boolean {
+  if (gameSettings && gameSettings.limeRequired === false) return false;
+  const raw = field.limeLevel;
+  const level = raw == null || raw === "" ? NaN : Number(raw);
+  if (Number.isFinite(level)) return level < 0.95;
+  return field.needsLime === true;
+}
+
+export function buildSoilBars(
+  field: FieldRecord,
+  gameSettings?: GameSettings,
+): { nitrogen: SoilBarModel; ph: SoilBarModel } {
   const reading = resolveSoilReading(field);
   const isPF = field.isPrecisionFarming;
 
@@ -738,9 +755,10 @@ export function buildSoilBars(field: FieldRecord): { nitrogen: SoilBarModel; ph:
       } // hasLivePh
     }
   } else {
-    phProgress = field.needsLime ? 0 : 100;
-    phColour = field.needsLime ? "#dc3545" : "#198754";
-    phLabel = field.needsLime ? t("fields.limeNeededSoil") : t("fields.limeOk");
+    const soilNeedsLime = vanillaSoilNeedsLime(field, gameSettings);
+    phProgress = soilNeedsLime ? 0 : 100;
+    phColour = soilNeedsLime ? "#dc3545" : "#198754";
+    phLabel = soilNeedsLime ? t("fields.limeNeededSoil") : t("fields.limeOk");
   }
 
   if (reading.nitrogen.reason === "held") {

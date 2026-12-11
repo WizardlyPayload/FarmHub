@@ -86,7 +86,7 @@ export function FieldCard({
 
   const status = buildStatusBadge(displayField);
   const progress = buildProgressBar(displayField);
-  const soil = buildSoilBars(displayField);
+  const soil = buildSoilBars(displayField, gameSettings);
   const moisture = buildMoistureLabel(displayField);
   const weed = buildWeedBadge(displayField);
   const forage = buildForageBadges(displayField);

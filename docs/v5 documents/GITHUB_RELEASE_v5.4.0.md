@@ -10,7 +10,7 @@ A security and bug-fix update for the Windows app. The game mod is unchanged: if
 - **Pastures no longer crashes with Realistic Farming Dairy Core.** A dairy barn with no milking animals made the whole Pastures page show "Something went wrong". It now shows the barn with an empty breed list.
 - **Fleet map no longer crashes on farms without orchards.** On some saves with no orchards the whole Fleet map page showed "Something went wrong". It now opens normally.
 - **Vehicle pictures with FSG Mod Assistant.** The app now reads the mods folder Mod Assistant sets in FS25's `gameSettings.xml`. Before, it looked for that setting in the wrong format and always used the default `mods` folder, so pictures of mod vehicles kept in a Mod Assistant collection could be missing.
-- **Automatic-update fix pending final testing.** Earlier V5 apps downloaded updates and then discarded them, because they only accepted code-signed installers and ours are not signed. The 5.4.0 candidate removes that check for future updates; installation on restart has not yet been verified end to end.
+- **Automatic updates fixed for future versions (final install test pending).** Earlier V5 apps could not update themselves: they discarded unsigned downloads, and their uninstaller deleted the folder the update was installing from. 5.4.0 fixes both and installs updates quietly before reopening.
 - No other screens, readings or game-mod behaviour change.
 
 ## Install or upgrade

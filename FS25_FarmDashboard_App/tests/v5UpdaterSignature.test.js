@@ -34,6 +34,32 @@ function runGuard(outDir) {
 
 const baseUpdateYml = 'owner: WizardlyPayload\nrepo: FarmHub\nprovider: github\nreleaseType: release\nchannel: latest-rf\nupdaterCacheDirName: fs25-farm-dashboard-rf-updater\n';
 
+describe('V5 auto-update install path', () => {
+    const nsh = fs.readFileSync(path.join(__dirname, '..', 'build', 'installer.nsh'), 'utf8');
+    const updaterJs = fs.readFileSync(path.join(__dirname, '..', 'app-updater.js'), 'utf8');
+
+    test('upgrade uninstall keeps the updater cache the new setup runs from', () => {
+        const keep = nsh.slice(nsh.indexOf('FarmDash_UnKeepScript:'), nsh.indexOf('FarmDash_UnKeepLegacy:'));
+        expect(keep).toMatch(/\$\{If\} \$\{isUpdated\}\s+nsExec::ExecToLog `[^`]*-Mode Keep[^`]*-KeepUpdaterCache`/);
+        expect(keep).toMatch(/\$\{Else\}\s+nsExec::ExecToLog `(?:(?!-KeepUpdaterCache)[^`])*-Mode Keep(?:(?!-KeepUpdaterCache)[^`])*`/);
+        const check = nsh.slice(nsh.indexOf('FarmDash_UnKeepDone:'), nsh.indexOf('FarmDash_UnKeepCacheRemains:'));
+        expect(check.indexOf('${isUpdated}')).toBeGreaterThan(-1);
+        expect(check.indexOf('${isUpdated}')).toBeLessThan(check.indexOf('fs25-farm-dashboard-rf-updater'));
+        const legacy = nsh.slice(nsh.indexOf('FarmDash_UnKeepLegacyRf:'), nsh.indexOf('FarmDash_UnKeepLegacyClassic:'));
+        expect(legacy).toMatch(/\$\{IfNot\} \$\{isUpdated\}\s+RMDir \/r "\$LOCALAPPDATA\\fs25-farm-dashboard-rf-updater"/);
+    });
+
+    test('the rejected cached-update relay is not in the installer', () => {
+        expect(nsh).not.toMatch(/updater-handoff|FarmDashV5RelayCachedUpdate/);
+        expect(fs.existsSync(path.join(__dirname, '..', 'build', 'updater-handoff.ps1'))).toBe(false);
+    });
+
+    test('Restart and install runs the update silently and relaunches', () => {
+        expect(updaterJs).toMatch(/autoUpdater\.quitAndInstall\(true, true\)/);
+        expect(updaterJs).not.toMatch(/autoUpdater\.quitAndInstall\(false/);
+    });
+});
+
 describe('V5 auto-update signature settings', () => {
     test('the V5 build does not name a publisher unless it is really signed', () => {
         if (usesRealSigning(v5Builder)) return;

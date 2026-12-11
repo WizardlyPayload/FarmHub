@@ -696,7 +696,14 @@ FarmDashUnEdReady:
     DetailPrint "Keeping settings and offline snapshots; removing caches and temporary data..."
     IfFileExists "$INSTDIR\resources\uninstall-user-data.ps1" FarmDash_UnKeepScript FarmDash_UnKeepLegacy
     FarmDash_UnKeepScript:
-      nsExec::ExecToLog `powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -WindowStyle Hidden -File "$INSTDIR\resources\uninstall-user-data.ps1" -Mode Keep -Edition $R4 -RoamingBase "$APPDATA" -LocalBase "$LOCALAPPDATA" -TraceLog "$TEMP\FarmDashUserDataUninstall.log"`
+      ; electron-builder runs the old uninstaller with --updated on every upgrade. An
+      ; electron-updater upgrade runs the new setup from the updater cache, so the cache
+      ; must survive or the running setup blocks its own upgrade (5.3.0 exit 1).
+      ${If} ${isUpdated}
+        nsExec::ExecToLog `powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -WindowStyle Hidden -File "$INSTDIR\resources\uninstall-user-data.ps1" -Mode Keep -Edition $R4 -RoamingBase "$APPDATA" -LocalBase "$LOCALAPPDATA" -TraceLog "$TEMP\FarmDashUserDataUninstall.log" -KeepUpdaterCache`
+      ${Else}
+        nsExec::ExecToLog `powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -WindowStyle Hidden -File "$INSTDIR\resources\uninstall-user-data.ps1" -Mode Keep -Edition $R4 -RoamingBase "$APPDATA" -LocalBase "$LOCALAPPDATA" -TraceLog "$TEMP\FarmDashUserDataUninstall.log"`
+      ${EndIf}
       Pop $R0
       !insertmacro FarmDashAssertCleanupSuccess "User profile cleanup"
       Goto FarmDash_UnKeepDone
@@ -706,7 +713,9 @@ FarmDashUnEdReady:
       Goto FarmDash_UnKeepLegacyClassic
     FarmDash_UnKeepLegacyRf:
       RMDir /r "$LOCALAPPDATA\fs25-farm-dashboard-rf"
-      RMDir /r "$LOCALAPPDATA\fs25-farm-dashboard-rf-updater"
+      ${IfNot} ${isUpdated}
+        RMDir /r "$LOCALAPPDATA\fs25-farm-dashboard-rf-updater"
+      ${EndIf}
       Goto FarmDash_UnKeepDone
     FarmDash_UnKeepLegacyClassic:
       RMDir /r "$LOCALAPPDATA\fs25-farm-dashboard"
@@ -714,6 +723,10 @@ FarmDashUnEdReady:
     FarmDash_UnKeepDone:
     !if "${APP_ID}" == "com.farmdashboard.rf"
       IfFileExists "$LOCALAPPDATA\fs25-farm-dashboard-rf" FarmDash_UnKeepCacheRemains
+      ; During an upgrade the updater cache is kept on purpose (see above).
+      ${If} ${isUpdated}
+        Goto FarmDash_UnKeepCacheChecked
+      ${EndIf}
       IfFileExists "$LOCALAPPDATA\fs25-farm-dashboard-rf-updater" FarmDash_UnKeepCacheRemains
       IfFileExists "$LOCALAPPDATA\com.farmdashboard.rf-updater" FarmDash_UnKeepCacheRemains
       Goto FarmDash_UnKeepCacheChecked

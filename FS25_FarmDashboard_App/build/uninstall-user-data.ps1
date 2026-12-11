@@ -17,7 +17,13 @@ param(
     # APPDATA/LOCALAPPDATA environment values, silently cleaning the wrong view.
     [string]$RoamingBase,
     [string]$LocalBase,
-    [string]$TraceLog
+    [string]$TraceLog,
+
+    # Set by NSIS only when a newer installer is upgrading this one (--updated).
+    # electron-updater runs that installer from this edition's updater cache, so
+    # deleting the cache would hit the running setup and fail the whole upgrade.
+    # Keep mode only; electron-updater clears its own cache after the update.
+    [switch]$KeepUpdaterCache
 )
 
 $ErrorActionPreference = 'Stop'
@@ -131,9 +137,14 @@ function Get-ProfileRoots([string]$EditionName, [string]$RoamingDirectory, [stri
             $local += Join-Path $LocalDirectory $u
         }
     }
+    $updaterRoots = @()
+    if ($LocalDirectory) {
+        foreach ($u in $updater) { $updaterRoots += Join-Path $LocalDirectory $u }
+    }
     return @{
         Roaming = $roaming | Select-Object -Unique
         Local   = $local | Select-Object -Unique
+        Updater = $updaterRoots | Select-Object -Unique
     }
 }
 
@@ -230,7 +241,13 @@ if ($Mode -eq 'Full') {
     foreach ($p in $roots.Local) { Remove-Tree $p }
 } else {
     Write-Host "[FarmDash uninstall] Keeping $Edition settings (config.json) and offline snapshots (serverLiveCache)..."
-    foreach ($p in $roots.Local) { Remove-Tree $p }
+    foreach ($p in $roots.Local) {
+        if ($KeepUpdaterCache -and (@($roots.Updater) -contains $p)) {
+            Write-CleanupTrace "Upgrade in progress; keeping updater cache: $p"
+            continue
+        }
+        Remove-Tree $p
+    }
     foreach ($p in $roots.Roaming) { Prune-ProfileKeepSettings $p }
 }
 

@@ -20,6 +20,7 @@ import {
   optionalOrganicSkipKeyForField,
   readOptionalOrganicSkipMap,
   writeOptionalOrganicSkipMap,
+  vanillaSoilNeedsLime,
 } from "./field-helpers";
 import type { FieldRecord, GameSettings } from "@/lib/rules-engine";
 import { RfLandPanels } from "./RfLandPanels";
@@ -87,6 +88,7 @@ export function FieldCard({
   const status = buildStatusBadge(displayField);
   const progress = buildProgressBar(displayField);
   const soil = buildSoilBars(displayField, gameSettings);
+  const soilNeedsBaseLime = vanillaSoilNeedsLime(displayField, gameSettings);
   const moisture = buildMoistureLabel(displayField);
   const weed = buildWeedBadge(displayField);
   const forage = buildForageBadges(displayField);
@@ -191,6 +193,11 @@ export function FieldCard({
           <div class="fd-field-card__vanilla-head">
             <p class="fd-field-card__vanilla-label">{t("fields.rf.vanillaSecondary")}</p>
             {rfSoilActive ? <Badge tone={status.tone}>{status.label}</Badge> : null}
+            {/* Soil Fertilizer hides the base-game soil bars, but the game's Field Info still says
+                "Needs lime" from the base lime level, so keep that visible here. */}
+            {rfSoilActive && soilNeedsBaseLime ? (
+              <Badge tone="warn">{t("fields.limeNeededSoil")}</Badge>
+            ) : null}
           </div>
         ) : null}
 

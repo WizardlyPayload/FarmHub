@@ -2,7 +2,22 @@
 
 Player-facing history for the **V5 / new screens** line. Classic 4.x notes stay in [`../CHANGELOG.md`](../CHANGELOG.md).
 
-**Current V5 release pair:** app **5.3.0**, mod **5.3.0.0**. Use the two files from the same release. V5 uses **`latest-rf.yml` only**; the V4 feed remains separate.
+**Current public V5 release pair:** app **5.3.0**, mod **5.3.0.0**. App 5.4.0 is a private release candidate. Use the two files from the same public release. V5 uses **`latest-rf.yml` only**; the V4 feed remains separate.
+
+---
+
+## 5.4.0 / 5.3.0.0 — app security update candidate
+
+This is a Windows-app-only update. The game mod stays at 5.3.0.0 and does not need replacing. **When released, install this one by hand:** download the 5.4.0 installer and run it over the top. A bounded direct upgrade from 5.3.0 retained the app configuration, but connected saves and servers still need release testing. Earlier V5 apps cannot update themselves to it (see below). Future automatic installation has not passed its end-to-end test.
+
+- **Security fix in the live-update connection.** The app's WebSocket library (`ws`) is updated from 8.21.0 to 8.23.1 to fix GitHub advisory GHSA-37g9-w4hg-h9qr, published 1 December 2026, which let a connected client exhaust the app's memory and crash it by flooding it with ping messages. The app only accepts these connections from the same PC by default; a tablet on your home network can connect only after you turn on network viewing and it has the access token. No data could be read or changed through this flaw.
+- **Fixed the Pastures page crashing on saves with Realistic Farming Dairy Core.** When a dairy barn had no milking animals, the game mod sent its empty breed list in a form the page did not expect, and the whole Pastures page showed "Something went wrong". Found by the full pre-release page check on the Montana RF demo save; the page now treats it as an empty list.
+- **Fixed the Fleet map crashing on farms with no orchards.** When a save had no orchard rows, the game mod sent the empty list in a form the map did not expect and the whole Fleet map page showed "Something went wrong". Found by the pre-release page check on the Riverbend Base demo save; the map now treats it as an empty list.
+- **Vehicle pictures now follow FSG Mod Assistant's mods folder.** The app was meant to read the mods folder that Mod Assistant sets in FS25's `gameSettings.xml`, but it looked for the setting in a layout FS25 does not write, so it always fell back to the default `mods` folder. It now reads the real `<modsDirectoryOverride active="true" directory="..."/>` entry and ignores it when switched off. Found by the full pre-release check against a real `gameSettings.xml`.
+- **Automatic updates fixed for future versions (final install test pending).** Every V5 app up to 5.3.x could never update itself, for two reasons. It accepted only code-signed installers, and ours are not signed, so it threw every download away. And during an update the old app's uninstaller deleted the folder the new installer was running from, so the install failed with "cannot be closed" / "Failed to uninstall old application files". 5.4.0 removes the signature requirement, keeps that folder during an update, and installs updates quietly before reopening the app. Both faults sit inside the app being replaced, so 5.3.x and older still cannot update themselves to 5.4.0: install it by hand once.
+- **Lime shown from the soil on standard farms.** On saves without Precision Farming, a grown crop on acidic soil showed "Lime OK" while FS25 said "Needs lime": the Fields page read the "suggest liming" flag, which switches off once a crop is too far along to lime. It now shows the soil's own lime level. Found by the full pre-release check.
+- **"Include unowned fields" removed for now.** The option on the Fields page never showed any unowned fields in V5, because the app keeps only your own farm's fields. It is removed until that is fixed properly.
+- No other screens, readings or game-mod behaviour change in this update.
 
 ---
 

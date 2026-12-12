@@ -1,0 +1,1031 @@
+{
+  "package": {
+    "appDir": "C:\\Users\\Graham\\AppData\\Local\\Temp\\farmhub-v540-demo-headless-qa\\app-fixed",
+    "appAsarSha256": "28871A991D449F183DE2E3C454CCBE2370FDB977204F05688C0D22910A574435",
+    "indexSha256": "816228C2A612FDB89F3FF8760A7F4C977744E4F9B3C169D88D58D419E7072C32",
+    "entryJs": "/assets/main-CrSBKcns.js",
+    "entrySha256": "E700F4E7B01DC473207846B8A3D980A872E040E774449620A884E26EF324F90C"
+  },
+  "testedAt": "2026-12-11T15:28:06.562Z",
+  "sources": [
+    {
+      "name": "Montana PF",
+      "activePath": "C:\\Users\\Graham\\.codex\\private-backups\\farmhub-demo-20261127\\exports\\savegame18\\active.xml",
+      "activeSha256": "54D25DCAD98DA6CCFFF0F4B2E3B875B51F4F01747DB46AD84E8AA540289CD1E8",
+      "slotPath": "C:\\Users\\Graham\\.codex\\private-backups\\farmhub-demo-20261127\\exports\\savegame18\\fd-5dd70e6d817d44d7-79\\slot-b.xml",
+      "slotSha256": "5449DA48500B9B833C131538A939676184C40A3344F44F2E45B6070A102B1F8F",
+      "generation": 13,
+      "mapTitle": "Montana Map, Multifruit 4x",
+      "payloadCounts": {
+        "fields": 122,
+        "vehicles": 23,
+        "animals": 22,
+        "companionPages": 22
+      },
+      "expectedValues": {
+        "farmMoney": 99478.845692164,
+        "ownedFields": 6,
+        "ownedChains": 3
+      },
+      "valueChecks": {
+        "money": true,
+        "fields": true,
+        "productions": true,
+        "orchardRows": true,
+        "absentOptional": true
+      },
+      "sidebar": [
+        {
+          "label": "Save overview",
+          "title": "Save overview"
+        },
+        {
+          "label": "Fields",
+          "title": "Fields"
+        },
+        {
+          "label": "Vehicles",
+          "title": "Vehicles"
+        },
+        {
+          "label": "Pastures",
+          "title": "Pastures"
+        },
+        {
+          "label": "Productions",
+          "title": "Productions"
+        },
+        {
+          "label": "Storage",
+          "title": "Storage"
+        },
+        {
+          "label": "Economy",
+          "title": "Economy"
+        },
+        {
+          "label": "Fleet map",
+          "title": "Fleet map"
+        },
+        {
+          "label": "Red Tape",
+          "title": "Red Tape"
+        },
+        {
+          "label": "I Need A Loan",
+          "title": "I Need A Loan"
+        },
+        {
+          "label": "Automatic Loan Repay",
+          "title": "Automatic Loan Repay"
+        },
+        {
+          "label": "Dynamic Market",
+          "title": "Dynamic Market"
+        },
+        {
+          "label": "Seasonal Milk Production",
+          "title": "Seasonal Milk Production"
+        },
+        {
+          "label": "Realistic Animal Losses",
+          "title": "Realistic Animal Losses"
+        },
+        {
+          "label": "Animal Food Overview",
+          "title": "Animal Food Overview"
+        },
+        {
+          "label": "Animal Food Calculator",
+          "title": "Animal Food Calculator"
+        },
+        {
+          "label": "Factory Profit Calculator",
+          "title": "Factory Profit Calculator"
+        },
+        {
+          "label": "Moisture System",
+          "title": "Moisture System"
+        },
+        {
+          "label": "Field Leasing",
+          "title": "Field Leasing"
+        },
+        {
+          "label": "Smart Crop Control",
+          "title": "Smart Crop Control"
+        },
+        {
+          "label": "Punctured Tires",
+          "title": "Punctured Tires"
+        },
+        {
+          "label": "Imperial System",
+          "title": "Imperial System"
+        }
+      ],
+      "pages": [
+        {
+          "label": "Save overview",
+          "section": "overview",
+          "text": "Save overview\n\nStatus at a glance — jump straight to what needs attention.\n\n11:35\nMontana Map, Multifruit 4x\n32°C\nRainy\nRealistic Farming suite\nAutomatic Loan Repay 1.0.0.1\nI Need A Loan 1.0.0.1\nRealistic Diesel Price 2.2.0.0\nDynamic Market 1.3.0.0\nSoil Work Yield Bonus 1.3.0.1\nSmart Crop Control 1.2.0.0\nAnimal Food Overview 1.1.0.0\nAnimal Food Calculator 1.1.0.2\nRealistic Animal Losses 1.1.0.0\nSeasonal Milk Production 1.0.0.1\nFactory Profit Calculator 1.0.0.1\nTime Saving Stock Check 1.0.0.2\nAdvanced Maintenance 1.0.2.0\nPunctured Tires 1.0.1.0\nCollision Damage 1.2.0.0\nVehicle Mileage 1.0.0.1\nVehicle Years 1.0.0.6\nCourseplay 8.1.0.3\nSave Unit Profiles 1.2.0.2\nImperial System 1.1.0.0\nBushel Plus 1.0.0.0\nMoisture System 2.0.0.8\nField Leasing 1.0.0.1\nEconomy\nCurrent Money\n£99,478\nOutstanding Loan\n£0\nNet Worth\n£2,325,928\nFields\n\n122\nTotal Fields\n\n122 need work · 51 ready\n\nPastures\n\n0\nAnimals\n\n0 animals · 0 warnings\n\nVehicles\n\n23\nFleet\n\nProductions\n\n0\nIssues\n\nStorage\n\n0 field · 0 yard · 0 pallets\n\nBales & pallet stock\n\nFleet map\n\nFleet map\n\nACTIVITY\n*\n122 fields need work\n*\n51 fields ready to harvest\n*\nDiesel £1.81 / L · Game diesel price\n· · ·\nFIELDS\nField 1\nMAIZE\nGrowing · stage 4/7\nNeeds scan\nField 2\nSAFFLOWER\nReady to harvest\nNeeds scan\nField 3\nCARROT\nGrowing · stage 4/5\nNeeds scan\nField 4\nSOYBEAN2\nGrowing · stage 4/5\nNeeds scan\nField 5\nBUCKWHEAT\nReady to harvest\nNeeds scan\nField 6\nBUCKWHEAT\nReady to harvest\nNeeds scan\nField 7\nCANOLA\nReady to harvest\nNeeds scan\nField 8\nBEANS\nGrowing · stage 4/5\nNeeds scan\nField 9\nMUSTARD\nReady to harvest\nNeeds scan\nField 10\nPOTATO\nGrowing · stage 5/6\nNeeds scan\nField 11\nSUNFLOWER\nGrowing · stage 5/8\nNeeds scan\nField 12\nRed Beet\nGrowing · stage 4/5\nNeeds scan\nField 13\nCOTTON\nGrowing · stage 8/9\nNeeds scan\nField 14\nRYE\nReady to harvest\nNeed",
+          "chars": 7177,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "Fields",
+          "section": "fields",
+          "text": "Field Management\nHeld snapshot\nRefresh now\nTotal Fields\n\n6\n\nTotal Area\n\n45.6\n\nHectares\nNeeds Work\n\n6\n\nHarvest Ready\n\n4\n\nField companion mods\nMoisture System\nv2.0.0.8\nLimited reading\nMap moisture 16.6%\n\nOnly part of this list was read. Missing rows are not zero.\n\nOpen full page\nField Leasing\nv1.0.0.1\nLimited reading\n\nNo leases for this farm.\n\nOpen full page\nAlso installed\nSoil Work Yield Bonus\nDetected only\nSmart Crop Control\nOwn page\nOpen full page\nRefresh rules\nAll\nHarvest ready\nNeeds work\nGrowing\nEmpty\nInclude unowned fields\nOrder\nField number\nCrop\nSize\nWork needed\n6 fields",
+          "chars": 582,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "Vehicles",
+          "section": "vehicles",
+          "text": "Vehicle Fleet Management\n\nMonitor your vehicle fleet, fuel levels, and maintenance status\n\nMaintenance mods\nAdvanced Maintenance\n\nThis reading is not ready yet.\n\nTotal Vehicles\n23\nClick to show all equipment\nLow Fuel\n0\nClick to show < 25% fuel\nHigh Damage\n0\nClick to show > 20% damage\nCourseplay settings\nTable\nCards\nShow Filters\n23\nL630\nL630\n2021\nCase IH\nOperating Time\n0h\nOdometer\n0.0 mi\nTrip 0.0 mi\nCondition\n100%\n542, -1306\nShow on map\nAttachable Frontloader\n6R 185\n6R 185\n2024\nJohn Deere\nEngine Off\nOperating Time\n0h\nOdometer\n0.0 mi\nTrip 0.0 mi\nFuel\n100%\nCondition\n100%\n73, -1173\nShow on map\nTractor\nS7.800\nS7.800\n2018\nJohn Deere\nEngine Off\nOperating Time\n0h\nOdometer\n0.0 mi\nTrip 0.0 mi\nFuel\n99%\nCondition\n100%\n135, -1220\nShow on map\nCombine Drivable\nMEGA 1200L TANK\nMEGA 1200L TANK\n2019\nHardi\nOperating Time\n0h\nCondition\n100%\n494, -1308\nShow on map\nFillable Implement\nHD45X\nHD45X\n2019\nJohn Deere\nOperating Time\n0h\nCondition\n100%\n128, -1219\nShow on map\nCutter\nKUHN\nHR 6040 RCS + BTFR 6030\n2020\nKUHN\nOperating Time\n0h\nCondition\n100%\n57, -1173\nShow on map\nSowing Machine\nK105\nK105\n2008\nBREDAL\nOperating Time\n0h\nCondition\n100%\n494, -1291\nShow on map\nSpreader\nC16F\nC16F\n2021\nJohn Deere\nOperating Time\n0h\nOdometer\n0.0 mi\nTrip 0.0 mi\nCondition\n100%\n135, -1226\nShow on map\nCutter\nN70-40\nN70-40\n2019\nNardi\nOperating Time\n0h\nCondition\n100%\n128, -1219\nShow on map\nDynamic Mount Attacher Trailer\nJ&M\nX-Tended Reach 1112\n2000\nJ&M\nOperating Time\n0h\nCondition\n100%\n87, -1293\nShow on map\nAuger Wagon\nPOWERCHAIN 800\nPOWERCHAIN 800\n2022\nDalbo\nOperating Time\n0h\nCondition\n100%\n63, -1167\nShow on map\nCultivator\nTF 1512\nTF 1512\n2019\nKUHN\nOperating Time\n0h\nCondition\n100%\n60, -1173\nShow on map\nFillable Implement\nPartner 1600 FT\nPartner 1600 FT\n2017\nHORSCH\nOperating Time\n0h\nCondition\n100%\n87, -1286\nShow on map\nFill",
+          "chars": 3053,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "Pastures",
+          "section": "pastures",
+          "text": "Pasture Management\n\nMonitor pastures, livestock, and grazing conditions\n\nLivestock companion mods\nAnimal Food Calculator\nv1.1.0.2\nLimited reading\nvanilla\nFood x1\n1 day(s) per period\nOpen full page\nSeasonal Milk Production\nv1.0.0.1\nLimited reading\nMilk factor this period\n51%\nNext peak\nPeriod 1\n\nShown on its own. FarmHub does not multiply it into barn output.\n\nOpen full page\nAlso installed\nAnimal Food Overview\nOwn page\nOpen full page\nRealistic Animal Losses\nOwn page\nOpen full page\n\nTotal Pastures\n\n5\n\nActive Livestock\n\n0\n\nBirth Warnings\n\n0\n\nAvg Health\n\n—\n\n0 low-health\n5\nPastures\nView All Livestock\nBigSky Cow Stall\n0 total animals\nBigSky Cow Barn\n0 total animals\nBigSky Sheep Barn\n0 total animals\nBigSky Pig Barn\n0 total animals\nBigSky Chicken Coop\n0 total animals\nBigSky Cow Stall\nDetails\n\nNo animals in this pen.\n\nAnimals List\nFarm Statistics\nGenetics Overview\nWaiting for livestock data\n\nConnect to a save and ensure the FS25 mod is exporting animal data.",
+          "chars": 962,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "Productions",
+          "section": "productions",
+          "text": "Productions\n\n3 chains · Farm 1\n\nProduction companion mods\nFactory Profit Calculator\nv1.0.0.1\nLimited reading\nRecipe\tCycles / month\tUpkeep / month\tOutput at current price\tInputs if bought\tOwn inputs at sell price\tExpected margin, inputs bought\tExpected margin, own inputs\nGreenhouse For Rice Saplings · Rice Saplings\t48\t£2\tunavailable\t£14\tunavailable\tunavailable\tunavailable\nCorn Dryer · Corn Dryer\t720\t£120\tunavailable\tunavailable\tunavailable\tunavailable\tunavailable\nFermenting Silo · Grass Silage\t720\t£120\tunavailable\tunavailable\tunavailable\tunavailable\tunavailable\nFermenting Silo · Silage\t720\t£120\tunavailable\tunavailable\tunavailable\tunavailable\tunavailable\nFermenting Silo · Whole Crop Silage\t720\t£120\tunavailable\tunavailable\tunavailable\tunavailable\tunavailable\nFermenting Silo · Fermented alfalfa\t720\t£120\tunavailable\tunavailable\tunavailable\tunavailable\tunavailable\nFermenting Silo · Fermented clover\t720\t£120\tunavailable\tunavailable\tunavailable\tunavailable\tunavailable\nFermenting Silo · Corn Cob Mix Fermented\t720\t£120\tunavailable\tunavailable\tunavailable\tunavailable\tunavailable\nFermenting Silo · Hay\t24000\t£0\tunavailable\tunavailable\tunavailable\tunavailable\tunavailable\nFermenting Silo · Alfalfa hay\t24000\t£0\tunavailable\tunavailable\tunavailable\tunavailable\tunavailable\nFermenting Silo · Clover hay\t24000\t£0\tunavailable\tunavailable\tunavailable\tunavailable\tunavailable\nFermenting Silo · Straw\t24000\t£0\tunavailable\tunavailable\tunavailable\tunavailable\tunavailable\n\nWATER 144 L per month, storage 0 L of 2,000 L · RICESAPLINGS 48 L per month, storage 0 L of 500 L · Theoretical peak output value £575 (not a current price)\n\nMAIZE 360,000 L per month, storage 0 L of 1,000,000 L · PROPANE 36,000 L per month, storage 0 L of 1,000,000 L · MAIZE2 306,000 L per month, storage 0 L of 1,000,000 L · Theor",
+          "chars": 5369,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "Storage",
+          "section": "storage",
+          "text": "Storage\nAir moisture 16.6%\nSilo & bunker stock\n\nStock Check is showing a different farm in game.\n\nNo placeable storage reported for your farm yet.\n\nEnsure the Farm Dashboard mod is active and you own silos, bunkers, or husbandry storage on the map.\n\nBale stock\n\nTotals for your farm — loose on cropland vs everything in storage (yards, sheds, roads, and bale buildings).\n\nLoose on cropland\n0\n\nOn the ground inside registered field boundaries (same logic as the Fields tab).\n\nNone\n\nStorage\n0\n\nYards, lanes, sheds, and bale storage buildings on your farmland — not credited to a field polygon.\n\nNone\n\nNo physical bales detected for your farm in this scan.\n\nPallets & big bags\n\nPallets, big bags, and IBCs grouped by product. Full units are counted together; partially used units are listed separately.\n\nNo pallets, big bags, or IBCs found for this farm.\n\nPallets, big bags, and IBCs grouped by product. Full units are counted together; partially used units are listed separately.",
+          "chars": 977,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "Economy",
+          "section": "economy",
+          "text": "Economic Dashboard\n\nMonitor your finances, purchases, and market prices\n\nOpen Red Tape\nCurrent Money\n£99,478\nAvailable funds\nTracked asset value\n£2,226,450\nVehicles, buildings, land and animals\nOutstanding Loan\n£0\nCurrent debt\nNet Worth\n£2,325,928\nAssets - debt\nCompanion mods\nAutomatic Loan Repay\nv1.0.0.1\nLive reading\nKeep £25,000\nRepays at 3:00\nOpen full page\nRealistic Diesel Price\nv2.2.0.0\nLive reading\nDiesel price\n1.81 / L\nPrice source\nGame diesel price\n\nActive diesel mods: Realistic Diesel Price\n\nSave Unit Profiles\nv1.2.0.2\nLimited reading\nMoney unit: GBP\nProfile settings could not be fully verified\nField Leasing\nv1.0.0.1\nLimited reading\n\nNo leases for this farm.\n\nOpen full page\nAlso installed\nI Need A Loan\nOwn page\nOpen full page\nDynamic Market\nOwn page\nOpen full page\nImperial System\nOwn page\nOpen full page\nMarket Prices\nEquipment Purchases\nBy Crop\nBy Location\nCrops\nBarley\nNo selling point available.\nNo locations available\nCanola\nNo selling point available.\nNo locations available\nCarrot\nNo selling point available.\nNo locations available\nCorn\nNo selling point available.\nNo locations available\nCotton\nNo selling point available.\nNo locations available\nGrape\nNo selling point available.\nNo locations available\nOat\nNo selling point available.\nNo locations available\nOlive\nNo selling point available.\nNo locations available\nParsnip\nNo selling point available.\nNo locations available\nPea\nNo selling point available.\nNo locations available\nPotato\nNo selling point available.\nNo locations available\nRed Beet\nNo selling point available.\nNo locations available\nRice\nNo selling point available.\nNo locations available\nSorghum\nNo selling point available.\nNo locations available\nSoybeans\nNo selling point available.\nNo locations available\nSpinach\nNo selling point available.\nNo locations ava",
+          "chars": 17279,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "Fleet map",
+          "section": "map",
+          "text": "Fleet map\n\nLive vehicle pins, productions, pastures, and field overlays on the PDA overview.\n\nMontana Map, Multifruit 4x\n\nOverlay\nNo field overlay\nCrops\nGrowth\nFarm ownership\nWeeds\nNeeds plowing\nNeeds rolling\nMulched\nStones\nWatered\nNitrogen\npH\nSoil type\nCrop moisture\nWork needed\nShow all farms on the server\nProductions, pastures and sell points\nHide map border\nShow names\n23 on map\nAll machines\nTractors\nHarvesters\nTrailers\nTrucks\nCars\nLoaders\nHeaders\nImplements\nOther\n−\n+\nReset view\nFit items\nN\n\nCould not load overview for Montana Map, Multifruit 4x. Confirm FS25_*Montana*.zip is in your mods folder on the PC running Farm Dashboard.\n\nOVERLAY COLOURS\nOverlay colours will appear when field data is available.\n2\n77\n\nColours are scaled across fields on this map (2 – 77).\n\nFARM COLOURS\nMy farm\n\nField colours follow each field’s outline. Values are per-field totals, not a pixel density map. Precision Farming and Soil Fertilizer replace the vanilla fertilized and lime maps when they are loaded.\n\nIcons show vehicle type and face the way the machine is pointing when live data includes heading. Hide map border crops PDA chrome off the overview.",
+          "chars": 1149,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "Red Tape",
+          "section": "redtape",
+          "text": "Red Tape\n\nFarm 1 · Tier D\n\nCompliance tierD\nPoints\n0\nPolicies\n10\nPolicies\nPolicy\tWarnings\tWatched\tNext eval.\nAnimal Feed\t0\t—\t9\nAnimal Bedding\t0\t—\t9\nAnimal Spacing\t0\t—\t9\nAnimal Conditions\t0\t—\t9\nSustainable Forestry\t0\t—\t9\nSlurry Management\t0\t—\t9\nManure Management\t0\t—\t9\nCrop Rotation\t0\t—\t20\nWater Contamination\t0\t—\t9\nRestricted Slurry Application\t0\t—\t9\nHarvest history (crop rotation)\n\nNo harvest history exported for this farm yet.\n\nActive schemes\n\nNo active schemes\n\nAvailable schemes\nReduced Bale Wrapping D\nBrand Demo D\nNatural Grazing D\nNatural Fertiliser D\nTax\n\nRecorded tax lines this month: income £0, expenses £0\n\nMonth\tTaxable\tTax\tStatus\nNo statements yet\nGrants\n—\n— · —\n—\n— · —\n—\n— · —",
+          "chars": 694,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "I Need A Loan",
+          "section": "mod-iNeedALoan",
+          "text": "I Need A Loan\nv1.0.0.1\nLast reading\n\nI Need A Loan offers to borrow the shortfall when you buy something you cannot afford, in steps of the bank's loan size. This page shows how much credit is left and where the offer pops up.\n\nFarm balance\n£99,478\nBank loan\n£0\n£0 interest per day\nStill available to borrow\n£3,000,000\n600 steps of £5,000\nCredit limit\n£3,000,000\nBank interest rate\n4.0%\nPer year, charged daily\nCredit line used\n\n£0 of £3,000,000 borrowed\n\nLoan offers\nWhen buying\tOffer shown\nPopup Vehicle Purchase\tYes\nPopup Vehicle Leasing\tYes\nPopup Construction And Placeables\tYes\nPopup Farmland Purchase\tYes\nPopup Product Purchase\tYes\nPopup Animal Purchase\tYes\nPopup Workshop Repair\tYes\nPopup Workshop Repaint\tYes\nPopup Existing Building Purchase\tYes\nPopup Production Purchase\tYes\nPopup Pallet Shop\tYes\nWhere the mod is active\nVehicle shop\nYes\nConstruction\nYes\nFarmland purchase\nYes\nAnimal dealer\nYes\nRefill dialogs\nYes\nWorkshop repairs\nYes\nPallet shop\nYes\nPlaceable upgrades\nYes\nMod settings\nBorrowing step\n£5,000\nExtra buffer on top of the price\n£5,000\nLow-balance buffer enabled\nYes\nLow-balance warning level\n£10,000\nAbout this mod\n\nAdds a clearer loan request flow and shopping helpers when you need extra credit for purchases.\n\nDetected version\n1.0.0.1\nMod folder\nFS25_INeedALoan\nWhat to look for in game\nTry to buy something above your balance: the mod offers the missing amount as a loan.\nThe loan is the normal bank loan, so repay it on the Finances page.\nEach offer can be switched off in the game's settings menu.",
+          "chars": 1526,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "Automatic Loan Repay",
+          "section": "mod-automaticLoanRepay",
+          "text": "Automatic Loan Repay\nv1.0.0.1\nLast reading\n\nAutomatic Loan Repay pays down the bank loan once a month at a set hour, using only the cash above the amount you keep back, in whole loan steps. This page shows what the next run will repay.\n\nBank loan\n£0\n£0 interest per day\nFarm balance\n£99,478\nNext automatic repayment\n£0\nAlready ran this month\nLoan afterwards\n£0\nBalance afterwards £99,478\nCash kept back\n£25,000\nNever repays below this balance\nNext run\nRepayment due this month\nNo\nRuns at\n03:00\nIn\n—\nCash above the kept-back amount\n£74,478\nRepaid in steps of\n£5,000\n\nNo bank loan: nothing to repay.\n\nMod settings\nCash kept back\n£25,000\nRuns at\n03:00\nRepaid in steps of\n£5,000\nMod defaults\n£25,000 at 03:00\n\nKept-back choices: £10,000, £15,000, £20,000, £25,000, £30,000, £40,000, £50,000, £75,000, £100,000, £150,000, £200,000\n\nAbout this mod\n\nAutomatically pays down outstanding farm loans at a chosen in-game hour while keeping a minimum cash balance.\n\nDetected version\n1.0.0.1\nMod folder\nFS25_AutomaticLoanRepay\nWhat to look for in game\nChange the kept-back amount and the repayment hour in the game's settings menu.\nA notification appears when a repayment is made.\nIt runs once per month; if you are short that month, it waits until the next.",
+          "chars": 1245,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "Dynamic Market",
+          "section": "mod-dynamicMarket",
+          "text": "Dynamic Market\nv1.3.0.0\nLast reading\n\nThese prices and trends belong to the shared market, not this farm's sales or income. Dynamic Market moves selling prices by group with season, weather, supply and demand; large sales can temporarily lower one station's price. Use the current move and next-period outlook to plan when and where to sell.\n\nMarket period\nPeriod 6\nYear 1\nStrongest rise\nbuilding materials\n+4.4%\nStrongest fall\nforage crops\n−10.9%\nStations under sell pressure\n0\nPrices adjusted\n3,744\nat 57 selling points\nMarket groups\nGroup\tPrice move now\tTrend\tNext period\tWeather\tSupply\tDemand\tVolatility\ncrop farming\t+0.24%\tSteady\t+8.4%\t−0.58\t+0.08\t+0.30\t0.18\nforage crops\t−10.86%\tFalling\t−10.3%\t−0.60\t−0.65\t−0.68\t0.17\nanimal products\t+1.74%\tRising\t−1.9%\t−0.18\t−0.21\t+0.65\t0.04\nlivestock\t+0.02%\tSteady\t+1.7%\t+0.65\t−0.48\t+0.20\t0.07\nprocessed goods\t+0.74%\tRising\t0.0%\t−0.98\t−0.57\t+0.42\t0.05\nbuilding materials\t+4.43%\tRising\t−3.5%\t+0.04\t−0.07\t+0.96\t0.07\nmap-specific\t−0.18%\tSteady\t−1.5%\t−0.09\t+0.46\t−0.17\t0.05\nSeasonal price curves\ncrop farming\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\nforage crops\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\nanimal products\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\nlivestock\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\nprocessed goods\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\nbuilding materials\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\nmap-specific\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\nStation sell pressure\n\nNo selling point has a price cut from heavy selling.\n\nFavourite products\n\nNo favourites marked in the mod's market overview.\n\nMod settings\nPrice base\nYear-average prices\nRecalculate every day\nNo\nVanilla prices (mod paused)\nNo\nStation sell pressure\nYes\nPressure rule\n−2.0% per 25,000 L sold, up to −15%, recovers 15.0% per hour\nMarket notices in game\nYes\nLast price update\nApplied\nYes\nReason\napplied\nProducts\n301\nSkipped\n0\nFactor range\n×0.89 – ×1.04\nAbout ",
+          "chars": 2429,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "Seasonal Milk Production",
+          "section": "mod-seasonalMilkProduction",
+          "text": "Seasonal Milk Production\nv1.0.0.1\nLast reading\n\nMilk output that follows the calendar: each period scales every milking pen's normal rate, and herd health can lower it further.\n\nCurrent period\nPeriod 6\nNorthern hemisphere\nMilk output this period\n51%\nof the pen's normal rate\nNext peak\nPeriod 1\n203%\nPens with a baseline\n0 / 0\nMilk output through the year\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n\nPercent of each pen's normal rate, per period, as the mod applies it in this save.\n\nMilking pens\n\nNo cow, buffalo or goat pens on your farm.\n\nThe normal rate is what the pen produced before the mod stepped in. A pen shows \"Not captured yet\" until the mod has seen it run.\n\nMod settings\nSeasonal curve for cows\nYes\nSeasonal curve for buffalo\nYes\nSeasonal curve for goats\nYes\nHerd health affects milk\nYes\nSeason change notifications\nYes\nPeak season notifications\nYes\nDry period notifications\nYes\nHealth warning notifications\nYes\nMinimum milking age\n15 months\nAbout this mod\n\nScales milk output with the season. FarmHub reads the current period factor and does not change the barn.\n\nDetected version\n1.0.0.1\nMod folder\nFS25_SeasonalMilkProduction\nWhat to look for in game\nMilk tank fill speed in the husbandry menu rises and falls with the period shown above.\nWith health impact on, low-health herds produce less than the curve alone suggests.\nSheep-only pens are left to Seasonal Wool Production.",
+          "chars": 1377,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "Realistic Animal Losses",
+          "section": "mod-realisticAnimalLosses",
+          "text": "Realistic Animal Losses\nv1.1.0.0\nLast reading\n\nAnimals can die when their feed falls below the threshold, when water or straw runs out, or when they grow old. The mod warns you before it takes any.\n\nFeed threshold\n90%\nDefault 90%\nPens and loss risk\n\nNo animal pens on your farm.\n\nRisk is the chance per animal at the next daily check, worked out with the mod's own formula from the pen's current state. It changes as soon as you feed, water or bed the pen.\n\nLoss rules\nDaily check\n18:00\nWarning before losses\n4 hours\nOld-age loss rate\n10%\nExtra loss rate without water\n15%\nExtra loss rate without straw\n5%\nOld-age risk starts at\nCHICKEN\n30 months\nCOW\n50 months\nHORSE\n60 months\nPIG\n40 months\nRABBIT\n40 months\nSHEEP\n30 months\nUNKNOWN\n36 months\nAbout this mod\n\nAnimals can die or leave when care is neglected — health, food, and housing matter more.\n\nDetected version\n1.1.0.0\nMod folder\nFS25_RealisticAnimalLosses\nWhat to look for in game\nA warning message a few hours before the daily check means a pen is at risk; fix it before then.\nFeed effectiveness is the mod's own feed score for the pen, compared with the threshold above.\nSell or move animals past the risk age if you do not want old-age losses.",
+          "chars": 1201,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "Animal Food Overview",
+          "section": "mod-animalFoodOverview",
+          "text": "Animal Food Overview\nv1.1.0.0\nLimited reading\n\nAn in-game window listing what every animal eats, how each feed group counts toward productivity, and what the mixed feeds are made of.\n\nOnly this mod's settings are readable. Live figures stay in the game.\n\nFeed by animal\n\nThe game's feed table was not readable in this save. Open the mod's window in game to see it.\n\nAbout this mod\n\nExplains animal feed groups and the foods each group accepts. Barn stock levels are a separate reading.\n\nDetected version\n1.1.0.0\nMod folder\nFS25_AnimalFoodOverview\nWhat to look for in game\nThe mod adds a key binding (Show animal food) that opens this list in game.\nIt only reads the game's feed table and keeps no numbers of its own; this page shows the same table.\nMap or feed mods that add animals or feeds change this list.",
+          "chars": 809,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "Animal Food Calculator",
+          "section": "mod-animalFoodCalculator",
+          "text": "Animal Food Calculator\nv1.1.0.2\nLast reading\n\nWorks out how much feed, water and straw each pen uses and what it produces per day and per year, and can scale the game's consumption to match.\n\nFeed per day\n0 L/day\nWater per day\n0 L/day\nStraw per day\n0 L/day\nPens calculated\n0 / 0\nPens\n\nNo animal pens on your farm.\n\nFigures are the mod's own, per in-game day; hover a value for the yearly total. A pen shows \"Not calculated yet\" until its animals change or you open the Animals menu in game.\n\nMod settings\nConsumption scaling\nNo\nScaling mode\nvanilla\nCustom multiplier\n×1.00\nScale by days per period\nNo\nReference figures\nmap\nLimited by animal package\nNo\nFeed scale now\n×1.00\nWater scale now\n×1.00\nStraw scale now\n×1.00\nEnhanced Animal System present\nNo\nGame values the mod adjusts\nFeed\nYes\nWater\nYes\nStraw\nYes\nMilk\nYes\nSlurry\nYes\nPallets\nYes\nAbout this mod\n\nScales animal food, water, and straw use. FarmHub reads the mode, the scales, and days per period. It does not apply that scale again to barn stocks.\n\nDetected version\n1.1.0.2\nMod folder\nFS25_AnimalFoodCalculator\nWhat to look for in game\nThe Animals menu shows the same daily and yearly figures for the selected pen.\nWith consumption scaling on, feed and water in the pen drain at the scaled rate.\nAdding or selling animals recalculates that pen.",
+          "chars": 1302,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "Factory Profit Calculator",
+          "section": "mod-factoryProfitCalculator",
+          "text": "Factory Profit Calculator\nv1.0.0.1\nLimited reading\n\nFactory Profit Calculator works out what each production line earns in a month: output value minus input cost and upkeep. This page shows the same projection for your farm's lines.\n\nOnly this mod's settings are readable. Live figures stay in the game.\n\nLike the mod, a month assumes the line runs all 24 hours of every day. Inputs are priced at the cheapest place to buy them (or their peak price when nowhere sells them) and outputs at their peak sale price, per 1000 L.\n\nMonthly profit by line\n\nNo production lines owned by this farm.\n\nAbout this mod\n\nEstimates each production line's monthly profit. FarmHub uses the mod's month basis and price helpers for this farm's lines and never calls the mod's production list, which writes onto the production point.\n\nDetected version\n1.0.0.1\nMod folder\nFS25_FactoryProfitCalculator\nWhat to look for in game\nOpen the calculator in game to see its monthly figures for each production.\nAdmins can change a line's speed and recipe amounts; those changes are listed above.\nA line marked Missing price uses a fill type with no buying or sale price, so its profit is left blank.",
+          "chars": 1168,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "Moisture System",
+          "section": "mod-moistureSystem",
+          "text": "Moisture System\nv2.0.0.8\nLast reading\n\nMoisture System models field moisture and can track crop moisture and quality once it has recorded the stock. Harvest moisture affects yield and quality; wet stored crops may lose quality until dried.\n\nField moisture (map base)\n16.6%\nHarvest now at the map's base moisture\nCrop\tIdeal moisture\tNow\tYield\tQuality\tGrade\tPrice\nBarley\t12% – 14%\tToo wet\t97%\t83\tB\t90%\nBeans\t13% – 15%\tToo wet\t97%\t93\tA\t100%\nBuckwheat\t13% – 14%\tToo wet\t92%\t87\tB\t92%\nCanola\t8% – 10%\tToo wet\t92%\t71\tB\t93%\nGreenbean\t13% – 15%\tToo wet\t97%\t93\tA\t100%\nLinseed\t9% – 11%\tToo wet\t90%\t76\tB\t93%\nMaize\t18% – 22%\tToo dry\t94%\t98\tA\t100%\nMillet\t13% – 14%\tToo wet\t93%\t88\tB\t93%\nMustard\t8% – 10%\tToo wet\t88%\t71\tB\t93%\nOat\t13% – 14%\tToo wet\t94%\t88\tB\t93%\nPea\t13% – 15%\tToo wet\t97%\t93\tA\t100%\nPoppy\t8% – 10%\tToo wet\t88%\t71\tB\t93%\nRice\t12% – 14%\tToo wet\t98%\t94\tA\t100%\nRicelonggrain\t12% – 14%\tToo wet\t98%\t94\tA\t100%\nRye\t13% – 14%\tToo wet\t94%\t89\tB\t93%\nSorghum\t13% – 14%\tToo wet\t93%\t89\tB\t94%\nSoybean\t13% – 16%\tToo wet\t99%\t97\tA\t100%\nSpelt\t12% – 14%\tToo wet\t94%\t88\tB\t93%\nSunflower\t11% – 14%\tToo wet\t98%\t92\tA\t100%\nTriticale\t13% – 14%\tToo wet\t94%\t88\tB\t93%\nWheat\t11% – 13%\tToo wet\t95%\t83\tB\t92%\n\nYour own fields sit up to 2 points either side of the base value (low ground is wetter), plus any irrigation boost. The moisture meter reads the exact spot.\n\nStored crops\n\nYour silos appear after the next export.\n\nCrop piles in sheds are not listed here; check them in the mod's Grain Drying tab.\n\nBales out in the weather\n\nBale readings appear after the next export.\n\nOnly your own bales that have caught rain are counted. Wrapped bales and bales under shelter are protected; once a bale starts rotting it cannot dry back.\n\nIrrigation contractors\n\nIrrigation bookings are not available for this farm.\n\nBook contractors in the m",
+          "chars": 3016,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "Field Leasing",
+          "section": "mod-fieldLeasing",
+          "text": "Field Leasing\nv1.0.0.1\nLast reading\n\nField Leasing lets you rent farmland instead of buying it. You pay part of the land price every period and can end the lease after a minimum term.\n\nLeased farmlands\n0\nLeased area\n0.00 ha\nLease per period\n£0\nCharged when each new period starts\nLease per year\n£0\nLeases you can end\n0 of 0\nLease charged today\n£0\nYour leases\n\nThis farm has no leased farmland.\n\nLease settings\nYearly lease\n1.0% of the land price\nMinimum term\n12 periods\nLeases held by other farms\n0\nLease charges, recent days\n\nThis mod's reading is not available in this save.\n\nAbout this mod\n\nLease farmland instead of buying it. FarmHub reads this farm's leases, the mod's price factor and minimum term, and the lease charges in your finances.\n\nDetected version\n1.0.0.1\nMod folder\nFS25_FieldLeasing\nWhat to look for in game\nPick unowned farmland on the map: \"Lease\" sits next to \"Buy\". Signing charges the first period straight away.\n\"Terminate lease\" only appears once the lease has run for the minimum term. Leased land cannot be sold.\n\"Price Factor\" and \"Minimum lease term\" are under Field Lease in the game settings. The mod charges the price factor per year, split over 12 periods, and books it in finances as Field Lease.",
+          "chars": 1230,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "Smart Crop Control",
+          "section": "mod-smartCropControl",
+          "text": "Smart Crop Control\nv1.2.0.0\nLast reading\n\nSmart Crop Control decides how often NPC farmers keep root crops, vegetables and special crops, depending on field size. Your own fields are never touched.\n\nNPC fields\n107\nNPC fields growing controlled crops\n27\nPlanned next\n0\nControlled crops the NPCs have already chosen\nControlled crops on this map\n9 of 12\nKeep chance by field size\nCrops\tUnder 3 ha\t3–8 ha\t8–20 ha\t20–30 ha\t30 ha and over\nRoot crops\t0%\t40%\t80%\t30%\t0%\nVegetables\t15%\t65%\t30%\t0%\t0%\nSpecial crops\t0%\t0%\t20%\t30%\t0%\n\nWhen the game plans one of these crops for an NPC field, the mod keeps it with this chance; otherwise the NPC plants a regular crop instead. 0% means never, 100% means always.\n\nNPC fields by size\nField size\tFields\tArea\tRoot crops\tVegetables\tSpecial crops\nUnder 3 ha\t16\t32.5 ha\t5\t2\t0\n3–8 ha\t38\t201.6 ha\t1\t5\t2\n8–20 ha\t44\t471.8 ha\t4\t6\t1\n20–30 ha\t7\t168.9 ha\t0\t0\t1\n30 ha and over\t2\t86.2 ha\t0\t0\t0\nControlled crops\nRoot crops\n\nBeetroot Onion Potato Redbeet Sugarbeet\n\nVegetables\n\nCarrot Greenbean Parsnip Pea Spinach\n\nSpecial crops\n\nCotton Sugarcane\n\nHighlighted crops are grown on this map.\n\nNPC fields with controlled crops\nField\tField size\tCrop\tStatus\tKeep chance\n3\t1.94 ha\tCarrot · Vegetables\tGrowing\t15%\n10\t2.98 ha\tPotato · Root crops\tGrowing\t0%\n12\t10.06 ha\tBeetroot · Root crops\tGrowing\t80%\n13\t4.86 ha\tCotton · Special crops\tGrowing\t0%\n18\t6.52 ha\tCotton · Special crops\tGrowing\t0%\n26\t2.95 ha\tBeetroot · Root crops\tGrowing\t0%\n30\t13.55 ha\tSugarbeet · Root crops\tGrowing\t80%\n32\t2.49 ha\tPotato · Root crops\tGrowing\t0%\n39\t15.18 ha\tCarrot · Vegetables\tGrowing\t30%\n40\t6.69 ha\tCarrot · Vegetables\tGrowing\t65%\n44\t1.71 ha\tParsnip · Vegetables\tGrowing\t15%\n46\t12.34 ha\tPotato · Root crops\tGrowing\t80%\n56\t4.08 ha\tBeetroot · Root crops\tGrowing\t40%\n57\t9.23 ha\tCarrot · Vegetables\tGrowing\t30%\n6",
+          "chars": 2935,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "Punctured Tires",
+          "section": "mod-puncturedTires",
+          "text": "Punctured Tires\nv1.0.1.0\nLimited reading\n\nPunctured Tires gives the farm up to two punctures a year, in two randomly chosen danger periods. A vehicle picks up a nail, goes flat a short drive later and is held to walking speed until the tyre is repaired. This page shows the year's puncture cycle and each vehicle's tyres.\n\nOnly this mod's settings are readable. Live figures stay in the game.\n\nPuncture cycle\nCurrent period\n—\nCycle started in period\n6\nFirst danger period\n11\nSecond danger period\n4\nDanger period now\n—\nPunctured this period\n—\nEquipped vehicles\n\nVehicle readings are unavailable for the selected farm.\n\nAbout this mod\n\nUp to two random punctures a year. A punctured vehicle is held to walking speed until you pay for the repair. FarmHub shows the year's schedule and each vehicle's tyres.\n\nDetected version\n1.0.1.0\nMod folder\nFS25_PuncturedTires",
+          "chars": 860,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "Imperial System",
+          "section": "mod-imperialSystem",
+          "text": "Imperial System\nv1.1.0.0\nLast reading\n\nImperial System adds a Unit Conversion section to the game's settings menu. It can show liquids in US gallons, grain in bushels, other solids and weights in pounds or US tons, and lengths in feet. It only changes what is displayed; the amounts themselves are the same.\n\nLiquids\nLitres\nCrops and solids\nLitres\nFarmHub fill units\nLitres\nBushel crop definitions\n18\nHow FarmHub's units follow this mod\n\nImperial System is loaded with metric or litre choices, so it does not currently request Imperial conversions for FarmHub fill amounts.\n\nAutomatic fill-unit provider\nFS25_ImperialSystem\nFarmHub fill units\nLitres\n\nFarmHub uses the liquid, crop and weight-scale choices for fill amounts and prices. The length choice is not used by FarmHub. Speed, area and temperature follow the game's own settings.\n\nMod settings\nLiquids\nLitres\nCrops and solids\nLitres\nVehicle and load weight\nKilograms and tonnes\nLengths and widths\nMetres\nWeight scale\nPounds, switching to tons from 2,000 lbs\n\nThese choices are stored per game profile, not per save.\n\nGame unit settings\nGame uses miles\nYes\nGame uses acres\nNo\nGame uses Fahrenheit\nNo\n\nThese are game settings. A miles, acres or temperature choice alone does not prove Imperial System changed a value.\n\nConversion factors available to the mod\nLitres per US gallon\n3.78541\nLitres per bushel\n35.2391\nKilograms per pound\n0.453592\nMetres per foot\n0.3048\nPounds per US ton\n2,000\nOther solid density definitions\n69\n\nThese factors describe available conversions; they do not show that an Imperial conversion is active in the game.\n\nCrops with bushel definitions\n\nBARLEY, BARLEY2, BUCKWHEAT, CANOLA, CORN, FLAX, LINSEED, MAIZE, MAIZE2, OAT, RYE, SORGHUM, SOYBEAN, SOYBEAN2, SPELT, TRITICALE, WHEAT, WHEAT2\n\nAbout this mod\n\nSwitches liqui",
+          "chars": 1993,
+          "crash": false,
+          "nan": false
+        }
+      ],
+      "header": null,
+      "consoleErrors": []
+    },
+    {
+      "name": "Montana RF",
+      "activePath": "C:\\Users\\Graham\\.codex\\private-backups\\farmhub-demo-20261127\\exports\\savegame19\\active.xml",
+      "activeSha256": "31DB6C1A37FF9C811D2900A21A637F500E63B88B1588448D5D1BBD192CFCDF36",
+      "slotPath": "C:\\Users\\Graham\\.codex\\private-backups\\farmhub-demo-20261127\\exports\\savegame19\\fd-5dd70e6d817d44d7-29\\slot-b.xml",
+      "slotSha256": "E26F2A294CC61CC12DE91B2291B3FC409345966AC787B2CB3AB0B421199ABC26",
+      "generation": 23,
+      "mapTitle": "Montana Map, Multifruit 4x",
+      "payloadCounts": {
+        "fields": 122,
+        "vehicles": 23,
+        "animals": 22,
+        "companionPages": 13
+      },
+      "expectedValues": {
+        "farmMoney": 150864.03106126,
+        "ownedFields": 6,
+        "ownedChains": 3
+      },
+      "valueChecks": {
+        "money": true,
+        "fields": true,
+        "productions": true,
+        "orchardRows": true,
+        "absentOptional": true
+      },
+      "sidebar": [
+        {
+          "label": "Save overview",
+          "title": "Save overview"
+        },
+        {
+          "label": "Fields",
+          "title": "Fields"
+        },
+        {
+          "label": "Vehicles",
+          "title": "Vehicles"
+        },
+        {
+          "label": "Pastures",
+          "title": "Pastures"
+        },
+        {
+          "label": "Productions",
+          "title": "Productions"
+        },
+        {
+          "label": "Storage",
+          "title": "Storage"
+        },
+        {
+          "label": "Economy",
+          "title": "Economy"
+        },
+        {
+          "label": "Fleet map",
+          "title": "Fleet map"
+        },
+        {
+          "label": "ADS",
+          "title": "ADS"
+        },
+        {
+          "label": "Hire purchase",
+          "title": "Hire purchase"
+        },
+        {
+          "label": "NPC Favor",
+          "title": "NPC Favor"
+        },
+        {
+          "label": "World Events",
+          "title": "World Events"
+        },
+        {
+          "label": "Pro Staff",
+          "title": "Pro Staff"
+        },
+        {
+          "label": "Enhanced Loan System",
+          "title": "Enhanced Loan System"
+        },
+        {
+          "label": "Better Contracts",
+          "title": "Better Contracts"
+        },
+        {
+          "label": "Seasonal Wool Production",
+          "title": "Seasonal Wool Production"
+        },
+        {
+          "label": "Pallet Degradation",
+          "title": "Pallet Degradation"
+        },
+        {
+          "label": "RealSilo",
+          "title": "RealSilo"
+        },
+        {
+          "label": "Restricted Periods",
+          "title": "Restricted Periods"
+        },
+        {
+          "label": "Regional Crop Calendar",
+          "title": "Regional Crop Calendar"
+        }
+      ],
+      "pages": [
+        {
+          "label": "Save overview",
+          "section": "overview",
+          "text": "Save overview\n\nStatus at a glance — jump straight to what needs attention.\n\n14:46\nY1 · Aug · D1/1\nMontana Map, Multifruit 4x\n34°C\nRainy\nRealistic Farming suite\nSoil Fertilizer\nSeasonal Crop Stress\nFertilizer Depot\nTax Mod\nMarket Dynamics\nFuel Costs\nWorker Costs\nIncome Mod\nWorkplace Triggers\nDairy Core\nNPC Favor\nRandom World Events\nPro Staff Co-Op\nWeather Guard\nTime Guard\nState Ledger\nNetwork Sync\nSettings Hub\nMaster HUD\nFarm Tablet\nEnhanced Loan System 1.0.0.0\nRestricted Periods 1.0.0.0\nRegional Crop Calendar 1.1.0.2\nBetter Contracts 1.3.0.7\nLivestock Monitor 1.0.0.0\nProduction Watcher 1.0.0.0\nPallet Degradation 1.2.0.0\nRealSilo 1.1.0.2\nOut Of Fuel 1.0.0.0\nVehicle Mileage 1.0.0.1\nVehicle Years 1.0.0.6\nCourseplay 8.1.0.3\nBritish Fill Units 1.3.0.0\nSeasonal Wool Production 1.0.0.2\nEconomy\nCurrent Money\n150,864\nOutstanding Loan\n0\nNet Worth\n2,377,314\nFields\n\n122\nTotal Fields\n\n99 need work · 53 ready\n\nPastures\n\n0\nAnimals\n\n0 animals · 0 warnings\n\nVehicles\n\n23\nFleet\n\nProductions\n\n0\nIssues\n\nStorage\n\n0 field · 0 yard · 0 pallets\n\nBales & pallet stock\n\nFleet map\n\nFleet map\n\nACTIVITY\n*\n99 fields need work\n*\n53 fields ready to harvest\n*\nWorld event: Government subsidy\n*\n4 active NPC favors\n· · ·\nFIELDS\nField 1\nSORGHUM\nGrowing · stage 4/5\nField 2\nPARSNIP\nGrowing · stage 4/5\nField 3\nCOTTON\nGrowing · stage 8/9\nField 4\nMAIZE\nGrowing · stage 4/7\nField 5\nEmpty\nPlowed / cultivated\nField 6\nLENTILS\nReady to harvest\nField 7\nSORGHUM\nGrowing · stage 4/5\nField 8\nCANOLA\nReady to harvest\nField 9\nSAFFLOWER\nReady to harvest\nField 10\nBEANS\nGrowing · stage 4/5\nField 11\nDRYPEAS\nGrowing · stage 6/7\nField 12\nSOYBEAN\nGrowing · stage 4/7\nField 13\nLENTILS\nReady to harvest\nField 14\nSOYBEAN2\nGrowing · stage 4/5\nField 15\nTRITICALE\nReady to harvest\nField 16\nRed Beet\nGrowing · stage 4/5\nField 17\nGRASS\nGrowing ·",
+          "chars": 5877,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "Fields",
+          "section": "fields",
+          "text": "Field Management\nHeld snapshot\nRefresh now\nTotal Fields\n\n6\n\nTotal Area\n\n45.6\n\nHectares\nNeeds Work\n\n5\n\nHarvest Ready\n\n4\n\nField companion mods\nRestricted Periods\nv1.0.0.0\nLive reading\nCurrent period\n6\nSpreading\nAllowed\nLiquid (slurry, digestate)\nAllowed\nCalendar window: period 6\nSolid (manure)\nAllowed\nCalendar window: period 6\nOpen full page\nRegional Crop Calendar\nv1.1.0.2\nLive reading\nRegion: vanilla\nPlanting and harvest calendar\n56 crop calendar(s)\nCrop\t1\t2\t3\t4\t5\t6\t7\t8\t9\t10\t11\t12\nAlfalfa\t\t\t\t\t\t\t\t\t\t\t\t\nBarley\t\t\t\t\t\t\t\t\t\t\t\t\nBeans\t\t\t\t\t\t\t\t\t\t\t\t\nBeetroot\t\t\t\t\t\t\t\t\t\t\t\t\nBuckwheat\t\t\t\t\t\t\t\t\t\t\t\t\nCanola\t\t\t\t\t\t\t\t\t\t\t\t\nCarrot\t\t\t\t\t\t\t\t\t\t\t\t\nChickpeas\t\t\t\t\t\t\t\t\t\t\t\t\nClover\t\t\t\t\t\t\t\t\t\t\t\t\nClover2\t\t\t\t\t\t\t\t\t\t\t\t\nCotton\t\t\t\t\t\t\t\t\t\t\t\t\nDrypeas\t\t\t\t\t\t\t\t\t\t\t\t\nEdamame\t\t\t\t\t\t\t\t\t\t\t\t\nFlax\t\t\t\t\t\t\t\t\t\t\t\t\nGrape\t\t\t\t\t\t\t\t\t\t\t\t\nGrass\t\t\t\t\t\t\t\t\t\t\t\t\nGreenbean\t\t\t\t\t\t\t\t\t\t\t\t\nGreenrye\t\t\t\t\t\t\t\t\t\t\t\t\nHemp\t\t\t\t\t\t\t\t\t\t\t\t\nHops\t\t\t\t\t\t\t\t\t\t\t\t\nLavender\t\t\t\t\t\t\t\t\t\t\t\t\nLentils\t\t\t\t\t\t\t\t\t\t\t\t\nLinseed\t\t\t\t\t\t\t\t\t\t\t\t\nMaize\t\t\t\t\t\t\t\t\t\t\t\t\nMeadow\t\t\t\t\t\t\t\t\t\t\t\t\nMillet\t\t\t\t\t\t\t\t\t\t\t\t\nMint\t\t\t\t\t\t\t\t\t\t\t\t\nMiscanthus\t\t\t\t\t\t\t\t\t\t\t\t\nMustard\t\t\t\t\t\t\t\t\t\t\t\t\nOat\t\t\t\t\t\t\t\t\t\t\t\t\nOilseedradish\t\t\t\t\t\t\t\t\t\t\t\t\nOkra\t\t\t\t\t\t\t\t\t\t\t\t\nOlive\t\t\t\t\t\t\t\t\t\t\t\t\nParsnip\t\t\t\t\t\t\t\t\t\t\t\t\nPea\t\t\t\t\t\t\t\t\t\t\t\t\nPeanut\t\t\t\t\t\t\t\t\t\t\t\t\nPoplar\t\t\t\t\t\t\t\t\t\t\t\t\nPoppy\t\t\t\t\t\t\t\t\t\t\t\t\nPotato\t\t\t\t\t\t\t\t\t\t\t\t\nRice\t\t\t\t\t\t\t\t\t\t\t\t\nRicelonggrain\t\t\t\t\t\t\t\t\t\t\t\t\nRye\t\t\t\t\t\t\t\t\t\t\t\t\nSafflower\t\t\t\t\t\t\t\t\t\t\t\t\nSesame\t\t\t\t\t\t\t\t\t\t\t\t\nSorghum\t\t\t\t\t\t\t\t\t\t\t\t\nSoybean\t\t\t\t\t\t\t\t\t\t\t\t\nSoybean2\t\t\t\t\t\t\t\t\t\t\t\t\nSpelt\t\t\t\t\t\t\t\t\t\t\t\t\nSpinach\t\t\t\t\t\t\t\t\t\t\t\t\nSugarbeet\t\t\t\t\t\t\t\t\t\t\t\t\nSugarcane\t\t\t\t\t\t\t\t\t\t\t\t\nSunflower\t\t\t\t\t\t\t\t\t\t\t\t\nTaro\t\t\t\t\t\t\t\t\t\t\t\t\nTobacco\t\t\t\t\t\t\t\t\t\t\t\t\nTriticale\t\t\t\t\t\t\t\t\t\t\t\t\nWheat\t\t\t\t\t\t\t\t\t\t\t\t\nPlanting\nHarvest\nPlanting and harvest\nCurrent period\nColumns are calendar periods 1-12.\nAll windows come from the map calendar.\nOpen full page\nRefresh rules\nAll\nHarvest ready\nNeeds work\nGrowing\nEmpty\nInclude unowned fiel",
+          "chars": 1872,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "Vehicles",
+          "section": "vehicles",
+          "text": "Vehicle Fleet Management\n\nMonitor your vehicle fleet, fuel levels, and maintenance status\n\nTotal Vehicles\n23\nClick to show all equipment\nLow Fuel\n0\nClick to show < 25% fuel\nHigh Damage\n0\nClick to show > 20% damage\nADS attention\n0\nBreakdowns, overdue service, or inspection warnings\n\nOut Of Fuel: tanks are no longer topped up to 10% when the save loads.\n\nCourseplay settings\nTable\nCards\nShow Filters\n23\nL630\nL630\n2021\nCase IH\nOperating Time\n0h\nOdometer\n0.0 mi\nTrip 0.0 mi\nCondition\n100%\n542, -1306\nShow on map\nAttachable Frontloader\n6R 185\n6R 185\n2024\nJohn Deere\nEngine Off\nOperating Time\n0h\nOdometer\n0.0 mi\nTrip 0.0 mi\nFuel\n100%\nCondition\n80%\n73, -1173\nShow on map\nTractor\nS7.800\nS7.800\n2018\nJohn Deere\nEngine Off\nOperating Time\n0h\nOdometer\n0.0 mi\nTrip 0.0 mi\nFuel\n99%\nCondition\n84%\n135, -1220\nShow on map\nCombine Drivable\nMEGA 1200L TANK\nMEGA 1200L TANK\n2019\nHardi\nOperating Time\n0h\nCondition\n100%\n494, -1308\nShow on map\nFillable Implement\nHD45X\nHD45X\n2019\nJohn Deere\nOperating Time\n0h\nCondition\n100%\n128, -1219\nShow on map\nCutter\nKUHN\nHR 6040 RCS + BTFR 6030\n2020\nKUHN\nOperating Time\n0h\nCondition\n100%\n57, -1173\nShow on map\nSowing Machine\nK105\nK105\n2008\nBREDAL\nOperating Time\n0h\nCondition\n100%\n494, -1291\nShow on map\nSpreader\nC16F\nC16F\n2021\nJohn Deere\nOperating Time\n0h\nOdometer\n0.0 mi\nTrip 0.0 mi\nCondition\n100%\n135, -1226\nShow on map\nCutter\nN70-40\nN70-40\n2019\nNardi\nOperating Time\n0h\nCondition\n100%\n128, -1219\nShow on map\nDynamic Mount Attacher Trailer\nJ&M\nX-Tended Reach 1112\n2000\nJ&M\nOperating Time\n0h\nCondition\n100%\n87, -1293\nShow on map\nAuger Wagon\nPOWERCHAIN 800\nPOWERCHAIN 800\n2022\nDalbo\nOperating Time\n0h\nCondition\n100%\n63, -1167\nShow on map\nCultivator\nTF 1512\nTF 1512\n2019\nKUHN\nOperating Time\n0h\nCondition\n100%\n60, -1173\nShow on map\nFillable Implement\nPartner 1600 FT\nPartner 1600 FT\n201",
+          "chars": 3121,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "Pastures",
+          "section": "pastures",
+          "text": "Pasture Management\n\nMonitor pastures, livestock, and grazing conditions\n\nLivestock companion mods\nLivestock Monitor\nv1.0.0.0\nLimited reading\nMode: hud\nSeasonal Wool Production\nv1.0.0.2\nLimited reading\nSeason\nWool accumulating\nShearing fee\n5 / sheep\nConfigured map setting\nTracked pens\n0\nOpen full page\n\nTotal Pastures\n\n5\n\nActive Livestock\n\n0\n\nBirth Warnings\n\n0\n\nAvg Health\n\n—\n\n0 low-health\nDairy Core\n\nHerd health, milk quality, and spoilage from DairyCore (read-only).\n\nBigSky Cow Stall\nHerd health\n60\nMilk quality\nStandard\nSpoilage\nFresh\nBigSky Cow Barn\nHerd health\n60\nMilk quality\nStandard\nSpoilage\nFresh\n\n2 dairy barn(s)\n\n5\nPastures\nView All Livestock\nBigSky Cow Stall\n0 total animals\nBigSky Cow Barn\n0 total animals\nBigSky Sheep Barn\n0 total animals\nBigSky Pig Barn\n0 total animals\nBigSky Chicken Coop\n0 total animals\nBigSky Cow Stall\nDetails\n\nNo animals in this pen.\n\nAnimals List\nFarm Statistics\nGenetics Overview\nWaiting for livestock data\n\nConnect to a save and ensure the FS25 mod is exporting animal data.",
+          "chars": 1016,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "Productions",
+          "section": "productions",
+          "text": "Productions\n\n3 chains · Farm 1\n\nShow map/public\n3 chains · Farm 1\nGreenhouse For Rice Saplings\nID 454 · Farm 1\nRunning at last export\nInput storage\nFill type\tLevel\nWater\t0 L\nOutput storage\nFill type\tLevel\nRice Saplings\t0 kg\nProduction slots\nRice Saplings\nActive at last export\n2\n2.00 / h\nCorn Dryer\nID 830 · Farm 1\nRunning at last export\nInput storage\nFill type\tLevel\nMaize\t0 kg\nPropane Gas\t0 L\nOutput storage\nFill type\tLevel\nMaize\t0 kg\nProduction slots\nCorn Dryer\nActive at last export\n2\n30.00 / h\nFermenting Silo\nID 896 · Farm 1\nRunning at last export\nInput storage\nFill type\tLevel\nAlfalfa\t0 kg\nPulses' straw\t0 kg\nCorn Cob Mix\t0 kg\nChaff\t0 kg\nClover\t0 kg\nCorn stalks\t0 kg\nWhole Crop Chaff\t0 kg\nAlfalfa hay\t0 kg\nClover hay\t0 kg\nHay\t0 kg\nGrass\t0 kg\nStraw\t0 kg\nOutput storage\nFill type\tLevel\nFermented alfalfa\t0 kg\nCorn Cob Mix Fermented\t0 kg\nFermented clover\t0 kg\nWhole Crop Silage\t0 kg\nGrass Silage\t0 kg\nSilage\t0 kg\nProduction slots\nGrass Silage\nActive at last export\n2\n30.00 / h\nSilage\nActive at last export\n2\n30.00 / h\nWhole Crop Silage\nActive at last export\n2\n30.00 / h\nFermented alfalfa\nActive at last export\n2\n30.00 / h\nFermented clover\nActive at last export\n2\n30.00 / h\nCorn Cob Mix Fermented\nActive at last export\n2\n30.00 / h\nHay\nActive at last export\n2\n1000.00 / h\nAlfalfa hay\nActive at last export\n2\n1000.00 / h\nClover hay\nActive at last export\n2\n1000.00 / h\nStraw\nActive at last export\n2\n1000.00 / h\nPulses' straw\nActive at last export\n2\n1000.00 / h\nCorn stalks\nActive at last export\n2\n1000.00 / h",
+          "chars": 1508,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "Storage",
+          "section": "storage",
+          "text": "Storage\nSilo & bunker stock\nNo placeable storage reported for your farm yet.\n\nEnsure the Farm Dashboard mod is active and you own silos, bunkers, or husbandry storage on the map.\n\nStorage mods\nSilo compartments (RealSilo)\nSilos\n1\nCompartments in use\n0 / 4\nSilos not set up\n1\nOpen full page\nPallet condition (Storage Overhaul)\n\nNo pallet condition records for this farm.\n\nStock amounts and values above are the game's own figures; pallet condition is not deducted from them.\n\nBale stock\n\nTotals for your farm — loose on cropland vs everything in storage (yards, sheds, roads, and bale buildings).\n\nLoose on cropland\n0\n\nOn the ground inside registered field boundaries (same logic as the Fields tab).\n\nNone\n\nStorage\n0\n\nYards, lanes, sheds, and bale storage buildings on your farmland — not credited to a field polygon.\n\nNone\n\nNo physical bales detected for your farm in this scan.\n\nPallets & big bags\n\nPallets, big bags, and IBCs grouped by product. Full units are counted together; partially used units are listed separately.\n\nNo pallets, big bags, or IBCs found for this farm.\n\nPallets, big bags, and IBCs grouped by product. Full units are counted together; partially used units are listed separately.",
+          "chars": 1202,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "Economy",
+          "section": "economy",
+          "text": "Economic Dashboard\n\nMonitor your finances, purchases, and market prices\n\nOpen Hire purchase\nCurrent Money\n150,864\nAvailable funds\nTracked asset value\n2,226,450\nVehicles, buildings, land and animals\nOutstanding Loan\n0\nCurrent debt\nNet Worth\n2,377,314\nAssets - debt\nRealistic Farming\n\nTax, markets, fuel, labor, and income from active suite mods\n\nTax\nAnnual accumulated\n0\nEst. March bill\n0\nAnnual tax rate\n5%\nNext event\nTax payment · 2 mo\nFuel costs\nDiesel price\n1.2200/L\nTrend\nUp\nLast change\n+1.7%\nIncome\nStatus\nEnabled\nPayment mode\nHourly\nAmount\n2,400\nNext payout\nHour 15:00 (~18 game-minute(s) remaining)\nWorker costs\nWage mode\nHourly / Medium\nWage rate\n25\nNext payment\nHourly accrual\nUnpaid base wages\n0\nWorkplace triggers\n\nNo workplaces placed yet.\n\nMarket dynamics\nActive\nPrices: On\nEvents: On\nVol 1.0x\nACTIVE EVENTS\n\nNo active market events.\n\nMARKET MOVERS (PER 1,000 L)\nRum\n4,308.9168 / 1,000 L -28.2%\nBaguette\n17,792.0704 / t -28.0%\nCocoa Powder\n1,578.2821 / t +25.3%\nClover hay\n255.1003 / 1,000 L +24.9%\nPopcorn\n26,366.8648 / t -23.8%\nOlive Oil\n8,909.6358 / 1,000 L +22.8%\nMancozeb + Sulfur\n1,507.6225 / 1,000 L -22.7%\nMelon\n3,102.9995 / t +22.6%\nSesame Oil\n6,720.0896 / 1,000 L +21.7%\nLong Grain Rice\n96.9084 / 1,000 L -21.2%\nPinto Beans\n1,621.6585 / 1,000 L -20.4%\nBuffalo Milk (bottled)\n5,802.4707 / 1,000 L -20.4%\nCompanion mods\nEnhanced Loan System\nv1.0.0.0\nLive reading\nActive loans\n0\nOutstanding\n0\nMonthly payments\n—\nInterest rate\n3.5%\nFloats month to month\n\nNo active enhanced loans for this farm.\n\nOpen full page\nBetter Contracts\nv1.3.0.7\nLive reading\nMissions tracked\n30\nLazy NPCs\nOff\nHard mode\nOff\nOpen full page\nMarket Prices\nEquipment Purchases\nBy Crop\nBy Location\nCrops\nBarley\nNo selling point available.\nNo locations available\nCanola\nNo selling point available.\nNo locations av",
+          "chars": 19208,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "Fleet map",
+          "section": "map",
+          "text": "Fleet map\n\nLive vehicle pins, productions, pastures, and field overlays on the PDA overview.\n\nMontana Map, Multifruit 4x\n\nOverlay\nNo field overlay\nCrops\nGrowth\nFarm ownership\nWeeds\nNeeds plowing\nNeeds rolling\nMulched\nStones\nWatered\nSoil organic matter\nSoil pH\nSoil nitrogen\nSoil urgency\nCrop moisture\nWork needed\nShow all farms on the server\nProductions, pastures and sell points\nHide map border\nShow names\n23 on map\nAll machines\nTractors\nHarvesters\nTrailers\nTrucks\nCars\nLoaders\nHeaders\nImplements\nOther\n−\n+\nReset view\nFit items\nN\n\nCould not load overview for Montana Map, Multifruit 4x. Confirm FS25_*Montana*.zip is in your mods folder on the PC running Farm Dashboard.\n\nOVERLAY COLOURS\nOverlay colours will appear when field data is available.\n3.8\n6.1\n\nColours are scaled across fields on this map (3.8 – 6.1).\n\nFARM COLOURS\nMy farm\n\nField colours follow each field’s outline. Values are per-field totals, not a pixel density map. Precision Farming and Soil Fertilizer replace the vanilla fertilized and lime maps when they are loaded.\n\nIcons show vehicle type and face the way the machine is pointing when live data includes heading. Hide map border crops PDA chrome off the overview.",
+          "chars": 1188,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "ADS",
+          "section": "ads",
+          "text": "ADS\n\nAdvanced Damage System — motorized fleet condition and service.\n\nIn Workshop\n0\nActive Breakdowns\n0\nIn need of repair\n0\n\nSelect a vehicle to view ADS detail.\n\n6R 185\nExcellent · Optimal\nS7.800\nExcellent · Optimal\n6R 250\nExcellent · Optimal\nVNX 300\nExcellent · Optimal\nFarmall 120 C\nExcellent · Optimal",
+          "chars": 305,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "Hire purchase",
+          "section": "hirepurchasing",
+          "text": "Hire purchase\n\nActive hire-purchase deals for the selected farm.\n\nFarm 1\n\n0 deal(s)\nMonthly 0\nRemaining 0\nHire-purchase deals\n\nNo active hire-purchase deals for this farm.",
+          "chars": 171,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "NPC Favor",
+          "section": "npcfavor",
+          "text": "NPC Favor\nWorld relationships (shared across farms)\n11\nActive favors\n4\nActive favors\nFavor\tType\tNPC\nRetrieve my stuck equipment from the field\tRetrieve equipment\tAlex Chen, Agronomist\nTransport goods to market for me\tTransport goods\tMrs. Henderson\nDeliver seeds to my farm\tDeliver seeds\tAlex Chen, Agronomist\nTransport goods to market for me\tTransport goods\tMrs. Henderson\nWorld relationships (shared across farms)\nName\tFavor\tStanding\nAlex Chen, Agronomist\t29\tCold\nMrs. Henderson\t24\tCold\nAnna Schmidt\t5\tCold\nHans Bauer\t5\tCold\nElsa Becker\t5\tCold\nOld MacDonald\t5\tCold\nGreta Hoffmann\t5\tCold\nMaria Stein\t5\tCold\nWilhelm Braun\t5\tCold\nFarmer Joe\t5\tCold\nYoung Peter\t5\tCold",
+          "chars": 664,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "World Events",
+          "section": "worldevents",
+          "text": "World Events\n\nActive world event and frequency settings.\n\nFrequency\n5 / 10\nIntensity\n2 / 5\nEvent types\n36\nCurrent event\nActive\nGovernment subsidy\nCategory\neconomic\nDuration\n27m / 53m",
+          "chars": 182,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "Pro Staff",
+          "section": "prostaff",
+          "text": "Pro Staff\n\nCo-Op level, discounts, and unlock flags for the selected farm.\n\nLevel\n0\nMembershipActive\nInvestment\n0\nActive discounts\n\nNo discount modifiers above neutral.\n\nUnlock flags\n\nNo feature flags unlocked yet.",
+          "chars": 214,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "Enhanced Loan System",
+          "section": "mod-enhancedLoanSystem",
+          "text": "Enhanced Loan System\nv1.0.0.0\nLast reading\n\nEnhanced Loan System replaces the bank's single credit line with annuity loans: each loan has its own rate and term and is paid monthly. This page lists your open loans, what they still cost and how much more the bank will lend.\n\nOutstanding debt\n0\n0 open loans\nMonthly payment\n0\n0 of it is interest\nInterest still to pay\n0\n0 in total if paid as scheduled\nBorrowing capacity\n3,306,016\nCash plus collateral, minus twice the open debt\nLoans paid off\n0\n0\nOpen loans\n\nThis farm has no open loans.\n\nHow much the bank will lend\nCash\n150,864\nVehicle value\n1,827,066\nCounts as collateral (50%)\n913,533\nFarmland value\n3,736,032\nCounts as collateral (60%)\n2,241,619\nMinus open debt × 2\n0\nBorrowing capacity\n3,306,016\nBank settings\nBank interest rate\n3.50%\nDynamic interest\nYes\nInterest range in settings\n1.0% – 10.0%\nLongest loan term\n20 years\nVehicle mortgage share\n50%\nFarmland mortgage share\n60%\nMax special repayment per year\n5%\nSeveral special repayments per year\nNo\nAbout this mod\n\nReplaces vanilla farm credit with annuity loans: fixed amount, term, and interest, with monthly installments and collateral based on vehicles, land, and cash. Interest can float month to month.\n\nDetected version\n1.0.0.0\nMod folder\nFS25_EnhancedLoanSystem\nWhat to look for in game\nOpen the Finances page in the in-game menu to take out a new loan or make a special repayment.\nPayments are taken at each month change; keep enough cash on hand.\nSelling vehicles or land lowers your collateral and so the amount you can borrow.",
+          "chars": 1545,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "Better Contracts",
+          "section": "mod-betterContracts",
+          "text": "Better Contracts\nv1.3.0.7\nLast reading\n\nBetter Contracts adds more contracts, reward and lease multipliers, NPC loyalty discounts and an optional hard mode. This page shows your running contracts, the best offers on the board and your standing with each NPC.\n\nActive contracts\n0\n3 more allowed\nReward on completion\n0\nFinished, not yet dismissed\n0\n0 succeeded, 0 failed · 0\nContracts on offer\n30\n544,882 in rewards\nYour running contracts\n\nNo contracts running for this farm.\n\nBest-paying offers\nContract\tWhere\tFor\tReward\nHarvesting\tF. 72 - Harv. Mustar\tWalter\t67,948\nHarvesting\tF. 39 - Harv. Mustar\tNoah\t45,545\nFertilizing\tF. 70 - Fertilizing\tWalter\t39,528\nHarvesting\tF. 109 - Harv. Poppy\tNoah\t35,120\nHarvesting\tF. 122 - Harv. Linsee\tKatie\t30,333\nHarvesting\tF. 69 - Harv. Oat\tBen\t27,328\nHarvesting\tF. 84 - Harv. Chickp\tDavid\t27,100\nHarvesting\tF. 71 - Harv. Buckwh\tKatie\t25,803\nStone Picking\tF. 104 - Stone Picking\tDavid\t24,911\nHarvesting\tF. 83 - Harv. Safflo\tNoah\t24,332\nWeeding\tF. 12 - Weeding\tNoah\t24,148\nHarvesting\tF. 25 - Harv. Oat\tKatie\t23,571\nOffers by type\nContract\tOn offer\nHarvest\t10\nFertilize\t3\nBale\t3\nHoe\t2\nMow\t2\nBale wrap\t2\nWeed\t2\nHerbicide\t2\nStone pick\t1\nDeadwood\t1\nTree transport\t1\nDestructible rock\t1\nStanding with NPCs\nFor\tJobs done\tDiscount\nKatie\t0\t—\nMod settings\nActive contracts allowed\n3\nReward multiplier\n×1.00\nMowing / baling reward multiplier\n×1.00\nLease cost multiplier\n×1.00\nHarvest delivery needed\n94%\nBale delivery needed\n90%\nField work needed\n95%\nLazy NPCs leave field work\nNo\nLoyalty discount\nNo\nHard mode\nNo\nMod features switched on\nYes\nAbout this mod\n\nImproves contract generation, filtering, and NPC behaviour so missions stay useful longer into a save.\n\nDetected version\n1.3.0.7\nMod folder\nFS25_BetterContracts\nWhat to look for in game\nThe Contracts page in the in-gam",
+          "chars": 2008,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "Seasonal Wool Production",
+          "section": "mod-seasonalWoolProduction",
+          "text": "Seasonal Wool Production\nv1.0.0.2\nLast reading\n\nWool no longer trickles out all year: sheep grow it between shearings, and each shearing period pays out the wool for a fee per mature sheep.\n\nNext shearing\nPeriod 8\nin 2 months\nCurrent period\nPeriod 6\nSheep ready to shear\n0 / 0\nmature / all sheep\nWool not yet on a pallet\n0 L\nNext shearing cost\n0\nShearing schedule\nPeriod 2\nPeriod 8\nSheep pens\n\nNo sheep pens on your farm.\n\nWool not yet on a pallet is the pen's own buffer; it becomes a pallet once there is enough. Pens the mod is not tracking keep the game's normal wool output.\n\nMod settings\nShearing fee per mature sheep\n5\nWarn a month before shearing\nYes\nShearing started notifications\nYes\nShearing finished notifications\nYes\nShearing cost notifications\nYes\nLarge wool yield notifications\nYes\nRealistic Livestock mode\nYes\nAbout this mod\n\nShears sheep twice a year and charges a fee per sheep. FarmHub reads the shearing month, fee, and tracked pens, not each animal's health.\n\nDetected version\n1.0.0.2\nMod folder\nFS25_SeasonalWoolProduction\nWhat to look for in game\nWool pallets appear at the pen in the shearing periods listed above, not every hour.\nThe shearing fee is charged for mature sheep only; lambs are not counted.\nThe mod keeps no lifetime total of wool sheared, so FarmHub does not show one.",
+          "chars": 1307,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "Pallet Degradation",
+          "section": "mod-palletDegradation",
+          "text": "Pallet Degradation\nv1.2.0.0\nLast reading\n\nPallets left outside wear and spoil, faster in rain; under cover their wear recovers. Damaged pallets sell for less and pristine ones earn a bonus. This page lists your farm's pallets, worst first.\n\nPallets\n0\nAverage condition\n—\nWorst pallet\n—\nBelow 50% condition\n0\nStored outside\n0\nOnly pallets outside take damage\nWould sell below full price\n0\n0 earn the pristine bonus\nPallets by condition\n\nNo pallets owned by this farm.\n\nMod settings\nPristine bonus\n5%\nPristine below damage\n5%\nMax wear penalty\n40%\nMax spoilage penalty\n50%\nSalvage floor\n10%\n\n111 fill types decay, 23 do not, 0 are switched off by the whitelist.\n\nAbout this mod\n\nPallets can lose condition over time. FarmHub reads this farm's pallet condition and does not apply wear.\n\nDetected version\n1.2.0.0\nMod folder\nFS25_StorageOverhaulPalletDegradation\nWhat to look for in game\nLook at a pallet to see its condition and wear in the info box.\nMove pallets into a shed so they stop spoiling and slowly recover wear.\nSettings are saved with the savegame, so each save can use different rates.",
+          "chars": 1093,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "RealSilo",
+          "section": "mod-realSilo",
+          "text": "RealSilo\nv1.1.0.2\nLast reading\n\nRealSilo splits each silo into compartments, so different crops never mix. This page shows what sits in every compartment on your farm.\n\nSilos\n1\nCompartments in use\n0 / 4\nStored\n0 L\nof 200,000 L (0%)\nTransfers running\n0\nDrying transfers\n0\nSilos not set up\n1\nValley Bluff Grain Silo\n\nNot set up yet: open the silo in game to choose its compartments.\n\nCompartments\n4\nPer compartment\n50,000 L\nFilled\n0 L of 200,000 L\nDryer\nNo\nTransfer\nNone running\n#\tContents\tStored\tFill\tMoisture\tGrade\n1\tEmptyReceiving\t0 L of 50,000 L\t\n\t—\t—\n2\tEmpty\t0 L of 50,000 L\t\n\t—\t—\n3\tEmpty\t0 L of 50,000 L\t\n\t—\t—\n4\tEmpty\t0 L of 50,000 L\t\n\t—\t—\nAbout this mod\n\nSplits silo storage into compartments. FarmHub reads this farm's compartment levels and does not change the layout.\n\nDetected version\n1.1.0.2\nMod folder\nFS25_RealSilo\n\nNew silos start with 4 compartments of 50,000 L.\n\nWhat to look for in game\nOpen a silo in game to set how many compartments it has and which one receives the next load.\nTransfers move grain between compartments; a drying transfer dries it as it moves. Running transfers stop when the save is reloaded.\nMoisture and grade show only when a moisture mod is running alongside RealSilo.",
+          "chars": 1209,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "Restricted Periods",
+          "section": "mod-restrictedPeriods",
+          "text": "Restricted Periods\nv1.0.0.0\nLimited reading\n\nRestricted Periods stops you switching on slurry, digestate and manure spreaders during closed periods, and liquids in ground frost. This page shows spreading conditions at the last reading; check the reading time before acting.\n\nOnly this mod's settings are readable. Live figures stay in the game.\n\nClosed periods by fertiliser\nFertiliser\t1\t2\t3\t4\t5\t6\t7\t8\t9\t10\t11\t12\nLiquid (slurry, digestate)\t\t\t\t\t\t\t\t\t\t\t\t\nSolid (manure)\t\t\t\t\t\t\t\t\t\t\t\t\nClosed\nClosed below 0 °C\nYour loaded spreaders\n\nNot read\n\nAbout this mod\n\nBlocks spreading slurry, digestate, and manure during closed seasons (and frost for liquids), matching fertilizer ordinance-style rules.\n\nDetected version\n1.0.0.0\nMod folder\nFS25_RestrictedPeriods\nWhat to look for in game\nA blinking warning appears when you try to switch on a spreader during a closed period.\nOnly the fill type loaded right now counts: liquid manure and digestate are liquid, manure is solid.\nThe mod has no settings menu. Driving and filling are never blocked, only switching the spreader on.",
+          "chars": 1064,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "Regional Crop Calendar",
+          "section": "mod-regionalCropCalendar",
+          "text": "Regional Crop Calendar\nv1.1.0.2\nLast reading\n\nRegional Crop Calendar swaps the map's sowing and harvest windows for a real-world farming region, with optional regional weather, yields and climate crop limits.\n\nRegional weather off\nRegional yield off\nClimate crop limits off\nRegion\nVanilla (map calendar)\nCurrent period\n—\nCan plant now\n0\nof 56 crops\nHarvestable now\n0\nPlanting and harvest calendar\nCrop\t1\t2\t3\t4\t5\t6\t7\t8\t9\t10\t11\t12\nAlfalfa\t\t\t\t\t\t\t\t\t\t\t\t\nBarley\t\t\t\t\t\t\t\t\t\t\t\t\nBeans\t\t\t\t\t\t\t\t\t\t\t\t\nBeetroot\t\t\t\t\t\t\t\t\t\t\t\t\nBuckwheat\t\t\t\t\t\t\t\t\t\t\t\t\nCanola\t\t\t\t\t\t\t\t\t\t\t\t\nCarrot\t\t\t\t\t\t\t\t\t\t\t\t\nChickpeas\t\t\t\t\t\t\t\t\t\t\t\t\nClover\t\t\t\t\t\t\t\t\t\t\t\t\nClover2\t\t\t\t\t\t\t\t\t\t\t\t\nCotton\t\t\t\t\t\t\t\t\t\t\t\t\nDrypeas\t\t\t\t\t\t\t\t\t\t\t\t\nEdamame\t\t\t\t\t\t\t\t\t\t\t\t\nFlax\t\t\t\t\t\t\t\t\t\t\t\t\nGrape\t\t\t\t\t\t\t\t\t\t\t\t\nGrass\t\t\t\t\t\t\t\t\t\t\t\t\nGreenbean\t\t\t\t\t\t\t\t\t\t\t\t\nGreenrye\t\t\t\t\t\t\t\t\t\t\t\t\nHemp\t\t\t\t\t\t\t\t\t\t\t\t\nHops\t\t\t\t\t\t\t\t\t\t\t\t\nLavender\t\t\t\t\t\t\t\t\t\t\t\t\nLentils\t\t\t\t\t\t\t\t\t\t\t\t\nLinseed\t\t\t\t\t\t\t\t\t\t\t\t\nMaize\t\t\t\t\t\t\t\t\t\t\t\t\nMeadow\t\t\t\t\t\t\t\t\t\t\t\t\nMillet\t\t\t\t\t\t\t\t\t\t\t\t\nMint\t\t\t\t\t\t\t\t\t\t\t\t\nMiscanthus\t\t\t\t\t\t\t\t\t\t\t\t\nMustard\t\t\t\t\t\t\t\t\t\t\t\t\nOat\t\t\t\t\t\t\t\t\t\t\t\t\nOilseedradish\t\t\t\t\t\t\t\t\t\t\t\t\nOkra\t\t\t\t\t\t\t\t\t\t\t\t\nOlive\t\t\t\t\t\t\t\t\t\t\t\t\nParsnip\t\t\t\t\t\t\t\t\t\t\t\t\nPea\t\t\t\t\t\t\t\t\t\t\t\t\nPeanut\t\t\t\t\t\t\t\t\t\t\t\t\nPoplar\t\t\t\t\t\t\t\t\t\t\t\t\nPoppy\t\t\t\t\t\t\t\t\t\t\t\t\nPotato\t\t\t\t\t\t\t\t\t\t\t\t\nRice\t\t\t\t\t\t\t\t\t\t\t\t\nRicelonggrain\t\t\t\t\t\t\t\t\t\t\t\t\nRye\t\t\t\t\t\t\t\t\t\t\t\t\nSafflower\t\t\t\t\t\t\t\t\t\t\t\t\nSesame\t\t\t\t\t\t\t\t\t\t\t\t\nSorghum\t\t\t\t\t\t\t\t\t\t\t\t\nSoybean\t\t\t\t\t\t\t\t\t\t\t\t\nSoybean2\t\t\t\t\t\t\t\t\t\t\t\t\nSpelt\t\t\t\t\t\t\t\t\t\t\t\t\nSpinach\t\t\t\t\t\t\t\t\t\t\t\t\nSugarbeet\t\t\t\t\t\t\t\t\t\t\t\t\nSugarcane\t\t\t\t\t\t\t\t\t\t\t\t\nSunflower\t\t\t\t\t\t\t\t\t\t\t\t\nTaro\t\t\t\t\t\t\t\t\t\t\t\t\nTobacco\t\t\t\t\t\t\t\t\t\t\t\t\nTriticale\t\t\t\t\t\t\t\t\t\t\t\t\nWheat\t\t\t\t\t\t\t\t\t\t\t\t\nPlanting\nHarvest\nPlanting and harvest\nColumns are calendar periods 1-12.\nAll windows come from the map calendar.\nRegion profile\n\nNo region is selected, so the map's own calendar, weather and prices apply.\n\n15 regions are available in the mod.\n\nRain and drought balance\n\nTurn o",
+          "chars": 2560,
+          "crash": false,
+          "nan": false
+        }
+      ],
+      "header": null,
+      "consoleErrors": []
+    },
+    {
+      "name": "Riverbend PF",
+      "activePath": "C:\\Users\\Graham\\.codex\\private-backups\\farmhub-demo-20261127\\exports\\savegame3\\active.xml",
+      "activeSha256": "5086AF35DB25AA82D05FDBA83BD339441A80F7AAACCE9C4A1116A6B3299B1A74",
+      "slotPath": "C:\\Users\\Graham\\.codex\\private-backups\\farmhub-demo-20261127\\exports\\savegame3\\fd-5dd70e6d817d44d7-61\\slot-b.xml",
+      "slotSha256": "3E28B64CE6AA53D2EFB33106E2DDFBA8C8612F9687E141A4156E8F116CFB9413",
+      "generation": 5,
+      "mapTitle": "Riverbend Springs",
+      "payloadCounts": {
+        "fields": 77,
+        "vehicles": 9,
+        "animals": 2,
+        "companionPages": 1
+      },
+      "expectedValues": {
+        "farmMoney": 997811.875,
+        "ownedFields": 4,
+        "ownedChains": 0
+      },
+      "valueChecks": {
+        "money": true,
+        "fields": true,
+        "productions": true,
+        "orchardRows": true,
+        "absentOptional": true
+      },
+      "sidebar": [
+        {
+          "label": "Save overview",
+          "title": "Save overview"
+        },
+        {
+          "label": "Fields",
+          "title": "Fields"
+        },
+        {
+          "label": "Vehicles",
+          "title": "Vehicles"
+        },
+        {
+          "label": "Pastures",
+          "title": "Pastures"
+        },
+        {
+          "label": "Productions",
+          "title": "Productions"
+        },
+        {
+          "label": "Storage",
+          "title": "Storage"
+        },
+        {
+          "label": "Economy",
+          "title": "Economy"
+        },
+        {
+          "label": "Fleet map",
+          "title": "Fleet map"
+        },
+        {
+          "label": "Fluctuating Diesel Price",
+          "title": "Fluctuating Diesel Price"
+        }
+      ],
+      "pages": [
+        {
+          "label": "Save overview",
+          "section": "overview",
+          "text": "Save overview\n\nStatus at a glance — jump straight to what needs attention.\n\n08:37\nRiverbend Springs\n28°C\nRainy\nRealistic Farming suite\nFluctuating Diesel Price 1.0.0.0\nEconomy\nCurrent Money\n997,811\nOutstanding Loan\n0\nNet Worth\n1,307,191\nFields\n\n77\nTotal Fields\n\n77 need work · 13 ready\n\nPastures\n\n3\nAnimals\n\n3 animals · 3 warnings\n\nVehicles\n\n8\nFleet\n\n1 pallets in Storage\n\nProductions\n\n0\nIssues\n\nStorage\n\n0 field · 0 yard · 1 pallets\n\nBales & pallet stock\n\nFleet map\n\nFleet map\n\nACTIVITY\n*\n77 fields need work\n*\n13 fields ready to harvest\n*\n3 pasture warnings\n*\nDiesel 1.50 / L · Game diesel price\n· · ·\nFIELDS\nField 2\nBARLEY\nHarvested\nN 18/164 kg/ha\nField 3\nWHEAT\nHarvested\nN 0/160 kg/ha\nField 4\nEmpty\nPlowed / cultivated\nN 20/168 kg/ha\nField 5\nCANOLA\nReady to harvest\nN 32/183 kg/ha\nField 6\nSORGHUM\nGrowing · stage 4/5\nNeeds scan\nField 7\nCOTTON\nGrowing · stage 8/9\nNeeds scan\nField 8\nWHEAT\nReady to harvest\nNeeds scan\nField 9\nGREENBEAN\nGrowing · stage 4/5\nNeeds scan\nField 10\nSUGARBEET\nGrowing · stage 6/8\nNeeds scan\nField 11\nGRASS\nGrowing · stage 3/4\nNeeds scan\nField 12\nGRASS\nGrowing · stage 3/4\nNeeds scan\nField 13\nOAT\nReady to harvest\nNeeds scan\nField 14\nSUGARBEET\nGrowing · stage 6/8\nNeeds scan\nField 15\nSUGARBEET\nGrowing · stage 6/8\nNeeds scan\nField 16\nSUNFLOWER\nGrowing · stage 5/8\nNeeds scan\nField 19\nPARSNIP\nGrowing · stage 4/5\nNeeds scan\nField 20\nCOTTON\nGrowing · stage 8/9\nNeeds scan\nField 21\nSOYBEAN\nGrowing · stage 4/7\nNeeds scan\nField 22\nPOTATO\nGrowing · stage 5/6\nNeeds scan\nField 23\nPARSNIP\nGrowing · stage 4/5\nNeeds scan\nField 24\nGREENBEAN\nGrowing · stage 4/5\nNeeds scan\nField 25\nCANOLA\nReady to harvest\nNeeds scan\nField 26\nMEADOW\nReady to harvest\nNeeds scan\nField 27\nMAIZE\nGrowing · stage 4/7\nNeeds scan\nField 28\nSORGHUM\nGrowing · stage 4/5\nNeeds scan\nField 29\nCARROT\nGrowing · st",
+          "chars": 4326,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "Fields",
+          "section": "fields",
+          "text": "Field Management\nHeld snapshot\nRefresh now\nTotal Fields\n\n4\n\nTotal Area\n\n4.3\n\nHectares\nNeeds Work\n\n4\n\nHarvest Ready\n\n1\n\nRefresh rules\nAll\nHarvest ready\nNeeds work\nGrowing\nEmpty\nInclude unowned fields\nOrder\nField number\nCrop\nSize\nWork needed\n4 fields\nField 2\nPF\nScanned\nHarvested\nArea\n1.86 ha\nCrop\nBARLEY\nHarvested\nNitrogen\nN 18/164 kg/ha · need ~146 more\npH / Lime\npH 6.2 → target ~6.7 · need ~0.5 ↑\nSuggested next step\nRules\nDirect-drill your next crop (no-till)\nPrecision Farming is on and ploughing isn’t flagged — harvest is done, so the next job is planting with a direct drill and keeping tillage minimal.\nUSE FROM YOUR FLEET\nSeeder / planter / drill: Great Plains GREATPLAINS · Sowing Machine — SOLID STAND 1500\nField 3\nPF\nScanned\nHarvested\nArea\n1.02 ha\nCrop\nWHEAT\n25% · above 15% alert — weed soon\nLoose straw\nStraw: 19,254 L\nHarvested\nNitrogen\nN 0/160 kg/ha · need ~160 more\npH / Lime\npH 6.0 → target ~6.6 · need ~0.6 ↑\nSuggested next step\nRules\nBale loose straw or pick up with a forage wagon\nLoose straw on the field — bale or collect before tillage or the next pass.\nBUY/LEASE SUGGESTION\nBaler: New Holland BB",
+          "chars": 1120,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "Vehicles",
+          "section": "vehicles",
+          "text": "Vehicle Fleet Management\n\nMonitor your vehicle fleet, fuel levels, and maintenance status\n\nTotal Vehicles\n8\nClick to show all equipment\nLow Fuel\n0\nClick to show < 25% fuel\nHigh Damage\n0\nClick to show > 20% damage\nTable\nCards\nShow Filters\n8\nMF 8570 Header\nMF 8570 Header\nMassey Ferguson\nOperating Time\n3d 8h\nCondition\n88%\n-841, 155\nShow on map\nCutter\nMT635\nMT635\nChallenger\nEngine Off\nOperating Time\n3d 9h\nFuel\n100%\nCondition\n88%\n-708, 92\nShow on map\nTractor\n980\n980\nJohn Deere\nOperating Time\n2d 18h\nCondition\n90%\n-708, 98\nShow on map\nCultivator\nGreat Plains\nSOLID STAND 1500\nGreat Plains\nOperating Time\n2d 23h\nCondition\n91%\n-708, 114\nShow on map\nSowing Machine\n3650\n3650\nJohn Deere\nEngine Off\nOperating Time\n3d 21h\nFuel\n100%\nCondition\n89%\n-743, 172\nShow on map\nTractor\nMF 8570\nMF 8570\nMassey Ferguson\nEngine Off\nOperating Time\n3d 14h\nFuel\n97%\nCondition\n86%\n-836, 155\nShow on map\nCombine Drivable\nMF 8570 Trailer\nMF 8570 Trailer\nMassey Ferguson\nOperating Time\n3d 9h\nCondition\n91%\n-713, 165\nShow on map\nDynamic Mount Attacher Trailer\nEDK 650\nEDK 650\nFarmtech\nOperating Time\n1d 11h\nCondition\n91%\n-739, 172\nShow on map\nTrailer",
+          "chars": 1122,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "Pastures",
+          "section": "pastures",
+          "text": "Pasture Management\n\nMonitor pastures, livestock, and grazing conditions\n\nTotal Pastures\n\n1\n\nActive Livestock\n\n3\n\nBirth Warnings\n\n0\n\nAvg Health\n\n—\n\n0 low-health\n1\nPastures\nView All Livestock\nCow Pasture\n3 total animals\n3\nCow Pasture\nDetails\nLivestock\nTotal Animals: 3\nAvg Health: —\nMales: 0\nFemales: 3\nProductivity: 0%\nFeed & water\nAvailable Food: Not monitored\nWater: Not monitored\nStraw: Not monitored\nActive Warnings\nFood data unavailable for 3 animals. The mod isn't reporting feed levels for this pen yet.\n›\nWater data unavailable for 3 animals. The mod isn't reporting water levels for this pen yet.\n›\n3 with low health (3 critical)\n›\nAnimals List\nFarm Statistics\nGenetics Overview\nTotal Animals\n3\nLactating\n0\nPregnant\n0\nAvg Health\n0%\nLivestock Filters\nShow Filters\nReset\nAnimals List\n10\n25\n50\n100\n200\n500\nAll\n\nShowing all 3 animals\n\nClick a row to preview details in the side panel.\n\nID ↑\tType\tAge\tGender\tHealth\tWeight\tValue\tStatus\tLocation\tActions\n#132:x:0\tAngus Cow\t50 months\tFemale\t\n0%\n\tN/A\t588\t—\tCow Pasture\t\nDetails\nPen detail\n\n#132:x:1\tAngus Cow\t50 months\tFemale\t\n0%\n\tN/A\t588\t—\tCow Pasture\t\nDetails\nPen detail\n\n#132:x:2\tAngus Cow\t50 months\tFemale\t\n0%\n\tN/A\t588\t—\tCow Pasture\t\nDetails\nPen detail\nExport Data\n‹\n1 / 1\n›",
+          "chars": 1227,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "Productions",
+          "section": "productions",
+          "text": "Productions\n\nNo production chains reported for your farm yet, or the mod has not written fresh data.\n\nEnsure the Farm Dashboard mod is active and production points exist on the map.\n\nShow map/public",
+          "chars": 198,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "Storage",
+          "section": "storage",
+          "text": "Storage\nSilo & bunker stock\n\n1 fill types · Farm 1\n\nTotal stock\n8,000 l\nEstimated sell value\n6,968\nCommodity\tStock\tPrice\tValue\tStations\tMax price\tMax value\tMax month\n\n🌾\nWheat\t8,000 L\t871.089 ▲\t6,968\tGoldcrest Valley\t871.0866\t6,968\tJan\nBale stock\n\nTotals for your farm — loose on cropland vs everything in storage (yards, sheds, roads, and bale buildings).\n\nLoose on cropland\n0\n\nOn the ground inside registered field boundaries (same logic as the Fields tab).\n\nNone\n\nStorage\n0\n\nYards, lanes, sheds, and bale storage buildings on your farmland — not credited to a field polygon.\n\nNone\n\nNo physical bales detected for your farm in this scan.\n\nPallets & big bags\n\nPallets, big bags, and IBCs grouped by product. Full units are counted together; partially used units are listed separately.\n\nSeeds\n\nBig bags\n\n×1\nfull",
+          "chars": 811,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "Economy",
+          "section": "economy",
+          "text": "Economic Dashboard\n\nMonitor your finances, purchases, and market prices\n\nCurrent Money\n997,811\nAvailable funds\nTracked asset value\n309,380\nVehicles, buildings, land and animals\nOutstanding Loan\n0\nCurrent debt\nNet Worth\n1,307,191\nAssets - debt\nCompanion mods\nFluctuating Diesel Price\nv1.0.0.0\nLive reading\nDiesel price\n1.50 / L\nPrice source\nGame diesel price\n\nActive diesel mods: Fluctuating Diesel Price\n\nOpen full page\nMarket Prices\nEquipment Purchases\nBy Crop\nBy Location\nCrops\nBarley\nNo selling point available.\nNo locations available\nCanola\nNo selling point available.\nNo locations available\nCarrot\nNo selling point available.\nNo locations available\nCorn\nNo selling point available.\nNo locations available\nCotton\nNo selling point available.\nNo locations available\nGrape\nNo selling point available.\nNo locations available\nOat\nNo selling point available.\nNo locations available\nOlive\nNo selling point available.\nNo locations available\nParsnip\nNo selling point available.\nNo locations available\nPea\nNo selling point available.\nNo locations available\nPotato\nNo selling point available.\nNo locations available\nRed Beet\nNo selling point available.\nNo locations available\nRice\nNo selling point available.\nNo locations available\nSorghum\nNo selling point available.\nNo locations available\nSoybeans\nNo selling point available.\nNo locations available\nSpinach\nNo selling point available.\nNo locations available\nSugar Beet\nNo selling point available.\nNo locations available\nSugar Cane\nNo selling point available.\nNo locations available\nSunflower\nNo selling point available.\nNo locations available\nWheat\nNo selling point available.\nNo locations available\nProducts\nBread\nNo selling point available.\nNo locations available\nBuffalo Milk\nNo selling point available.\nNo locations available\nButter\nNo selling point a",
+          "chars": 7162,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "Fleet map",
+          "section": "map",
+          "text": "Fleet map\n\nLive vehicle pins, productions, pastures, and field overlays on the PDA overview.\n\nRiverbend Springs\n\nOverlay\nNo field overlay\nCrops\nGrowth\nFarm ownership\nWeeds\nNeeds plowing\nNeeds rolling\nMulched\nStones\nWatered\nNitrogen\npH\nSoil type\nWork needed\nShow all farms on the server\nProductions, pastures and sell points\nHide map border\nShow names\n8 on map\nAll machines\nTractors\nHarvesters\nTrailers\nTrucks\nCars\nLoaders\nHeaders\nImplements\nOther\n−\n+\nReset view\nFit items\nN\n\nCould not load overview for Riverbend Springs. Confirm FS25_*Riverbend*.zip is in your mods folder on the PC running Farm Dashboard.\n\nOVERLAY COLOURS\nOverlay colours will appear when field data is available.\n0\n32\n\nColours are scaled across fields on this map (0 – 32).\n\nFARM COLOURS\nMy farm\n\nField colours follow each field’s outline. Values are per-field totals, not a pixel density map. Precision Farming and Soil Fertilizer replace the vanilla fertilized and lime maps when they are loaded.\n\nIcons show vehicle type and face the way the machine is pointing when live data includes heading. Hide map border crops PDA chrome off the overview.",
+          "chars": 1118,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "Fluctuating Diesel Price",
+          "section": "mod-fluctuatingDieselPrice",
+          "text": "Fluctuating Diesel Price\nv1.0.0.0\nLast reading\n\nFluctuating Diesel Price picks a new random diesel price every six hours, within a range set by the economy difficulty. The mod keeps no history, so FarmHub records the prices it sees while the dashboard is running.\n\nDiesel price now\n1.50 / L\nPrice range\n—\n— economy\nNext price change\n—\nAverage seen\n1.50 / L\nover 1 price changes\nWhere the price sits in its range\n\nThe price range is not known for this difficulty.\n\nEconomy difficulty\n—\nPrice changes at\n00:00, 06:00, 12:00, 18:00\nLowest seen\n1.50 / L\nHighest seen\n1.50 / L\nPrices seen this session\n00\n\nStarts empty each time the game is loaded; keeps the last 28 price changes (one week).\n\nAbout this mod\n\nMoves diesel price over time with the economy difficulty and in-game clock instead of a fixed country rate.\n\nDetected version\n1.0.0.0\nMod folder\nFS25_FluctuatingDieselPrice\nWhat to look for in game\nWatch the fuel price at a station change at 00:00, 06:00, 12:00 and 18:00.\nHarder economy settings move the whole range up.\nOnly run one diesel price mod at a time.",
+          "chars": 1067,
+          "crash": false,
+          "nan": false
+        }
+      ],
+      "header": null,
+      "consoleErrors": []
+    },
+    {
+      "name": "Riverbend Base",
+      "activePath": "C:\\Users\\Graham\\.codex\\private-backups\\farmhub-demo-20261127\\exports\\savegame4\\active.xml",
+      "activeSha256": "986CD6D0BD5BD7898F77AD9CC261FC1C7B93F8A763C5AB14B2AECEF0FC543B70",
+      "slotPath": "C:\\Users\\Graham\\.codex\\private-backups\\farmhub-demo-20261127\\exports\\savegame4\\fd-17e8547e5d3d0e67-3\\slot-a.xml",
+      "slotSha256": "DBF851520D1FBC5A74DA55CEEC83DF4DACB35DD3F002E25D37A0AF4953E8BD1E",
+      "generation": 38,
+      "mapTitle": "Riverbend Springs",
+      "payloadCounts": {
+        "fields": 77,
+        "vehicles": 21,
+        "animals": 2,
+        "companionPages": 0
+      },
+      "expectedValues": {
+        "farmMoney": 711741.09038698,
+        "ownedFields": 4,
+        "ownedChains": 0
+      },
+      "valueChecks": {
+        "money": true,
+        "fields": true,
+        "productions": true,
+        "orchardRows": true,
+        "absentOptional": true
+      },
+      "sidebar": [
+        {
+          "label": "Save overview",
+          "title": "Save overview"
+        },
+        {
+          "label": "Fields",
+          "title": "Fields"
+        },
+        {
+          "label": "Vehicles",
+          "title": "Vehicles"
+        },
+        {
+          "label": "Pastures",
+          "title": "Pastures"
+        },
+        {
+          "label": "Productions",
+          "title": "Productions"
+        },
+        {
+          "label": "Storage",
+          "title": "Storage"
+        },
+        {
+          "label": "Economy",
+          "title": "Economy"
+        },
+        {
+          "label": "Fleet map",
+          "title": "Fleet map"
+        }
+      ],
+      "pages": [
+        {
+          "label": "Save overview",
+          "section": "overview",
+          "text": "Save overview\n\nStatus at a glance — jump straight to what needs attention.\n\n14:59\nRiverbend Springs\n24°C\nRainy\nEconomy\nCurrent Money\n711,741\nOutstanding Loan\n0\nNet Worth\n1,054,936\nFields\n\n77\nTotal Fields\n\n67 need work · 7 ready\n\nPastures\n\n3\nAnimals\n\n3 animals · 3 warnings\n\nVehicles\n\n13\nFleet\n\n8 pallets in Storage\n\nProductions\n\n0\nIssues\n\nStorage\n\n0 field · 22 yard · 8 pallets\n\nBales & pallet stock\n\nFleet map\n\nFleet map\n\nACTIVITY\n*\n67 fields need work\n*\n7 fields ready to harvest\n*\n3 pasture warnings\n· · ·\nFIELDS\nField 2\nEmpty\nPlowed / cultivated\nField 3\nCANOLA\nGrowing · stage 1/9\nField 4\nGRASS\nGrowing · stage 1/4\nField 5\nCANOLA\nHarvested\nField 6\nWHEAT\nReady to harvest\nField 7\nGREENBEAN\nGrowing · stage 4/5\nField 8\nSPINACH\nSpinach · regrowing · stage 1/3\nField 9\nSOYBEAN\nGrowing · stage 4/7\nField 10\nPEA\nGrowing · stage 4/5\nField 11\nGRASS\nGrowing · stage 3/4\nField 12\nGRASS\nGrowing · stage 3/4\nField 13\nSUGARBEET\nGrowing · stage 6/8\nField 14\nCARROT\nGrowing · stage 4/5\nField 15\nMAIZE\nGrowing · stage 4/7\nField 16\nSOYBEAN\nGrowing · stage 4/7\nField 19\nRed Beet\nGrowing · stage 4/5\nField 20\nCOTTON\nGrowing · stage 8/9\nField 21\nCARROT\nGrowing · stage 4/5\nField 22\nSUNFLOWER\nGrowing · stage 5/8\nField 23\nGREENBEAN\nGrowing · stage 4/5\nField 24\nSOYBEAN\nGrowing · stage 4/7\nField 25\nWHEAT\nReady to harvest\nField 26\nSUGARBEET\nGrowing · stage 6/8\nField 27\nSUNFLOWER\nGrowing · stage 5/8\nField 28\nCARROT\nGrowing · stage 4/5\nField 29\nPOTATO\nGrowing · stage 5/6\nField 30\nCARROT\nGrowing · stage 4/5\nField 31\nSOYBEAN\nGrowing · stage 4/7\nField 32\nCARROT\nGrowing · stage 4/5\nField 34\nGRASS\nGrowing · stage 3/4\nField 35\nGRASS\nGrowing · stage 3/4\nField 36\nRed Beet\nGrowing · stage 4/5\nField 37\nCOTTON\nGrowing · stage 8/9\nField 38\nSORGHUM\nGrowing · stage 4/5\nField 40\nSOYBEAN\nGrowing · stage 4/7\nField 41\nSUNFLOWER\n",
+          "chars": 3402,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "Fields",
+          "section": "fields",
+          "text": "Field Management\nHeld snapshot\nRefresh now\nTotal Fields\n\n4\n\nTotal Area\n\n4.3\n\nHectares\nNeeds Work\n\n4\n\nHarvest Ready\n\n0\n\nRefresh rules\nAll\nHarvest ready\nNeeds work\nGrowing\nEmpty\nInclude unowned fields\nOrder\nField number\nCrop\nSize\nWork needed\n4 fields\nField 2\nNeeds work\nArea\n1.86 ha\nCrop\nEmpty\nPlowed / cultivated\nNitrogen\nFertilization 0/2 (full = 2)\npH / Lime\nLime needed (soil)\nSuggested next step\nRules\nOptional: apply slurry/manure before cultivation\nUse slurry/manure now if that is your route. If not, skip this optional step for this field cycle.\nBUY/LEASE SUGGESTION\nFertilizer / manure / slurry: Kuhn Axis\nSkip optional slurry/manure step\nField 3\nNeeds work\nArea\n1.02 ha\nCrop\nCANOLA\n50% · above 15% alert — weed soon\nGrowing · stage 1/9\nNitrogen\nFertilization 0/2 (full = 2)\npH / Lime\nLime needed (soil)\nSuggested next step\nRules\nRoll — first growth stage / seedbed finish\nRolling is not finished for this crop yet — roll once early for seed-to-soil contact and to press down small stones before later passes.\nBUY/LEASE SUGGESTION\nField roller: Cambridge Roll",
+          "chars": 1067,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "Vehicles",
+          "section": "vehicles",
+          "text": "Vehicle Fleet Management\n\nMonitor your vehicle fleet, fuel levels, and maintenance status\n\nTotal Vehicles\n13\nClick to show all equipment\nLow Fuel\n0\nClick to show < 25% fuel\nHigh Damage\n5\nClick to show > 20% damage\nTable\nCards\nShow Filters\n13\nMF 8570 Header\nMF 8570 Header\nMassey Ferguson\nOperating Time\n3d 10h\nCondition\n78%\n-751, 162\nShow on map\nCutter\nBale Fork\nBale Fork\nMAGSI\nOperating Time\n0h\nCondition\n99%\n-723, 98\nShow on map\nAttachment\nMT635\nMT635\nChallenger\nEngine Off\nOperating Time\n3d 11h\nFuel\n94%\nCondition\n68%\n-900, 292\nShow on map\nTractor\n980\n980\nJohn Deere\nOperating Time\n2d 20h\nCondition\n80%\n-899, 298\nShow on map\nCultivator\nGreat Plains\nSOLID STAND 1500\nGreat Plains\nOperating Time\n3d 1h\nCondition\n85%\n-693, 291\nShow on map\nSowing Machine\n3650\n3650\nJohn Deere\nEngine Off\nOperating Time\n4d\nFuel\n84%\nCondition\n52%\n-688, 291\nShow on map\nTractor\nMF 8570\nMF 8570\nMassey Ferguson\nEngine Off\nOperating Time\n3d 17h\nFuel\n99%\nCondition\n63%\n-743, 162\nShow on map\nCombine Drivable\nMF 8570 Trailer\nMF 8570 Trailer\nMassey Ferguson\nOperating Time\n3d 9h\nCondition\n90%\n-750, 161\nShow on map\nDynamic Mount Attacher Trailer\nEDK 650\nEDK 650\nFarmtech\nOperating Time\n1d 13h\nCondition\n89%\n-722, 104\nShow on map\nTrailer\nKRONE\nVariPack V 190 XC Plus\nKRONE\nOperating Time\n1h\nCondition\n99%\n-752, 157\nShow on map\nBaler\n541-70 AGRI PRO\n541-70 AGRI PRO\nJCB\nEngine Off\nOperating Time\n0h\nFuel\n97%\nCondition\n99%\n-721, 98\nShow on map\nTelehandler\nDPW 1800\nDPW 1800\nFarmtech\nOperating Time\n0h\nCondition\n100%\n-721, 118\nShow on map\nDynamic Mount Attacher Trailer\nK105\nK105\nBREDAL\nOperating Time\n0h\nCondition\n100%\n-117, -156\nShow on map\nSpreader",
+          "chars": 1622,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "Pastures",
+          "section": "pastures",
+          "text": "Pasture Management\n\nMonitor pastures, livestock, and grazing conditions\n\nTotal Pastures\n\n1\n\nActive Livestock\n\n3\n\nBirth Warnings\n\n0\n\nAvg Health\n\n—\n\n0 low-health\n1\nPastures\nView All Livestock\nCow Pasture\n3 total animals\n3\nCow Pasture\nDetails\nLivestock\nTotal Animals: 3\nAvg Health: —\nMales: 0\nFemales: 3\nProductivity: 0%\nFeed & water\nAvailable Food: Not monitored\nWater: Not monitored\nStraw: Not monitored\nActive Warnings\nFood data unavailable for 3 animals. The mod isn't reporting feed levels for this pen yet.\n›\nWater data unavailable for 3 animals. The mod isn't reporting water levels for this pen yet.\n›\n3 with low health (3 critical)\n›\nAnimals List\nFarm Statistics\nGenetics Overview\nTotal Animals\n3\nLactating\n0\nPregnant\n0\nAvg Health\n0%\nLivestock Filters\nShow Filters\nReset\nAnimals List\n10\n25\n50\n100\n200\n500\nAll\n\nShowing all 3 animals\n\nClick a row to preview details in the side panel.\n\nID ↑\tType\tAge\tGender\tHealth\tWeight\tValue\tStatus\tLocation\tActions\n#132:x:0\tAngus Cow\t50 months\tFemale\t\n0%\n\tN/A\t588\t—\tCow Pasture\t\nDetails\nPen detail\n\n#132:x:1\tAngus Cow\t50 months\tFemale\t\n0%\n\tN/A\t588\t—\tCow Pasture\t\nDetails\nPen detail\n\n#132:x:2\tAngus Cow\t50 months\tFemale\t\n0%\n\tN/A\t588\t—\tCow Pasture\t\nDetails\nPen detail\nExport Data\n‹\n1 / 1\n›",
+          "chars": 1227,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "Productions",
+          "section": "productions",
+          "text": "Productions\n\nNo production chains reported for your farm yet, or the mod has not written fresh data.\n\nEnsure the Farm Dashboard mod is active and production points exist on the map.\n\nShow map/public",
+          "chars": 198,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "Storage",
+          "section": "storage",
+          "text": "Storage\nSilo & bunker stock\n\n4 fill types · Farm 1\n\nTotal stock\n42,516 l\nEstimated sell value\n40,617\nCommodity\tStock\tPrice\tValue\tStations\tMax price\tMax value\tMax month\n\n🌾\nBarley\t24,187 L\t807.9701 ▲\t19,542\tGrain Barge Terminal 02\t807.9144\t19,541\tJan\n\n🌼\nCanola\t5,985 L\t1,734.2254 ▲\t10,379\tOil Mill\t1,711.0192\t10,240\tDec\n\n📦\nHoney\t5 L\t1.0007 − estimate\t0\tNo selling point available.\t2,740.2902\t13\tMar\n\n🌾\nWheat\t12,339 L\t866.8629 ▲\t10,696\tGrain Barge Terminal 01\t866.803\t10,695\tJan\nBale stock\n\nTotals for your farm — loose on cropland vs everything in storage (yards, sheds, roads, and bale buildings).\n\nLoose on cropland\n0\n\nOn the ground inside registered field boundaries (same logic as the Fields tab).\n\nNone\n\nStorage\n22\n\nYards, lanes, sheds, and bale storage buildings on your farmland — not credited to a field polygon.\n\nStraw\n22\nPallets & big bags\n\nPallets, big bags, and IBCs grouped by product. Full units are counted together; partially used units are listed separately.\n\nLime\n\nPallets\n\n×8\nfull",
+          "chars": 1001,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "Economy",
+          "section": "economy",
+          "text": "Economic Dashboard\n\nMonitor your finances, purchases, and market prices\n\nCurrent Money\n711,741\nAvailable funds\nTracked asset value\n343,195\nVehicles, buildings, land and animals\nOutstanding Loan\n0\nCurrent debt\nNet Worth\n1,054,936\nAssets - debt\nMarket Prices\nEquipment Purchases\nBy Crop\nBy Location\nCrops\nBarley\nNo selling point available.\nNo locations available\nCanola\nNo selling point available.\nNo locations available\nCarrot\nNo selling point available.\nNo locations available\nCorn\nNo selling point available.\nNo locations available\nCotton\nNo selling point available.\nNo locations available\nGrape\nNo selling point available.\nNo locations available\nOat\nNo selling point available.\nNo locations available\nOlive\nNo selling point available.\nNo locations available\nParsnip\nNo selling point available.\nNo locations available\nPea\nNo selling point available.\nNo locations available\nPotato\nNo selling point available.\nNo locations available\nRed Beet\nNo selling point available.\nNo locations available\nRice\nNo selling point available.\nNo locations available\nSorghum\nNo selling point available.\nNo locations available\nSoybeans\nNo selling point available.\nNo locations available\nSpinach\nNo selling point available.\nNo locations available\nSugar Beet\nNo selling point available.\nNo locations available\nSugar Cane\nNo selling point available.\nNo locations available\nSunflower\nNo selling point available.\nNo locations available\nWheat\nNo selling point available.\nNo locations available\nProducts\nBread\nNo selling point available.\nNo locations available\nBuffalo Milk\nNo selling point available.\nNo locations available\nButter\nNo selling point available.\nNo locations available\nCake\nNo selling point available.\nNo locations available\nCanned Peas\nNo selling point available.\nNo locations available\nCanola Oil\nNo selling poi",
+          "chars": 7048,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "Fleet map",
+          "section": "map",
+          "text": "Fleet map\n\nLive vehicle pins, productions, pastures, and field overlays on the PDA overview.\n\nRiverbend Springs\n\nOverlay\nNo field overlay\nCrops\nGrowth\nFarm ownership\nWeeds\nFertilized\nNeeds plowing\nNeeds lime\nNeeds rolling\nMulched\nStones\nWatered\nWork needed\nShow all farms on the server\nProductions, pastures and sell points\nHide map border\nShow names\n13 on map\nAll machines\nTractors\nHarvesters\nTrailers\nTrucks\nCars\nLoaders\nHeaders\nImplements\nOther\n−\n+\nReset view\nFit items\nN\n\nCould not load overview for Riverbend Springs. Confirm FS25_*Riverbend*.zip is in your mods folder on the PC running Farm Dashboard.\n\nOVERLAY COLOURS\nCANOLA\nGRASS\nEmpty\nFARM COLOURS\nMy farm\n\nField colours follow each field’s outline. Values are per-field totals, not a pixel density map. Precision Farming and Soil Fertilizer replace the vanilla fertilized and lime maps when they are loaded.\n\nIcons show vehicle type and face the way the machine is pointing when live data includes heading. Hide map border crops PDA chrome off the overview.",
+          "chars": 1018,
+          "crash": false,
+          "nan": false
+        }
+      ],
+      "header": null,
+      "consoleErrors": []
+    },
+    {
+      "name": "Catuaí",
+      "activePath": "C:\\Users\\Graham\\Documents\\My Games\\FarmingSimulator2025\\modSettings\\FS25_FarmDashboard\\savegame17\\active.xml",
+      "activeSha256": "E1B713522F910C390D4F763CE3FBE5AC5593E31C7DEE4F4B8FC900D61BF1E7D2",
+      "slotPath": "C:\\Users\\Graham\\Documents\\My Games\\FarmingSimulator2025\\modSettings\\FS25_FarmDashboard\\savegame17\\fd-5dd70e6d817d44d7-462\\slot-a.xml",
+      "slotSha256": "427F411EF12D4BEDB1D614A742CAA6772D5FBB955CF0ACFBCA2F27D985A9BB62",
+      "generation": 57,
+      "mapTitle": "Catuaí",
+      "payloadCounts": {
+        "fields": 49,
+        "vehicles": 202,
+        "animals": 0,
+        "companionPages": 3
+      },
+      "expectedValues": {
+        "farmMoney": 13385633.992122,
+        "ownedFields": 49,
+        "ownedChains": 16
+      },
+      "valueChecks": {
+        "money": true,
+        "fields": true,
+        "productions": true,
+        "orchardRows": true,
+        "absentOptional": true
+      },
+      "sidebar": [
+        {
+          "label": "Save overview",
+          "title": "Save overview"
+        },
+        {
+          "label": "Fields",
+          "title": "Fields"
+        },
+        {
+          "label": "Orchards",
+          "title": "Orchards"
+        },
+        {
+          "label": "Vehicles",
+          "title": "Vehicles"
+        },
+        {
+          "label": "Pastures",
+          "title": "Pastures"
+        },
+        {
+          "label": "Productions",
+          "title": "Productions"
+        },
+        {
+          "label": "Storage",
+          "title": "Storage"
+        },
+        {
+          "label": "Economy",
+          "title": "Economy"
+        },
+        {
+          "label": "Fleet map",
+          "title": "Fleet map"
+        },
+        {
+          "label": "Hire purchase",
+          "title": "Hire purchase"
+        }
+      ],
+      "pages": [
+        {
+          "label": "Save overview",
+          "section": "overview",
+          "text": "Save overview\n\nStatus at a glance — jump straight to what needs attention.\n\n09:03\nCatuaí\n19°C\nCloudy\nRealistic Farming suite\nTime Saving Stock Check 1.0.0.2\nVehicle Years 1.0.0.6\nCourseplay 8.1.0.3\nEconomy\nCurrent Money\n13,385,633\nOutstanding Loan\n0\nNet Worth\n22,380,663\nFields\n\n49\nTotal Fields\n\n48 need work · 10 ready\n\nPastures\n\n0\nAnimals\n\n0 animals · 0 warnings\n\nVehicles\n\n67\nFleet\n\n135 pallets in Storage\n\n3 low fuel\n\nProductions\n\n0\nIssues\n\nStorage\n\n27 field · 317 yard · 135 pallets\n\nBales & pallet stock\n\nFleet map\n\nFleet map\n\nACTIVITY\n*\n48 fields need work\n*\n10 fields ready to harvest\n*\n3 vehicles low on fuel\n· · ·\nFIELDS\nField 1\nGREENBEAN\nHarvested\nN 0/171 kg/ha\nField 2\nCARROT\nReady to harvest\nN 14/98 kg/ha\nField 3\nCARROT\nReady to harvest\nN 8/135 kg/ha\nField 4\nGRASS\nGrowing · stage 2/4\nN 0/65 kg/ha\nField 5\nSORGHUM\nHarvested\nN 0/195 kg/ha\nField 6\nSUNFLOWER\nGrowing · stage 6/8\nN 19/87 kg/ha\nField 7\nRed Beet\nHarvested\nN 0/185 kg/ha\nField 8\nGREENBEAN\nHarvested\nN 0/187 kg/ha\nField 9\nSORGHUM\nHarvested\nN 0/165 kg/ha\nField 10\nSUGARBEET\nGrowing · stage 7/8\nN 7/161 kg/ha\nField 11\nCANOLA\nHarvested\nN 0/193 kg/ha\nField 12\nMAIZE\nReady to harvest\nN 6/171 kg/ha\nField 13\nSUNFLOWER\nGrowing · stage 6/8\nN 13/101 kg/ha\nField 14\nCANOLA\nGrowing · stage 2/9\nN 160/160 kg/ha\nField 15\nCOTTON\nGrowing · stage 8/9\nN 13/112 kg/ha\nField 16\nRed Beet\nHarvested\nN 0/160 kg/ha\nField 17\nSPINACH\nHarvested\nN 0/176 kg/ha\nField 18\nRed Beet\nHarvested\nN 1/179 kg/ha\nField 19\nGRASS\nGrowing · stage 2/4\nN 0/65 kg/ha\nField 20\nSPINACH\nSpinach � ready (2nd cut)\nN 18/172 kg/ha\nField 21\nPOTATO\nHarvested\nN 1/157 kg/ha\nField 22\nCARROT\nReady to harvest\nN 11/97 kg/ha\nField 23\nSOYBEAN\nGrowing · stage 5/7\nN 20/0 kg/ha\nField 24\nGREENBEAN\nHarvested\nN 0/178 kg/ha\nField 25\nONION\nReady to harvest\nN 30/132 kg/ha\nField 26\nSUGARCANE\n",
+          "chars": 4283,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "Fields",
+          "section": "fields",
+          "text": "Field Management\nHeld snapshot\nRefresh now\nTotal Fields\n\n49\n\nTotal Area\n\n112.6\n\nHectares\nNeeds Work\n\n48\n\nHarvest Ready\n\n10\n\nRefresh rules\nAll\nHarvest ready\nNeeds work\nGrowing\nEmpty\nInclude unowned fields\nOrder\nField number\nCrop\nSize\nWork needed\n49 fields\nField 1\nPF\nScanned\nHarvested\nArea\n2.16 ha\nCrop\nGREENBEAN\n25% · above 15% alert — weed soon\nHarvested\nNitrogen\nN 0/171 kg/ha · need ~171 more\npH / Lime\npH 5.8 → target ~6.6 · need ~0.9 ↑\nSuggested next step\nRules\nDirect-drill your next crop (no-till)\nPrecision Farming is on and ploughing isn’t flagged — harvest is done, so the next job is planting with a direct drill and keeping tillage minimal.\nUSE FROM YOUR FLEET\nSeeder / planter / drill: Great Plains GREATPLAINS · Sowing Machine — SOLID STAND 1500\nField 2\nPF\nScanned\nReady\nArea\n3.21 ha\nCrop\nCARROT\n5% · below 15% alert\nReady to harvest\nNitrogen\nN 14/98 kg/ha · need ~84 more\npH / Lime\npH 6.2 → target ~7.0 · need ~0.7 ↑\nSuggested next step\nRules\nCombine-harvest — Carrot is ready\nCarrot is at harvest stage — get it off the field before rain, lodging, or withering costs yield.\nUSE FROM YOUR FLEET\nCombine harvester: Dewulf DEWULF · Combine Cutter — ZKIVSE\nFarm tractor: DEUTZ-FAHR DEUTZFAHR · Tractor — AgroStar 8.31\nGrain trailer / auger wagon: Krampe KRAMPE · Trailer — Big Body 750 S",
+          "chars": 1299,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "Orchards",
+          "section": "orchards",
+          "text": "Orchards\n\nGrapes and olives from the base game, with coffee and banana orchards when the expansion is active.\n\nYour orchards\nBananas\nYour farm\nRows\n17\nTotal row length\n1,152 m\n\nGrowth detail is not available for this orchard.\n\nCoffee cherries\nYour farm\nRows\n208\nTotal row length\n28,123 m\nRows with harvestable crop\n0\nRows with withered crop\n0\nRows with curable sick growth\n0\nExpansion orchard systems\nBanana workers\nStaffing and cost\nHired\n0\nWorker limit\n20\nDaily wage per worker\n200\nToday's actions\nEstimated actions needed today\n0\nActions used today\n0\nActions left today\n0\nPlants and facilities\nWashing stations\n0\nAvailable banana capacity after rail reservations\nUnknown\nBanana plants\n785\nPlants in worker reach\n0\nOrchard settings\nDisease\nOn\nFrost damage\nOn",
+          "chars": 760,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "Vehicles",
+          "section": "vehicles",
+          "text": "Vehicle Fleet Management\n\nMonitor your vehicle fleet, fuel levels, and maintenance status\n\nTotal Vehicles\n67\nClick to show all equipment\nLow Fuel\n3\nClick to show < 25% fuel\nHigh Damage\n3\nClick to show > 20% damage\nAverage model year\n2015\nOldest 1990 · newest 2025\nCourseplay settings\nTable\nCards\nShow Filters\n67\nPallet Fork\nPallet Fork\n2016\nAlbutt\nOperating Time\n0h\nCondition\n100%\n-112, 354\nShow on map\nAttachment\nMF 8570 Header\nMF 8570 Header\n1990\nMassey Ferguson\nOperating Time\n3h\nCondition\n94%\n-111, 358\nShow on map\nCutter\nMF 8570 Header\nMF 8570 Header\n1990\nMassey Ferguson\nOperating Time\n4h\nCondition\n92%\n39, 986\nShow on map\nCutter\nMF 8570 Trailer\nMF 8570 Trailer\n1990\nMassey Ferguson\nOperating Time\n0h\nCondition\n100%\n-109, 357\nShow on map\nDynamic Mount Attacher Trailer\nAgroStar 8.31\nAgroStar 8.31\n1994\nDEUTZ-FAHR\nEngine Off\nOperating Time\n2d 9h\nFuel\n42%\nCondition\n37%\nIdle\nCP: Silo work · No course loaded\n-51, 320\nShow on map\nTractor\n8030\n8030\nYear ?\nNew Holland\nEngine Off\nOperating Time\n3d 1h\nFuel\n59%\nCondition\n73%\nIdle\nCP: Silo work · No course loaded\n-48, 321\nShow on map\nTractor\nPAC-1000\nPAC-1000\n2022\nTenwinkel\nOperating Time\n8h\nCondition\n85%\n-56, 313\nShow on map\nImplement\n1500\n1500\n2020\nAGCO\nOperating Time\n6h\nCondition\n91%\n-54, 320\nShow on map\nImplement\nAMAZONE\nCenio 4000 Super\n2020\nAMAZONE\nOperating Time\n3h\nCondition\n95%\n-34, 317\nShow on map\nCultivator\nGreat Plains\nSOLID STAND 1500\n2013\nGreat Plains\nOperating Time\n2h\nCondition\n96%\n-76, 341\nShow on map\nSowing Machine\nCargo Tricycle\nCargo Tricycle\nYear ?\nLizard\nEngine Off\nOperating Time\n0h\nFuel\n100%\nCondition\n100%\nIdle\nCP: Unload Combine · No course loaded\n-50, 314\nShow on map\nCar Fillable\nXUV 845R\nXUV 845R\nYear ?\nJohn Deere\nEngine Off\nOperating Time\n0h\nFuel\n100%\nCondition\n100%\nIdle\nCP: Unload Combine · No course loaded\n-45",
+          "chars": 9081,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "Pastures",
+          "section": "pastures",
+          "text": "Pasture Management\n\nMonitor pastures, livestock, and grazing conditions\n\nTotal Pastures\n\n0\n\nActive Livestock\n\n0\n\nBirth Warnings\n\n0\n\nAvg Health\n\n—\n\n0 low-health\n0\nWaiting for pasture data\n\nHusbandry and pasture reports appear after the mod exports production data.",
+          "chars": 263,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "Productions",
+          "section": "productions",
+          "text": "Productions\n\n16 chains · Farm 1\n\nShow map/public\n16 chains · Farm 1\nBakery\nID 164 · Farm 1\nRunning at last export\nInput storage\nFill type\tLevel\nBanana Boxes\t21,902 L\nButter\t3,230 L\nCoffee Packed\t23,377 L\nEggs\t1,265 L\nFlour\t95,504 L\nMilk (bottled)\t3,230 L\nRice Flour\t79,710 L\nStrawberries\t4,501 L\nSugar\t3,230 L\nOutput storage\nFill type\tLevel\nBanana Cakes\t3,196 L\nBread\t23,872 L\nCake\t1,309 L\nTiramisu\t1,558 L\nProduction slots\nBanana Cakes (Flour)\nActive at last export\n1\n10.00 / h\nTiramisu\nActive at last export\n1\n20.00 / h\nBread (Flour)\nActive at last export\n1\n5.00 / h\nBread (Rice Flour)\nActive at last export\n1\n2.00 / h\nCake (Flour)\nActive at last export\n1\n2.00 / h\nCake (Rice Flour)\nActive at last export\n1\n2.00 / h\nCarpentry\nID 170 · Farm 1\nRunning at last export\nInput storage\nFill type\tLevel\nAlpaca Fleece\t29,475 L\nAlpaca Wool\t24,633 L\nPlanks\t19,084 L\nPlanks Long\t46,682 L\nWood\t11,850 L\nOutput storage\nFill type\tLevel\nAlpaca Armchairs\t157.5 L\nAlpaca Stools\t262.4 L\nFurniture\t2,177 L\nProduction slots\nAlpaca Stools (Alpaca Fleece)\nActive at last export\n1\n12.00 / h\nAlpaca Stools (Alpaca Wool)\nActive at last export\n1\n12.00 / h\nAlpaca Armchairs (Alpaca Fleece)\nActive at last export\n1\n12.00 / h\nAlpaca Armchairs (Alpaca Wool)\nActive at last export\n1\n12.00 / h\nFurniture (Wood)\nActive at last export\n1\n5.00 / h\nFurniture (Planks)\nActive at last export\n1\n8.00 / h\nFurniture (Planks Long)\nActive at last export\n1\n14.00 / h\nCoffee Processing Plant\nID 177 · Farm 1\nRunning at last export\nInput storage\nFill type\tLevel\nCoffee Cherries\t109,628 L\nOutput storage\nFill type\tLevel\nCoffee Bags\t610.6 L\nProduction slots\nCoffee Bags\nActive at last export\n1\n15.00 / h\nCoffee Roastery\nID 183 · Farm 1\nRunning at last export\nInput storage\nFill type\tLevel\nCoffee Bags\t23,412 L\nOutput storage\nFill type\tLevel\nCoffee ",
+          "chars": 9243,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "Storage",
+          "section": "storage",
+          "text": "Storage\nSilo & bunker stock\n\n20 fill types · Farm 1\n\nTotal stock\n1,461,681 l\nEstimated sell value\n1,035,602\n\nStock Check: open its page in the in-game menu once to add its sell advice here.\n\nCommodity\tStock\tPrice\tValue\tStations\tMax price\tMax value\tMax month\n\n🌼\nCanola\t13,678 L\t1,932.0635 ▲\t26,426\tLogistics Center\t1,905.5976\t26,064\tDec\n\n📦\nCarrots\t70,848 L\t408.8603 ▲\t28,966\tGoldcrest Valley\t408.8603\t28,966\tJan\n\n📦\nCoffee Bags\t12,000 L\t6,557.9408 ▲\t78,695\tLogistics Center\t6,434.7229\t77,216\tJul\n\n📦\nCoffee Capsules\t5,000 L\t14,477.1688 ▲\t72,385\tSmall Farmer's Kiosk\t14,497.0547\t72,485\tDec\n\n📦\nCoffee Packed\t5,000 L\t10,974.6345 −\t54,873\tGoldcrest Valley\t10,970.1163\t54,850\tDec\n\n📦\nCopper Ore\t10,000 L\t0.2116 − estimate\t2\tNo selling point available.\t636.00\t6,359\tMar\n\n📦\nFurniture\t15,000 L\t6,216.6827 ▲\t93,250\tResearch Center\t6,021.7211\t90,325\tJul\n\n🌿\nGrass\t165,000 L\t131.613 ▲\t21,716\tLogistics Center\t131.797\t21,746\tJan\n\n🌿\nHay\t198,000 L\t0.0562 − estimate\t11\tNo selling point available.\t159.674\t31,615\tJan\n\n📦\nIron Ore\t11,000 L\t0.2411 − estimate\t2\tNo selling point available.\t720.00\t7,919\tSep\n\n🌾\nOat\t36,502 L\t1,469.3892 ▲\t53,635\tLogistics Center\t1,444.3207\t52,720\tJan\n\n📦\nPigments\t16,000 L\t4,009.9918 ▲\t64,159\tGoldcrest Valley\t4,009.9918\t64,159\tFeb\n\n🥔\nPotatoes\t206,804 L\t706.2385 ▲\t146,052\tGCHB Grain Elevator\t706.2385\t146,052\tDec\n\n📦\nRed Beet\t187,500 L\t372.0138 ▲\t69,752\tGCHB Grain Elevator\t372.0003\t69,750\tJan\n\n📦\nSorghum\t74,765 L\t1,184.9466 ▲\t88,592\tLogistics Center\t1,173.7702\t87,756\tJan\n\n🫘\nSoybeans\t11,473 L\t1,991.0896 ▲\t22,843\tGCHB Grain Elevator\t1,991.0896\t22,843\tJul\n\n📦\nSpinach\t35,000 L\t705.3387 ▲\t24,686\tLogistics Center\t698.2043\t24,437\tOct\n\n🌾\nStraw\t360,503 L\t124.9205 ▲\t45,034\tResearch Center\t112.3774\t40,512\tJan\n\n🌾\nWheat\t13,608 L\t927.7856 ▲\t12,625\tLogistics Center\t928.3675\t12,633\tJa",
+          "chars": 3362,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "Economy",
+          "section": "economy",
+          "text": "Economic Dashboard\n\nMonitor your finances, purchases, and market prices\n\nOpen Hire purchase\nCurrent Money\n13,385,633\nAvailable funds\nTracked asset value\n8,995,029\nVehicles, buildings, land and animals\nOutstanding Loan\n0\nCurrent debt\nNet Worth\n22,380,663\nAssets - debt\nMarket Prices\nEquipment Purchases\nBy Crop\nBy Location\nCrops\nBarley\nNo selling point available.\nNo locations available\nCanola\nNo selling point available.\nNo locations available\nCarrot\nNo selling point available.\nNo locations available\nCorn\nNo selling point available.\nNo locations available\nCotton\nNo selling point available.\nNo locations available\nGrape\nNo selling point available.\nNo locations available\nOat\nNo selling point available.\nNo locations available\nOlive\nNo selling point available.\nNo locations available\nParsnip\nNo selling point available.\nNo locations available\nPea\nNo selling point available.\nNo locations available\nPotato\nNo selling point available.\nNo locations available\nRed Beet\nNo selling point available.\nNo locations available\nRice\nNo selling point available.\nNo locations available\nSorghum\nNo selling point available.\nNo locations available\nSoybeans\nNo selling point available.\nNo locations available\nSpinach\nNo selling point available.\nNo locations available\nSugar Beet\nNo selling point available.\nNo locations available\nSugar Cane\nNo selling point available.\nNo locations available\nSunflower\nNo selling point available.\nNo locations available\nWheat\nNo selling point available.\nNo locations available\nProducts\nBread\nNo selling point available.\nNo locations available\nBuffalo Milk\nNo selling point available.\nNo locations available\nButter\nNo selling point available.\nNo locations available\nCake\nNo selling point available.\nNo locations available\nCanned Peas\nNo selling point available.\nNo locations available\n",
+          "chars": 8116,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "Fleet map",
+          "section": "map",
+          "text": "Fleet map\n\nLive vehicle pins, productions, pastures, and field overlays on the PDA overview.\n\nCatuaí\n\nOverlay\nNo field overlay\nCrops\nGrowth\nFarm ownership\nWeeds\nNeeds plowing\nNeeds rolling\nMulched\nStones\nWatered\nNitrogen\npH\nSoil type\nWork needed\nShow all farms on the server\nProductions, pastures and sell points\nHide map border\nShow names\n67 on map\nAll machines\nTractors\nHarvesters\nTrailers\nTrucks\nCars\nLoaders\nHeaders\nImplements\nOther\n−\n+\nReset view\nFit items\nN\n\nCould not load overview for Catuaí. Confirm FS25_*Catua*.zip is in your mods folder on the PC running Farm Dashboard.\n\nOVERLAY COLOURS\nNo data\n0\n180\n\nColours are scaled across fields on this map (0 – 180).\n\nFARM COLOURS\nMy farm\n\nField colours follow each field’s outline. Values are per-field totals, not a pixel density map. Precision Farming and Soil Fertilizer replace the vanilla fertilized and lime maps when they are loaded.\n\nIcons show vehicle type and face the way the machine is pointing when live data includes heading. Hide map border crops PDA chrome off the overview.",
+          "chars": 1045,
+          "crash": false,
+          "nan": false
+        },
+        {
+          "label": "Hire purchase",
+          "section": "hirepurchasing",
+          "text": "Hire purchase\n\nActive hire-purchase deals for the selected farm.\n\nFarm 1\n\n0 deal(s)\nMonthly 0\nRemaining 0\nHire-purchase deals\n\nNo active hire-purchase deals for this farm.",
+          "chars": 171,
+          "crash": false,
+          "nan": false
+        }
+      ],
+      "header": {
+        "settings": {
+          "found": true,
+          "x": 592.9140625,
+          "y": 23.984375,
+          "width": 99.390625,
+          "height": 31.96875,
+          "hitTag": "BUTTON",
+          "hitClass": "fd-btn fd-btn--ghost",
+          "hitOwnButton": true,
+          "pointerEvents": "auto",
+          "opened": true
+        },
+        "bell": {
+          "found": true,
+          "x": 518.421875,
+          "y": 23.984375,
+          "width": 33.59375,
+          "height": 33.59375,
+          "hitTag": "IMG",
+          "hitClass": "fd-bell__icon",
+          "hitOwnButton": true,
+          "pointerEvents": "auto",
+          "opened": true
+        }
+      },
+      "consoleErrors": []
+    }
+  ],
+  "requests": 405
+}

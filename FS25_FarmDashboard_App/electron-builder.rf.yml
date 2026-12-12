@@ -15,7 +15,7 @@ extraMetadata:
   # Older 5.0.x packages stamped productLine: rf; runtime treats rf and v5 as the same V5 line.
   productLine: v5
   # V5 release candidate. Classic package.json and V4 update feed stay on 4.x.
-  version: 5.3.0
+  version: 5.4.0
 directories:
   output: electron-pack-out-rf
 files:
@@ -121,8 +121,12 @@ win:
   artifactName: FS25-Farm-Dashboard-V5-Setup-${version}.${ext}
   signExts:
     - ".dll"
+  # No publisherName while V5 installers are unsigned. electron-builder copies it into
+  # resources/app-update.yml, and electron-updater then discards any downloaded update
+  # that is not Authenticode-signed by that publisher, so auto-update never installs.
+  # Add it back only together with a real signing certificate (tools/app/WINDOWS_CODE_SIGNING.md);
+  # tools/app/assert-rf-update-channel.mjs fails the build if the two ever disagree.
   signtoolOptions:
-    publisherName: JoshWalki / WizardlyPayload
     rfc3161TimeStampServer: http://timestamp.digicert.com
 nsis:
   oneClick: false

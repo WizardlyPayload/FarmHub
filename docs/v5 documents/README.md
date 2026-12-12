@@ -4,7 +4,7 @@ This is the help pack for the **V5 Windows dashboard**. Start with [installation
 
 ## Which version?
 
-- **Current V5 release pair:** Windows app **5.3.0** with the canonical `FS25_FarmDashboard.zip` mod **5.3.0.0** (a mod-only performance fix; the app is unchanged). Use matching files from [GitHub mod-v5.3.0.0](https://github.com/WizardlyPayload/FarmHub/releases/tag/mod-v5.3.0.0) or the [itch.io V5 page](https://wizardlypayload.itch.io/farm-dashobaord-fs25).
+- **5.4.0 candidate pair (not yet released):** Windows app **5.4.0** (a security update) with the unchanged `FS25_FarmDashboard.zip` mod **5.3.0.0**. The mod is available from [GitHub mod-v5.3.0.0](https://github.com/WizardlyPayload/FarmHub/releases/tag/mod-v5.3.0.0); wait for the 5.4.0 release before downloading the matching app.
 - **Acceptance boundary:** optional-mod results are bounded to the named game, export, and installed-page readings; they do not prove every action or combination. Production Control and Distribution Redux have unbound adapters in the reviewed normal StockGuard build. See [Compatibility](COMPATIBILITY.md), the [optional-mod guide](COMPANION_MODS.md), and the earlier [DLC acceptance record](../DLC-COVERAGE-AUDIT-2026-10-28.md).
 - **Classic V4:** a separate product line. Its public 4.2.1 story and update feed have not been changed. This V5 pass was **not** a new V4 test.
 

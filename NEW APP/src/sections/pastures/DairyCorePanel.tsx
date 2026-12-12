@@ -11,9 +11,19 @@ import {
 } from "@/lib/realisticFarming/dairy";
 import type { RealisticFarmingPayload } from "@/types/dashboard";
 
+/**
+ * The game mod's JSON writer encodes an empty Lua table as `{}`, so an empty breed
+ * or milk list can arrive as an object instead of an array. Treat anything that is
+ * not an array as empty rather than crashing the whole Pastures page.
+ */
+export function listOf<T>(value: T[] | Record<string, never> | null | undefined): T[] {
+  return Array.isArray(value) ? value : [];
+}
+
 function BreedSurface({ barn }: { barn: RfDairyBarn }) {
   const surface = barn.breedSurface;
   if (!surface) return null;
+  const milkRows = listOf(surface.milk);
   return (
     <div class="fd-rf-dairy__breeds">
       {surface.herd ? (
@@ -22,24 +32,24 @@ function BreedSurface({ barn }: { barn: RfDairyBarn }) {
           {surface.herd.available ? (
             <>
               <strong>{surface.herd.totalMilkingHeadcount ?? t("common.notAvailable")}</strong>
-              <ul>{(surface.herd.breeds ?? []).map((breed) => (
+              <ul>{listOf(surface.herd.breeds).map((breed) => (
                 <li key={breed.name}><span>{breed.name}</span><span>{Math.round(breed.value)}</span></li>
               ))}</ul>
             </>
           ) : <p>{t("common.notAvailable")}</p>}
         </div>
       ) : null}
-      {surface.milk.length > 0 ? (
+      {milkRows.length > 0 ? (
         <div>
           <h4>{t("pastures.rfDairy.breedMilk")}</h4>
-          {surface.milk.map((milk) => (
+          {milkRows.map((milk) => (
             <div key={milk.fillType}>
               <strong>{milk.fillType}: {milk.available && milk.litres != null
                 ? `${Math.round(milk.litres)} L`
                 : t("common.notAvailable")}</strong>
               {milk.available ? (
                 <ul>
-                  {(milk.breeds ?? []).map((breed) => (
+                  {listOf(milk.breeds).map((breed) => (
                     <li key={breed.name}><span>{breed.name}</span><span>{Math.round(breed.value)} L</span></li>
                   ))}
                   {(milk.unknownLitres ?? 0) > 0 ? (

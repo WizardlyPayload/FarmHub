@@ -1,4 +1,5 @@
 import type { DashboardPayload } from "@/types/dashboard";
+import { isLuaExportStale, LUA_EXPORT_STALE_MS } from "@/lib/connection-badge";
 
 export type FreshnessConfidence = "live" | "held" | "cache";
 
@@ -30,14 +31,20 @@ function validSourceTime(value: unknown): string | null {
   return time && Number.isFinite(Date.parse(time)) ? time : null;
 }
 
-export function readFreshness(payload: DashboardPayload | null | undefined): FreshnessView {
+export function readFreshness(payload: DashboardPayload | null | undefined, nowMs = Date.now()): FreshnessView {
   const ts = payload?.dataTimestamps || {};
   const cacheUsedDueToFailure = asFlag(ts.cacheUsedDueToFailure);
   const confidence = cacheUsedDueToFailure ? "cache" : asConfidence(ts.confidence);
   const source = ts.source ? String(ts.source) : String(payload?.dataSource || "unknown");
-  const isStale = asFlag(ts.isStale) || cacheUsedDueToFailure || confidence !== "live" || source === "xml_only";
+  const sourceAt = validSourceTime(source === "xml_only" ? ts.lastXmlReceivedAt : ts.lastLuaReceivedAt);
+  // The navbar ages a stopped game's last export locally. Section chips must use
+  // the same deadline even when the API still serves its last complete snapshot.
+  const timedOut = source !== "xml_only" && sourceAt != null && isLuaExportStale(
+    sourceAt, nowMs, Number(ts.luaExportStaleMs) || LUA_EXPORT_STALE_MS,
+  );
+  const isStale = asFlag(ts.isStale) || cacheUsedDueToFailure || confidence !== "live" || source === "xml_only" || timedOut;
   return {
-    sourceAt: validSourceTime(source === "xml_only" ? ts.lastXmlReceivedAt : ts.lastLuaReceivedAt),
+    sourceAt,
     source,
     isStale,
     staleReason: ts.staleReason ? String(ts.staleReason) : null,

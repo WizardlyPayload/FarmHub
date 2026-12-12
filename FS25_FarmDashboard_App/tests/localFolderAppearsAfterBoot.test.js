@@ -44,10 +44,13 @@ async function until(predicate, message) {
 describe("local folder appearing after V5 boot", () => {
     let root;
     let states;
+    let trackedStates = [];
     let api;
 
     afterEach(() => {
-        if (states) for (const state of Object.values(states)) api.disposeLocalWatcherState(state);
+        if (states) for (const state of new Set([...trackedStates, ...Object.values(states)])) {
+            api.disposeLocalWatcherState(state);
+        }
         if (root) fs.rmSync(root, { recursive: true, force: true });
     });
 
@@ -60,6 +63,7 @@ describe("local folder appearing after V5 boot", () => {
         const boundSources = createBoundSourcePublication({ sameBinding: (a, b) => JSON.stringify(a) === JSON.stringify(b) });
         let generation = 1;
         let pollTick = null;
+        let freshnessTick = null;
         let ingressReads = 0;
         const countedExportIngress = {
             ...exportIngress,
@@ -72,6 +76,7 @@ describe("local folder appearing after V5 boot", () => {
             active: true, activationGeneration: 1, ingressGeneration: 0, intervals: [],
             configWarning: { code: "localSubFolderMissing", expected: path.join(basePath, "savegame1") },
         } };
+        trackedStates = [states[source.id]];
         boundSources.beginActivation(config.servers, 1);
         boundSources.attach(source.id, states[source.id], 1);
         boundSources.clearOwned(states[source.id], "blocked");
@@ -145,7 +150,8 @@ describe("local folder appearing after V5 boot", () => {
             setInterval: options.manualPoll
                 ? (fn, ms) => {
                     if (ms === 10000) {
-                        pollTick = fn;
+                        if (!freshnessTick) freshnessTick = fn;
+                        else pollTick = fn;
                         return { manualPoll: true };
                     }
                     return setInterval(fn, ms);
@@ -159,6 +165,7 @@ describe("local folder appearing after V5 boot", () => {
             source, basePath, boundSources, events,
             setGeneration: (value) => { generation = value; },
             poll: () => { if (!pollTick) throw new Error("poll not armed"); return pollTick(); },
+            expire: () => { if (!freshnessTick) throw new Error("freshness check not armed"); return freshnessTick(); },
             ingressReads: () => ingressReads,
         };
     }
@@ -219,6 +226,33 @@ describe("local folder appearing after V5 boot", () => {
         await new Promise((resolve) => setTimeout(resolve, 450));
         expect(ingressReads()).toBe(afterChangedPoll);
         expect(boundSources.snapshot(source.id).payload.mapTitle).toBe("SECOND");
+    });
+
+    test.each(["live", "held"])("a %s local export becomes a held whole export when the game stops", async (confidence) => {
+        const { source, basePath, boundSources, expire } = harness({ manualPoll: true });
+        writeCommit(path.join(basePath, "savegame1"), "savegame1", 1, "FRESH SAVE");
+        expect((await api.startLocalWatching(source)).status).toBe("armed");
+        await until(() => boundSources.snapshot(source.id).sourceBinding.stateStatus === "snapshot",
+            "first export did not publish");
+
+        const state = states[source.id];
+        const oldExportAt = new Date(Date.now() - 5 * 60_000).toISOString();
+        state.lastLuaReceivedAt = oldExportAt;
+        state.mergedData = {
+            ...state.mergedData,
+            luaAvailable: true,
+            dataTimestamps: { ...state.mergedData.dataTimestamps,
+                confidence, ...(confidence === "held" ? { liveSectionsHeldAt: oldExportAt } : {}) },
+        };
+        expire();
+        const held = boundSources.snapshot(source.id);
+        expect(held.sourceBinding.stateStatus).toBe("held");
+        expect(held.payload.luaAvailable).toBe(false);
+        expect(held.payload.dataTimestamps.confidence).toBe("held");
+        expect(held.payload.dataTimestamps.liveExportStaleAt).toBe(oldExportAt);
+        const revision = held.sourceBinding.stateRevision;
+        expire();
+        expect(boundSources.snapshot(source.id).sourceBinding.stateRevision).toBe(revision);
     });
 
     test("superseded activation cannot clear warning or publish an old source", async () => {

@@ -3473,7 +3473,7 @@ async function startLocalWatching(srv) {
     // when its last export expires, so the API and open pages agree on freshness.
     const freshnessTimer = setInterval(() => {
         if (!ownedNow() || !state.luaData || !state.mergedData) return;
-        if (state.mergedData.dataTimestamps?.confidence !== 'live') return;
+        if (state.mergedData.dataTimestamps?.liveExportStaleAt) return;
         if (!isLuaExportStale(state.lastLuaReceivedAt, Date.now(), getLuaExportStaleMs(state, srv))) return;
         state.mergedData = stampLuaExportFreshness(state.mergedData, state, srv);
         broadcast(srv.id, state.mergedData, state);

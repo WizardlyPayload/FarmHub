@@ -381,6 +381,11 @@ async function main() {
     const server = await startServer(fixture, tmp);
     const P = server.port;
     const NIC = nicIpv4();
+    if (process.env.F099_TABLET_VIEWER === '1' && !NIC) {
+        await server.stop();
+        fs.rmSync(tmp, { recursive: true, force: true });
+        throw new Error('Tablet regression requires a LAN interface');
+    }
     const MACHINE = String(os.hostname() || '').toLowerCase();
     const basic = (u, p) => 'Basic ' + Buffer.from(`${u}:${p}`).toString('base64');
     const LAN_AUTH = basic('lan-fixture-099', S.lanPassword);

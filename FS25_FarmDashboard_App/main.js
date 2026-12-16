@@ -2137,9 +2137,10 @@ async function runSetupHandshake(tokenValid, sourceId = '') {
 
 expressApp.get('/api/setup-status', (req, res) => {
     try {
-        const tokenOk = isLocalhostSocket(req) || setupTokenMatches(req);
         const sourceId = req.query && typeof req.query.serverId === 'string' ? req.query.serverId : '';
-        res.json(buildRuntimeSetupStatus({ setupTokenValid: tokenOk || !getLanSecurityFromStore().lanAccessEnabled, sourceId }));
+        // The status is read-only. LAN viewers have already passed the HTTP access gate;
+        // the setup write token is only required when changing setup configuration.
+        res.json(buildRuntimeSetupStatus({ setupTokenValid: true, sourceId }));
     } catch (e) {
         console.error('[api/setup-status]', e);
         res.status(500).json(apiInternalErrorBody());
@@ -2148,9 +2149,8 @@ expressApp.get('/api/setup-status', (req, res) => {
 
 expressApp.post('/api/setup-handshake', async (req, res) => {
     try {
-        const tokenOk = isLocalhostSocket(req) || setupTokenMatches(req);
         const sourceId = req.query && typeof req.query.serverId === 'string' ? req.query.serverId : '';
-        const status = await runSetupHandshake(tokenOk || !getLanSecurityFromStore().lanAccessEnabled, sourceId);
+        const status = await runSetupHandshake(true, sourceId);
         res.json(status);
     } catch (e) {
         console.error('[api/setup-handshake]', e);
@@ -3469,6 +3469,16 @@ async function startLocalWatching(srv) {
     const stillOwned = () => serverStates[srv.id] === state && state.active === true && state.ingressGeneration === ingressGeneration;
     const generationCurrent = () => state.activationGeneration == null || runtimeActivation.matches(state.activationGeneration);
     const ownedNow = () => stillOwned() && generationCurrent() && state.watcherAttempt === attempt;
+    // A stopped local game produces no file event. Publish the held transition
+    // when its last export expires, so the API and open pages agree on freshness.
+    const freshnessTimer = setInterval(() => {
+        if (!ownedNow() || !state.luaData || !state.mergedData) return;
+        if (state.mergedData.dataTimestamps?.liveExportStaleAt) return;
+        if (!isLuaExportStale(state.lastLuaReceivedAt, Date.now(), getLuaExportStaleMs(state, srv))) return;
+        state.mergedData = stampLuaExportFreshness(state.mergedData, state, srv);
+        broadcast(srv.id, state.mergedData, state);
+    }, 10_000);
+    state.intervals.push(freshnessTimer);
     const watcherWarningCodes = { "watcher-start-failed": true, "watcher-runtime-error": true };
     const reportReadiness = (status) => {
         if (state.activationGeneration == null) return;

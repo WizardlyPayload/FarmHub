@@ -30,6 +30,12 @@ jobs:
       - name: Build NEW APP UI
         working-directory: NEW APP
         run: npm run build
+      - name: Type-check NEW APP UI
+        working-directory: NEW APP
+        run: npm run typecheck
+      - name: Run NEW APP screen tests
+        working-directory: NEW APP
+        run: npm test
       - name: Run tests
         run: npm run test:all
       - name: Electron pack files (main require closure vs build.files)

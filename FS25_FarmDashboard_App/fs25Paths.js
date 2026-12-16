@@ -85,6 +85,45 @@ function collectFs25DocumentRoots(getDocumentsPath) {
 }
 
 /**
+ * Extract the mods-folder override from gameSettings.xml text.
+ * FS25 (and FSG Mod Assistant, which edits the same file) writes
+ *   <modsDirectoryOverride active="true" directory="C:\...\mods"/>
+ * An override with active="false" is switched off and must be ignored.
+ * Older or hand-edited forms (an attribute on <gameSettings>, or element text) are still accepted.
+ * @param {string} raw
+ * @returns {string|null}
+ */
+function decodeXmlPath(value) {
+    return String(value).replace(/&(?:amp|lt|gt|quot|apos|#(?:\d+|x[\da-fA-F]+));/g, (entity) => {
+        const named = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&apos;': "'" };
+        if (Object.prototype.hasOwnProperty.call(named, entity)) return named[entity];
+        const numeric = entity.slice(2, -1);
+        const codePoint = numeric[0] === 'x'
+            ? Number.parseInt(numeric.slice(1), 16)
+            : Number.parseInt(numeric, 10);
+        return codePoint > 0 && codePoint <= 0x10ffff && !(codePoint >= 0xd800 && codePoint <= 0xdfff)
+            ? String.fromCodePoint(codePoint)
+            : entity;
+    });
+}
+
+function parseModsDirectoryOverride(raw) {
+    const text = String(raw || '');
+    const el = text.match(/<modsDirectoryOverride\b([^>]*?)\/?>(?:([^<]*)<\/modsDirectoryOverride>)?/i);
+    if (el) {
+        const attrs = el[1] || '';
+        const active = attrs.match(/\bactive\s*=\s*"([^"]*)"/i);
+        if (active && String(active[1]).trim().toLowerCase() === 'false') return null;
+        const dir = attrs.match(/\bdirectory\s*=\s*"([^"]*)"/i);
+        const val = (dir && dir[1]) || el[2];
+        if (val && String(val).trim()) return decodeXmlPath(val).trim();
+    }
+    const attr = text.match(/\bmodsDirectoryOverride\s*=\s*"([^"]*)"/i);
+    if (attr && String(attr[1]).trim()) return decodeXmlPath(attr[1]).trim();
+    return null;
+}
+
+/**
  * Read modsDirectoryOverride from gameSettings.xml (FSG Mod Assistant / custom mod collections).
  * @returns {string|null} Absolute path to the active mods folder, or null.
  */
@@ -97,9 +136,7 @@ function readModsDirectoryOverride(fs25Root) {
     } catch (_) {
         return null;
     }
-    const attr = raw.match(/\bmodsDirectoryOverride\s*=\s*"([^"]*)"/i);
-    const inner = raw.match(/<modsDirectoryOverride[^>]*>([^<]*)<\/modsDirectoryOverride>/is);
-    const val = (attr && attr[1]) || (inner && inner[1]);
+    const val = parseModsDirectoryOverride(raw);
     if (!val || !String(val).trim()) return null;
     let p = String(val).trim().replace(/\//g, path.sep);
     try {
@@ -260,9 +297,7 @@ function appendRootsFromGameSettingsXml(fs25Root, derivedOut, seenKeys) {
     } catch (_) {
         return;
     }
-    const attr = raw.match(/\bmodsDirectoryOverride\s*=\s*"([^"]*)"/i);
-    const inner = raw.match(/<modsDirectoryOverride[^>]*>([^<]*)<\/modsDirectoryOverride>/is);
-    const val = (attr && attr[1]) || (inner && inner[1]);
+    const val = parseModsDirectoryOverride(raw);
     if (!val || !String(val).trim()) return;
     let p = String(val).trim().replace(/\//g, path.sep);
     try {
@@ -423,6 +458,7 @@ module.exports = {
     collectMsStoreLocalCacheRoots,
     looksLikeModsDirectory,
     readModsDirectoryOverride,
+    parseModsDirectoryOverride,
     resolveModsDirectoryCandidatesForRoot,
     scoreFs25UserDataRoot,
     scoreModsDirectory,

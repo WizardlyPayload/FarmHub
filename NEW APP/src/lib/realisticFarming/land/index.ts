@@ -223,10 +223,17 @@ const PPM_DISPLAY_FALLBACK: Record<"n" | "p" | "k", number> = {
   k: 4.0,
 };
 
-function phTone(ph: number | null): RfSoilBarRow["tone"] {
+/**
+ * Soil Fertilizer's own "good" pH band (SoilHUD PH_GOOD_LOW / PH_GOOD_HIGH defaults).
+ * Outside it SF lists "pH" under Needs and shows the bar as Fair, so the app must not show it green.
+ */
+export const SF_PH_GOOD_LOW = 6.0;
+export const SF_PH_GOOD_HIGH = 7.0;
+
+export function phTone(ph: number | null): RfSoilBarRow["tone"] {
   if (ph == null) return "unknown";
-  if (ph >= 6 && ph <= 7.5) return "good";
-  if (ph >= 5.5 && ph <= 8) return "fair";
+  if (ph >= SF_PH_GOOD_LOW && ph <= SF_PH_GOOD_HIGH) return "good";
+  if (ph >= SF_PH_GOOD_LOW - 0.5 && ph <= SF_PH_GOOD_HIGH + 0.5) return "fair";
   return "poor";
 }
 

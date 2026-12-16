@@ -14,6 +14,7 @@ A security and bug-fix update for the Windows app. The game mod is unchanged: if
 - **Lime on standard farms.** Fields no longer shows "Lime OK" on a grown crop when the game says the soil needs lime.
 - **Soil Fertilizer field readings.** Fields now uses Soil Fertilizer's good pH range and keeps the base-game lime need visible alongside its readings.
 - **Last-known readings.** After the game stops exporting, the app marks the retained local readings as a Held snapshot instead of leaving them labelled Live.
+- **LAN tablet setup warning.** An authenticated tablet no longer shows an incorrect "invalid setup token" warning while reading Dashboard status. Settings changes remain protected.
 - **"Include unowned fields" removed for now.** It never showed any unowned fields in V5; it will come back once that works.
 
 ## Install or upgrade
@@ -25,13 +26,13 @@ Read the [installation guide](https://github.com/WizardlyPayload/FarmHub/blob/v5
 
 ## Testing
 
-<!-- Fill from RELEASE_DAY_v5.4.0.md after every checklist item has run against the exact files. Do not pre-fill. -->
+The 5.4.0 release candidate passed the automated app, UI, package-file, locale and dependency checks on the release branch. The LAN tablet regression passed with an authenticated viewer and verified that unauthenticated access and remote settings writes remain denied.
+
+<!-- Release owner: add bounded native install/game results from RELEASE_DAY_v5.4.0.md after final acceptance; keep this draft private until then. -->
 
 ## Release files
 
-<!-- Fill with exact sizes and SHA-256 after the build. -->
-
-- `FS25-Farm-Dashboard-V5-Setup-5.4.0.exe`
-- `FS25-Farm-Dashboard-V5-Setup-5.4.0.exe.blockmap`
+- `FS25-Farm-Dashboard-V5-Setup-5.4.0.exe` — 384,520,339 bytes, SHA-256 `D2B29434B6E5572AEF1DA0EBEFCDD9D21BA2F40B17D8205B9F0EF4ECB21713E6`.
+- `FS25-Farm-Dashboard-V5-Setup-5.4.0.exe.blockmap` — 400,097 bytes, SHA-256 `67BE1B4CCE0D76C1640D918612A254E414D5D063D1AA53D42C13167444CFA84C`.
 - `FS25_FarmDashboard.zip` — game mod 5.3.0.0, unchanged: 716,749 bytes, SHA-256 `3C5D47E0C66421AC5785D3B02D46D8EBCCBC95C600665FFADEE7496D1D50E62B` (same file as the mod-v5.3.0.0 release).
-- `latest-rf.yml` — V5 updater metadata. Classic V4 uses a separate `latest.yml` feed.
+- `latest-rf.yml` — 373 bytes, SHA-256 `2E9A72685C5C411123E931E3619C3397BE2763D7AC1BD550BB2F732055340D5A`. V5 updater metadata; Classic V4 uses a separate `latest.yml` feed.

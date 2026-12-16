@@ -8,7 +8,7 @@ FS25 Farm Dashboard V5 5.4.0 is available. This is a Windows app security and bu
 
 If you use an older V5 app, install 5.4.0 manually over it. Earlier V5 apps cannot automatically update themselves to this release. The download and setup instructions are at https://www.farmdashboard.co.uk/install.html.
 
-The update fixes the live connection's ping-flood crash risk, a Pastures error with an empty Dairy Core breed list, and vehicle pictures when FSG Mod Assistant uses a collection folder. Have a question, an idea, or a bug to report? Reply here, or use the Farm Dashboard community's support and feature-request channels.
+The update fixes the live connection's ping-flood crash risk, a Pastures error with an empty Dairy Core breed list, vehicle pictures when FSG Mod Assistant uses a collection folder, and an incorrect setup-token warning on authenticated LAN tablets. Have a question, an idea, or a bug to report? Reply here, or use the Farm Dashboard community's support and feature-request channels.
 
 ## Existing-thread reply draft
 

@@ -29,7 +29,7 @@ Run the installed app against each demo save's held export (Riverbend Base, Rive
 
 - [ ] **Top bar:** Saves switcher changes save and map; weather pill opens the forecast; bell opens history; Settings opens.
 - [ ] **Save overview:** every block shows and clicks through to its section; mod/DLC chips match the loaded mods.
-- [ ] **Fields:** every filter (All, Harvest ready, Needs work, Growing, Empty), every sort, search, Include unowned fields, field groups and exclusions, PF soil and Soil Fertilizer soil (never added together), weed badge.
+- [ ] **Fields:** every filter (All, Harvest ready, Needs work, Growing, Empty), every sort, search, field groups and exclusions, PF soil and Soil Fertilizer soil (never added together), weed badge. In 5.4 verify that the withdrawn "Include unowned fields" control is absent and the owned-field count stays correct.
 - [ ] **Vehicles:** every filter, vehicle pictures (including mod vehicles), ADS workshop page, Courseplay/mileage/years/punctures readings where loaded.
 - [ ] **Pastures:** open every pen; click **low health / Avg health** on the largest pen and confirm the app stays responsive (the 4.1 freeze must not return); animal table, Dairy Core, alpaca fleece.
 - [ ] **Productions:** live chains, and with the game closed the **From last saved game** fallback.

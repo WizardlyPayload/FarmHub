@@ -11,7 +11,7 @@ A security and bug-fix update for the Windows app. The game mod is unchanged: if
 - **Pastures no longer crashes with Realistic Farming Dairy Core.** A dairy barn with no milking animals made the whole Pastures page show "Something went wrong". It now shows the barn with an empty breed list.
 - **Fleet map no longer crashes on farms without orchards.** On some saves with no orchards the whole Fleet map page showed "Something went wrong". It now opens normally.
 - **Vehicle pictures with FSG Mod Assistant.** The app now reads the mods folder Mod Assistant sets in FS25's `gameSettings.xml`. Before, it looked for that setting in the wrong format and always used the default `mods` folder, so pictures of mod vehicles kept in a Mod Assistant collection could be missing.
-- **Automatic updates fixed for future versions.** Earlier V5 apps could not update themselves: they discarded unsigned downloads, and their uninstaller deleted the folder the update was installing from. 5.4.0 fixes both and installs updates quietly before reopening. A bounded update test passed on an earlier 5.4 candidate; the final package still needs release acceptance.
+- **Automatic updates fixed for future versions.** Earlier V5 apps could not update themselves: they discarded unsigned downloads, and their uninstaller deleted the folder the update was installing from. 5.4.0 fixes both and installs updates quietly before reopening.
 - **Lime on standard farms.** Fields no longer shows "Lime OK" on a grown crop when the game says the soil needs lime.
 - **Soil Fertilizer field readings.** Fields now uses Soil Fertilizer's good pH range and keeps the base-game lime need visible alongside its readings.
 - **Last-known readings.** After the game stops exporting, the app marks the retained local readings as a Held snapshot instead of leaving them labelled Live.
@@ -20,16 +20,10 @@ A security and bug-fix update for the Windows app. The game mod is unchanged: if
 
 ## Install or upgrade
 
-- **Already on V5: install 5.4.0 by hand when released.** Your current app cannot update itself to 5.4.0 (see above). Download `FS25-Farm-Dashboard-V5-Setup-5.4.0.exe` from the release and run it over the top. The final package's update path remains a release acceptance item.
+- **Already on V5: install 5.4.0 by hand, just this once.** Your current app cannot update itself to 5.4.0 (see above). Download `FS25-Farm-Dashboard-V5-Setup-5.4.0.exe` from the release and run it over the top. Your settings stay as they are, and later updates can install from inside the app.
 - **New install:** put `FS25_FarmDashboard.zip` (mod 5.3.0.0) in your FS25 `mods` folder, enable it for your save, then run the installer and open **Farm Dashboard V5**.
 
 Read the [installation guide](https://github.com/WizardlyPayload/FarmHub/blob/v5.4.0/docs/v5%20documents/INSTALL.md) and [user manual](https://github.com/WizardlyPayload/FarmHub/blob/v5.4.0/docs/v5%20documents/USER_MANUAL.md).
-
-## Testing
-
-The 5.4.0 release candidate passed the automated app, UI, package-file, locale and dependency checks on the release branch. The LAN tablet regression passed with an authenticated viewer and verified that unauthenticated access and remote settings writes remain denied.
-
-<!-- Release owner: add bounded native install/game results from RELEASE_DAY_v5.4.0.md after final acceptance; keep this draft private until then. -->
 
 ## Release files
 

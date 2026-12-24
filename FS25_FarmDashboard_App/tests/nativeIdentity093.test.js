@@ -478,6 +478,25 @@ describe("native mod environment", () => {
         expect(result).toBe("true|true|true|true|false|true|true|true|true|true|true|true|true|true|0|1|3|3|0");
     });
 
+    test("N16a a dedicated server arms an existing save first enabled for Farm Dashboard", () => {
+        const result = run("inherited", `
+            ENGINE.g_dedicatedServer = {}
+            local dir = "profile/savegame9"
+            local info = loadedInfo(dir, nil)
+            mission(info)
+            local armed = FarmDashboard:armMission()
+            local status = FarmDashboardCareerIdentity.status()
+            local allocated = type(status.careerId) == "string" and string.match(status.careerId, "^fd%-[a-f0-9]+%-1$") ~= nil
+            local noDesktopProposal = DISK[ROOT .. "identity-provision.xml"] == nil
+            info.xmlFile = createXMLFile("careerSavegameXML", dir .. "/careerSavegame.xml", "careerSavegame")
+            local saved = FarmDashboardCareerIdentity.onCareerSaved(info)
+            saveXMLFile(info.xmlFile)
+            local confirmed = FarmDashboardCareerIdentity.noteSaveComplete(0, dir)
+            return table.concat({ tostring(armed), tostring(allocated), tostring(status.loadedFromSave), tostring(status.persisted), tostring(noDesktopProposal), tostring(saved), tostring(confirmed), tostring(disk(dir .. "/careerSavegame.xml") == status.careerId), tostring(LOADS) }, "|")
+        `);
+        expect(result).toBe("true|true|true|false|true|true|true|true|1");
+    });
+
     test("N17 [discriminator] a dedicated server never reads or writes the desktop proposal or allocator files", () => {
         const result = run("inherited", watchRoot + `
             ENGINE.g_dedicatedServer = {}

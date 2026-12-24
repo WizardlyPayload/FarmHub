@@ -141,7 +141,10 @@ function initAppUpdater(getWin, getLocaleCode) {
             })
             .then((r) => {
                 if (r.response === 0) {
-                    autoUpdater.quitAndInstall(false, true);
+                    // Silent (/S) so the update installs in the background with the existing
+                    // install scope and folder, then relaunches. The visible assisted wizard
+                    // could open minimised and wait unseen (5.4.0 release test, R3).
+                    autoUpdater.quitAndInstall(true, true);
                 }
             })
             .catch(() => {});

@@ -1869,18 +1869,18 @@ describe("replica gate A registration and watch", () => {
         const baseline = () => ({
             main: cycles.resources.filter((handle) => handle.path.includes("replicas") && !handle.closed).length,
             dirty: cycles.resources.filter((handle) => handle.path.includes("dirtyPens.json") && !handle.closed).length,
-            poll: cycles.live("interval", 10000).length,
+            pollAndFreshness: cycles.live("interval", 10000).length,
             xml: cycles.live("interval", 60000).length,
             retry: cycles.live("timeout", 5000).length,
         });
-        expect(baseline()).toEqual({ main: 1, dirty: 1, poll: 1, xml: 1, retry: 0 });
+        expect(baseline()).toEqual({ main: 1, dirty: 1, pollAndFreshness: 2, xml: 1, retry: 0 });
         for (let turn = 0; turn < 3; turn += 1) {
             const current = cycles.resources.find((handle) => handle.path.includes("replicas") && !handle.closed);
             current.error(new Error(`cycle-${turn}`));
             expect(cycles.scope.snapshot().applied).toBe(false);
             await cycles.drive("source-a");
             expect(cycles.scope.snapshot().applied).toBe(true);
-            expect(baseline()).toEqual({ main: 1, dirty: 1, poll: 1, xml: 1, retry: 0 });
+            expect(baseline()).toEqual({ main: 1, dirty: 1, pollAndFreshness: 2, xml: 1, retry: 0 });
         }
         cycles.context.serverStates["source-a"].configWarning = { code: "localSubFolderMissing", message: "keep" };
         const stale = cycles.resources.find((handle) => handle.path.includes("replicas") && !handle.closed);

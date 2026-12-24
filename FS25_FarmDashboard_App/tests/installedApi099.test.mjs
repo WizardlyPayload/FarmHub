@@ -213,7 +213,7 @@ function makeFixture() {
                 { id: 'local-fixture-099', name: 'Fixture Local 099', mode: 'local', enabled: true, savegameSlot: 2 },
             ],
         },
-        lanAccessEnabled: false,
+        lanAccessEnabled: process.env.F099_TABLET_VIEWER === '1',
         lanUsername: 'lan-fixture-099',
         lanPassword: secrets.lanPassword,
         lanAllowedIPs: '',
@@ -381,6 +381,11 @@ async function main() {
     const server = await startServer(fixture, tmp);
     const P = server.port;
     const NIC = nicIpv4();
+    if (process.env.F099_TABLET_VIEWER === '1' && !NIC) {
+        await server.stop();
+        fs.rmSync(tmp, { recursive: true, force: true });
+        throw new Error('Tablet regression requires a LAN interface');
+    }
     const MACHINE = String(os.hostname() || '').toLowerCase();
     const basic = (u, p) => 'Basic ' + Buffer.from(`${u}:${p}`).toString('base64');
     const LAN_AUTH = basic('lan-fixture-099', S.lanPassword);
@@ -503,6 +508,12 @@ async function main() {
             add('lan-servers-nic-auth', 'lan', { path: '/api/servers', headers: H(nicHost, { Authorization: LAN_AUTH }), localAddress: LAN }, { status: 200, serverProjection: true });
             add('lan-data-nic-auth', 'lan', { path: '/api/data?serverId=__read_only_probe_099_missing_source__', headers: H(nicHost, { Authorization: LAN_AUTH }), localAddress: LAN }, { status: 200, waitingData: true });
             add('lan-setup-status-nic-auth', 'lan', { path: '/api/setup-status', headers: H(nicHost, { Authorization: LAN_AUTH }), localAddress: LAN }, { status: 200, json: true });
+            if (process.env.F099_TABLET_VIEWER === '1') {
+                add('tablet-setup-status-no-write-token', 'tablet', { path: '/api/setup-status', headers: H(nicHost, { Authorization: LAN_AUTH }), localAddress: LAN }, { status: 200, json: true, noInvalidSetupToken: true });
+                add('tablet-handshake-no-write-token', 'tablet', { method: 'POST', path: '/api/setup-handshake', headers: H(nicHost, { Authorization: LAN_AUTH, 'Content-Type': 'application/json' }), body: '{}', localAddress: LAN }, { status: 200, json: true, noInvalidSetupToken: true });
+                add('tablet-setup-write-stays-denied', 'tablet', { method: 'POST', path: '/api/setup-config', headers: H(nicHost, { Authorization: LAN_AUTH, 'Content-Type': 'application/json' }), body: '{}', localAddress: LAN }, deniedSetup);
+                add('tablet-setup-status-no-auth', 'tablet', { path: '/api/setup-status', headers: H(nicHost), localAddress: LAN }, { status: 401 });
+            }
             add('lan-servers-machine-auth', 'lan', { path: '/api/servers', headers: H(`${MACHINE}:${P}`, { Authorization: LAN_AUTH }), localAddress: LAN }, { status: 200, serverProjection: true });
             add('lan-servers-loopback-name-auth', 'lan', { path: '/api/servers', headers: H(`127.0.0.1:${P}`, { Authorization: LAN_AUTH }), localAddress: LAN }, { status: 200, serverProjection: true });
             add('lan-status-nic-no-auth', 'lan', { path: '/api/status', headers: H(nicHost), localAddress: LAN }, { status: 200, publicStatus: true });
@@ -609,7 +620,7 @@ async function main() {
         if (!exp.allowWsSecret) forbid.push(S.lanWsSecret);
         return forbid;
     };
-    for (const c of cases) {
+    for (const c of process.env.F099_TABLET_VIEWER === '1' ? cases.filter((entry) => entry.group === 'tablet') : cases) {
         const r = c.req;
         if (r.fault) await server.control('fault-on');
         let res;
@@ -626,6 +637,7 @@ async function main() {
         if (e.status !== undefined) check('status=' + e.status, res.status === e.status);
         if (e.statusIn) check('status-in ' + e.statusIn.join('/'), e.statusIn.includes(res.status));
         if (e.json) check('json', json !== undefined);
+        if (e.noInvalidSetupToken) check('no-false-invalid-setup-token', json && json.lastErrorCode !== 'E_INVALID_TOKEN');
         if (e.noStore) check('no-store', /no-store/i.test(String(res.headers['cache-control'] || '')));
         if ('acao' in e) check('acao=' + e.acao, (res.headers['access-control-allow-origin'] || null) === e.acao);
         if (e.hostDenied) check('host-denied-code', json && json.ok === false && json.errorCode === 'E_HOST_NOT_ALLOWED' && Object.keys(json).length === 3);

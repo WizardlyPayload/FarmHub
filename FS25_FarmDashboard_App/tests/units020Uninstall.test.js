@@ -183,6 +183,63 @@ describe("uninstall profile links", () => {
         fs.rmSync(dirs.root, { recursive: true, force: true });
     });
 
+    // electron-updater runs the new setup from pending/ in the updater cache, and
+    // electron-builder runs the old uninstaller with --updated while that setup runs.
+    // Hold the cached setup open the way a running EXE is, then uninstall.
+    function runKeepWithRunningSetup(dirs, extraArgs) {
+        const pending = path.join(dirs.local, "fs25-farm-dashboard-rf-updater", "pending");
+        fs.mkdirSync(pending, { recursive: true });
+        const setup = path.join(pending, "FS25-Farm-Dashboard-V5-Setup-5.5.0.exe");
+        fs.writeFileSync(setup, "running setup");
+        const q = (s) => s.replace(/'/g, "''");
+        const held = spawnSync(shell, [
+            "-NoProfile",
+            "-NonInteractive",
+            "-ExecutionPolicy", "RemoteSigned",
+            "-Command",
+            `$fs=[IO.File]::Open('${q(setup)}','Open','Read','Read'); & '${q(helper)}' -Mode Keep -Edition V5 -RoamingBase '${q(dirs.roaming)}' -LocalBase '${q(dirs.local)}' ${extraArgs}; $code=$LASTEXITCODE; $fs.Dispose(); exit $code`,
+        ], { encoding: "utf8", env: { ...process.env, TEMP: dirs.temp } });
+        return { status: held.status, setup, output: String(held.stdout || "") + String(held.stderr || "") };
+    }
+
+    test("Keep without the upgrade switch fails on a running cached setup (the 5.3.0 auto-update fault)", () => {
+        const dirs = disposableRoot();
+        seedProfiles(dirs);
+        const run = runKeepWithRunningSetup(dirs, "");
+        expect(run.status).not.toBe(0);
+        expect(fs.existsSync(run.setup)).toBe(true);
+        fs.rmSync(dirs.root, { recursive: true, force: true });
+    });
+
+    test("upgrade Keep leaves the updater cache and its running setup, and still cleans the rest", () => {
+        const dirs = disposableRoot();
+        const seeded = seedProfiles(dirs);
+        const run = runKeepWithRunningSetup(dirs, "-KeepUpdaterCache");
+        expect(run.status).toBe(0);
+        expect(fs.readFileSync(run.setup, "utf8")).toBe("running setup");
+        expect(fs.readFileSync(path.join(seeded.v5Updater, "installer.exe"), "utf8")).toBe("v5 dedicated cache");
+        expect(fs.readFileSync(path.join(seeded.v5, "config.json"), "utf8")).toBe("{\"keep\":true}");
+        expect(fs.readFileSync(path.join(seeded.v5, "serverLiveCache", "snapshot.json"), "utf8")).toBe("{\"snap\":1}");
+        expect(fs.existsSync(path.join(seeded.v5, "Cache", "sentinel.txt"))).toBe(false);
+        expect(fs.existsSync(path.join(dirs.local, "fs25-farm-dashboard-rf"))).toBe(false);
+        expect(fs.readFileSync(path.join(seeded.v4, "config.json"), "utf8")).toBe("v4");
+        expect(fs.readFileSync(path.join(seeded.sharedUpdater, "pending", "FS25-Farm-Dashboard-Setup-4.0.0.exe"), "utf8")).toBe("v4 pending update");
+        fs.rmSync(dirs.root, { recursive: true, force: true });
+    });
+
+    test("Full ignores the upgrade switch and still removes the updater cache", () => {
+        const dirs = disposableRoot();
+        const seeded = seedProfiles(dirs);
+        const q = (s) => s.replace(/'/g, "''");
+        const run = spawnSync(shell, ["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-Command",
+            `& '${q(helper)}' -Mode Full -Edition V5 -RoamingBase '${q(dirs.roaming)}' -LocalBase '${q(dirs.local)}' -KeepUpdaterCache; exit $LASTEXITCODE`,
+        ], { encoding: "utf8", env: { ...process.env, TEMP: dirs.temp } });
+        expect(run.status).toBe(0);
+        expect(fs.existsSync(seeded.v5Updater)).toBe(false);
+        expect(fs.existsSync(seeded.v5)).toBe(false);
+        fs.rmSync(dirs.root, { recursive: true, force: true });
+    });
+
     test("Full mode fails closed when a profile file stays locked", () => {
         const dirs = disposableRoot();
         const seeded = seedProfiles(dirs);

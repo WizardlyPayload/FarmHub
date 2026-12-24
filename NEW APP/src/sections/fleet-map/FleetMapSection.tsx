@@ -47,6 +47,7 @@ import {
   type OverlayLegendItem,
 } from "@/lib/fleetMapOverlays";
 import { paintedBlobKey } from "@/lib/rules-engine";
+import { orchardMapFields } from "@/sections/fleet-map/orchard-map-fields";
 import {
   getChainsForFarmView,
   normalizeProductionChains,
@@ -476,20 +477,8 @@ export function FleetMapSection() {
     [payload?.fields],
   );
 
-  const orchardFields = useMemo<Record<string, unknown>[]>(() => (payload?.orchards?.rows || [])
-    .flatMap((row) => {
-      const outlines = Array.isArray(row.outlines) && row.outlines.length > 0
-        ? row.outlines : row.outline ? [row.outline] : [];
-      return outlines.flatMap((outline, index) => Array.isArray(outline) && outline.length >= 3 ? [{
-        id: `orchard-${row.id}-${index}`,
-        _orchard: true,
-        _orchardRows: row.rows,
-        fruitType: row.fruitType,
-        fruitMapColor: row.fruitMapColor,
-        ownerFarmId: row.farmId,
-        outline,
-      }] : []);
-    }), [payload?.orchards]);
+  const orchardFields = useMemo<Record<string, unknown>[]>(
+    () => orchardMapFields(payload?.orchards?.rows), [payload?.orchards]);
 
   const overlayChoices = useMemo(() => groupedAvailableOverlayModes(allFields), [allFields]);
   const pfOverlayLabels =
